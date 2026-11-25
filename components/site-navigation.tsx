@@ -1,0 +1,189 @@
+'use client';
+
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { atlas } from '../lib/exhibit';
+import { chapters } from '../lib/narrative';
+import { warmSpecimenRenderer } from '../lib/specimen-loader';
+import { OfficialBrand } from './official-brand';
+
+const navigation = [chapters[0], chapters[1], ...atlas.slice(0,3), chapters[2], ...atlas.slice(3), chapters[3], chapters[4], { id:'creditos', title:'Créditos acadêmicos' }];
+
+const presentationChapters = navigation.filter(({id})=>!['territorio','transformacao','contemplacao'].includes(id));
+
+export function SiteNavigation() {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const progress = useRef<HTMLElement>(null);
+  const destination = useRef<string | null>(null);
+  const [activeChapter, setActiveChapter] = useState(0);
+  const [presenting,setPresenting]=useState(false);
+  const [quiet,setQuiet]=useState(true);
+  const [slide,setSlide]=useState(0);
+  const ownsFullscreen=useRef(false);
+
+  const goToSlide=useCallback((index:number)=>{
+    const next=Math.max(0,Math.min(index,presentationChapters.length-1));
+    const {id}=presentationChapters[next];
+    if(id==='geologia') warmSpecimenRenderer();
+    const section=document.getElementById(id);
+    if(!section) return;
+    setSlide(next);
+    history.replaceState(history.state,'',`#${id}`);
+    section.scrollIntoView({block:'start'});
+    section.focus({preventScroll:true});
+  },[]);
+
+  function startPresentation() {
+    const chapter=presentationChapters.findIndex(item=>item.id===navigation[activeChapter].id);
+    setPresenting(true);
+    destination.current=presentationChapters[Math.max(0,chapter)].id;
+    dialog.current?.close();
+    goToSlide(Math.max(0,chapter));
+    if(!document.fullscreenElement && document.documentElement.requestFullscreen) {
+      ownsFullscreen.current=true;
+      void document.documentElement.requestFullscreen().catch(()=>{ownsFullscreen.current=false;});
+    }
+  }
+
+  const endPresentation=useCallback(()=>{
+    setPresenting(false);
+    if(ownsFullscreen.current && document.fullscreenElement) void document.exitFullscreen().catch(()=>undefined);
+    ownsFullscreen.current=false;
+    menuButton.current?.focus({preventScroll:true});
+  },[]);
+
+  useEffect(()=>{
+    if(!presenting) return;
+    const root=document.documentElement;
+    root.dataset.presentation=quiet?'quiet':'open';
+    const keydown=(event:KeyboardEvent)=>{
+      if(event.defaultPrevented || document.querySelector('dialog[open]') || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if(event.key==='Escape') { event.preventDefault(); endPresentation(); return; }
+      const target=event.target;
+      if(target instanceof HTMLElement && target.closest('a,button,input,select,textarea,summary,[contenteditable],.chalet-rail,.plan-scroll,[data-arrow-controls]')) return;
+      if(event.key==='ArrowRight' || event.key==='ArrowLeft') {
+        event.preventDefault();
+        goToSlide(slide+(event.key==='ArrowRight'?1:-1));
+      }
+    };
+    const fullscreenChanged=()=>{
+      if(ownsFullscreen.current && !document.fullscreenElement) endPresentation();
+    };
+    addEventListener('keydown',keydown);
+    document.addEventListener('fullscreenchange',fullscreenChanged);
+    return ()=>{
+      delete root.dataset.presentation;
+      removeEventListener('keydown',keydown);
+      document.removeEventListener('fullscreenchange',fullscreenChanged);
+    };
+  },[presenting,quiet,slide,endPresentation,goToSlide]);
+
+  useEffect(() => {
+    const milestones = navigation.map(({ id }) => document.getElementById(id)!);
+    let frame = 0;
+
+    function update() {
+      frame = 0;
+      const midpoint = window.innerHeight / 2;
+      const chapter = milestones.findLastIndex((section) => section.getBoundingClientRect().top <= midpoint);
+      const current=Math.max(0,chapter);
+      setActiveChapter(current);
+      if(presenting) {
+        const projected=presentationChapters.findIndex(item=>item.id===navigation[current].id);
+        if(projected>=0) setSlide(projected);
+      }
+      const distance = document.documentElement.scrollHeight - innerHeight;
+      progress.current?.style.setProperty('--journey', String(distance > 0 ? Math.min(1,scrollY / distance) : 0));
+
+      chapters.forEach(({id}, index) => {
+        const section = document.getElementById(id)!;
+        const { top, height } = section.getBoundingClientRect();
+        const fraction = Math.min(1, Math.max(0, (midpoint - top) / height));
+        progress.current?.style.setProperty(`--progress-${index}`, String(fraction));
+      });
+    }
+
+    function queueUpdate() {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    }
+
+    update();
+    window.addEventListener('scroll', queueUpdate, { passive: true });
+    window.addEventListener('resize', queueUpdate);
+    const layout = new ResizeObserver(queueUpdate);
+    layout.observe(document.body);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', queueUpdate);
+      window.removeEventListener('resize', queueUpdate);
+      layout.disconnect();
+    };
+  }, [presenting]);
+
+  function restoreFocus() {
+    if (destination.current) {
+      document.getElementById(destination.current)?.focus({ preventScroll: true });
+      destination.current = null;
+      return;
+    }
+    menuButton.current?.focus({ preventScroll: true });
+  }
+
+  return (
+    <>
+      <a className="skip-link" href="#chegada">Ir para a narrativa</a>
+      <header className="site-header" data-exhibit={atlas.some(({id})=>id===navigation[activeChapter].id) || undefined} data-light={atlas.some(({id}, i)=>id===navigation[activeChapter].id && i!==5) || undefined}>
+        <a href="#chegada" className="header-brand" aria-label="Devon Ecoresort, início"><OfficialBrand /></a>
+        <span className="project-label micro">Projeto acadêmico</span>
+        <button ref={menuButton} className="menu-button micro" aria-haspopup="dialog" aria-controls="chapter-menu" onClick={() => dialog.current?.showModal()}>
+          Menu <span className="menu-icon" aria-hidden="true" />
+        </button>
+      </header>
+      <nav ref={progress} className="progress" data-atlas={atlas.some(({id})=>id===navigation[activeChapter].id) || undefined} aria-label="Progresso da narrativa">
+        {chapters.map(({ id, title }, index) => (
+          <a
+            key={id}
+            href={`#${id}`}
+            aria-label={title}
+            aria-current={navigation[activeChapter]?.id === id ? 'location' : undefined}
+            style={{ '--fill': `var(--progress-${index}, 0)` } as React.CSSProperties}
+          ><span /></a>
+        ))}
+        <span className="current-chapter micro">{navigation[activeChapter].title}</span>
+      </nav>
+      <dialog id="chapter-menu" className="chapter-menu" ref={dialog} onClose={restoreFocus} aria-labelledby="menu-title">
+        <div className="menu-top">
+          <h2 id="menu-title" className="micro">Capítulos</h2>
+          <form method="dialog">
+            <button className="menu-button micro">Fechar <span aria-hidden="true">×</span></button>
+          </form>
+        </div>
+        <nav aria-label="Capítulos do Devon Ecoresort">
+          {navigation.map(({ id, title }) => (
+            <a key={id} href={`#${id}`}
+              onPointerEnter={id==='geologia'?warmSpecimenRenderer:undefined}
+              onFocus={id==='geologia'?warmSpecimenRenderer:undefined} aria-current={navigation[activeChapter]?.id === id ? 'location' : undefined} onClick={() => {
+              if(id==='geologia') warmSpecimenRenderer();
+              if(presenting){
+                const index=presentationChapters.findIndex(chapter=>chapter.id===id);
+                if(index>=0) setSlide(index);
+              }
+              destination.current = id;
+              dialog.current?.close();
+            }}>
+              <span>{title}</span><span aria-hidden="true">↗</span>
+            </a>
+          ))}
+        </nav>
+        <button className="presentation-entry micro" hidden={presenting} onClick={startPresentation}>Modo de apresentação ↗</button>
+      </dialog>
+      {presenting && <aside className="presentation-controls" aria-label="Modo de apresentação">
+        <p aria-live="polite"><span>{slide+1}/{presentationChapters.length}</span> {presentationChapters[slide].title}</p>
+        <button type="button" aria-label="Capítulo anterior" disabled={slide===0} onClick={()=>goToSlide(slide-1)}>←</button>
+        <button type="button" aria-label="Próximo capítulo" disabled={slide===presentationChapters.length-1} onClick={()=>goToSlide(slide+1)}>→</button>
+        <button type="button" aria-pressed={quiet} onClick={()=>setQuiet(value=>!value)}>{quiet?'Mostrar navegação':'Ocultar navegação'}</button>
+        <button type="button" onClick={endPresentation}>Sair</button>
+      </aside>}
+    </>
+  );
+}

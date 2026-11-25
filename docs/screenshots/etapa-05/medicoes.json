@@ -1,0 +1,35 @@
+{
+  "desktop": {
+    "lcp": 124,
+    "cls": 8.147230527692044e-8,
+    "draws": 0,
+    "jsBytes": 198260,
+    "heroBytes": 253438,
+    "canvasAtHero": 0,
+    "canvasMs": 34,
+    "settledDraws": 751,
+    "idleDraws": 0
+  },
+  "mobile": {
+    "lcp": 108,
+    "cls": 0,
+    "draws": 0,
+    "jsBytes": 198260,
+    "heroBytes": 98978,
+    "canvasAtHero": 0,
+    "canvasMs": 30,
+    "settledDraws": 1127,
+    "idleDraws": 0
+  },
+  "mobile-limitado": {
+    "lcp": 720,
+    "cls": 0,
+    "draws": 0,
+    "jsBytes": 198260,
+    "heroBytes": 98978,
+    "canvasAtHero": 0,
+    "canvasMs": 4635,
+    "settledDraws": 304,
+    "idleDraws": 0
+  }
+}

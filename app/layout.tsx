@@ -1,0 +1,18 @@
+import type { Metadata, Viewport } from 'next';
+import '@fontsource-variable/cormorant-garamond';
+import '@fontsource-variable/cormorant-garamond/wght-italic.css';
+import '@fontsource-variable/manrope';
+import './globals.css';
+import './art-direction.css';
+import './spatial-design.css';
+
+export const viewport: Viewport = { viewportFit: 'cover' };
+
+export const metadata: Metadata = {
+  title: 'Devon Ecoresort | Projeto acadêmico de arquitetura',
+  description: 'Apresentação do projeto arquitetônico acadêmico Devon Ecoresort, em São José do Piauí, por Jamille Leal Brito Rocha.',
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return <html lang="pt-BR"><body>{children}</body></html>;
+}

@@ -1,0 +1,46 @@
+{
+  "mobile-limitado": {
+    "lcp": 800,
+    "cls": 0,
+    "draws": 0,
+    "jsBytes": 201698,
+    "heroBytes": 98978,
+    "canvasAtHero": 0,
+    "canvasMs": 2264,
+    "settledDraws": 464,
+    "idleDraws": 0
+  },
+  "mobile-com-antecipacao": {
+    "lcp": 812,
+    "cls": 0,
+    "draws": 0,
+    "jsBytes": 201698,
+    "heroBytes": 98978,
+    "canvasAtHero": 0,
+    "canvasMs": 102,
+    "settledDraws": 464,
+    "idleDraws": 0
+  },
+  "mobile": {
+    "lcp": 116,
+    "cls": 0,
+    "draws": 0,
+    "jsBytes": 201698,
+    "heroBytes": 98978,
+    "canvasAtHero": 0,
+    "canvasMs": 31,
+    "settledDraws": 4237,
+    "idleDraws": 0
+  },
+  "desktop": {
+    "lcp": 152,
+    "cls": 8.147230527692044e-8,
+    "draws": 0,
+    "jsBytes": 201698,
+    "heroBytes": 253438,
+    "canvasAtHero": 0,
+    "canvasMs": 33,
+    "settledDraws": 2017,
+    "idleDraws": 0
+  }
+}
