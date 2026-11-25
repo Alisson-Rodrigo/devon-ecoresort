@@ -5,6 +5,7 @@ import '@fontsource-variable/manrope';
 import './globals.css';
 import './art-direction.css';
 import './spatial-design.css';
+import './architectural-experience.css';
 
 export const viewport: Viewport = { viewportFit: 'cover' };
 

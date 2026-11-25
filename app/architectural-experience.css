@@ -1,0 +1,91 @@
+.chapter-group + .chapter-group { margin-top: 1.2rem; }
+.chapter-group h3 { margin-block: .45rem; color: #dbb894; }
+.chapter-menu .chapter-group a { font-size: clamp(1.15rem,2.3vw,1.75rem); padding-block: .48rem; }
+.chapter-interludes { opacity: .85; }
+.specimen--geology[data-geology-phase="Tempo profundo"] .geology-number {
+  z-index: 2;
+  top: 26%;
+  left: 62%;
+  font-size: clamp(4rem,9vw,10rem);
+  color: #62452e;
+  opacity: 1;
+}
+.implantation-sequence { margin: clamp(2rem,5vw,5rem) auto; max-width: var(--exhibit-width); }
+.implantation-room { display: grid; gap: 1rem; }
+.implantation-frame { overflow: hidden; background: #fbf7ee; }
+.implantation-image .plate-image { height: clamp(14rem,52vh,34rem); aspect-ratio: auto; background: #fbf7ee; }
+.implantation-image img, .chalet-plan img, .comparison-grid img { object-fit: contain; }
+.implantation-caption { display: grid; grid-template-columns: 1.25fr 1fr; gap: 1rem; padding-block: .8rem; border-block: 1px solid var(--rule); }
+.implantation-caption h3 { font: 500 clamp(2.4rem,5vw,5rem)/.92 var(--font-editorial); margin: .5rem 0; }
+.implantation-caption p { max-width: 49ch; }
+.implantation-steps { align-content: center; }
+.implantation-resume { font-weight: 800; }
+.architecture-consultation { max-width: var(--exhibit-width); margin: 0 auto 1.5rem; border-block: 1px solid var(--rule); padding-block: .75rem; }
+.architecture-consultation summary { cursor: pointer; font-weight: 750; }
+.architecture-consultation nav { display: flex; gap: .7rem 1.8rem; flex-wrap: wrap; padding-top: 1rem; }
+.architecture-consultation a, .comparison-grid a { text-decoration: underline; text-underline-offset: .25em; }
+.comparison-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem,4vw,4rem); margin-top: 1.25rem; }
+.comparison-grid > div { min-width: 0; }
+.comparison-grid select { min-height: 2.75rem; border-bottom: 1px solid var(--rule); margin: 0 .35rem .65rem; max-width: 100%; }
+.comparison-grid .plate-image { aspect-ratio: 1.3; background: #fffaf1; }
+.chalet-capacity { border-top: 1px solid var(--rule); font-weight: 750; padding-top: .6rem; }
+.chalet-capacity small { font-weight: 400; }
+
+.devon-journey { background: #28271d; color: #f9f1e2; }
+.devon-journey header { padding: clamp(3rem,10vw,9rem) var(--gutter); }
+.devon-journey h2 { font: 500 clamp(3.5rem,9vw,9rem)/.89 var(--font-editorial); margin-bottom: 1rem; }
+.journey-frame { position: relative; isolation: isolate; display: grid; align-items: end; min-height: 83svh; overflow: clip; background: #2a271e; }
+.journey-image { position: absolute; inset: 0; z-index: -2; }
+.journey-image img { object-fit: cover; }
+.journey-frame:nth-of-type(4) img, .journey-frame:nth-of-type(2) img { object-fit: contain; }
+.journey-frame::after { content: ""; position: absolute; z-index: -1; inset: 35% 0 0; background: linear-gradient(transparent,#17150ddf); }
+.journey-frame figcaption { padding: clamp(1.4rem,6vw,6rem) var(--gutter); max-width: 50rem; }
+.journey-frame:nth-of-type(even) figcaption { justify-self: end; text-align: right; }
+.journey-frame h3 { font: 500 clamp(2.45rem,6vw,6rem)/.94 var(--font-editorial); margin: .35rem 0 .65rem; }
+
+@media (prefers-reduced-motion:no-preference) {
+  html:not([data-presentation]) #cinema[data-motion] .implantation-frame[data-phase] .plate { animation: implantation-reveal .58s cubic-bezier(.2,.7,.25,1) both; }
+  html:not([data-presentation]) #cinema[data-motion] .implantation-frame[data-phase="3"] .plate { animation-name: implantation-routes; }
+  html:not([data-presentation]) #cinema[data-motion] .implantation-frame:is([data-phase="5"],[data-phase="6"]) .plate { animation-name: implantation-perspective; }
+  @media (min-height:720px) {
+    html:not([data-presentation]) #cinema[data-motion] .implantation-sequence { min-height: 295svh; }
+    html:not([data-presentation]) #cinema[data-motion] .implantation-room { position: sticky; top: calc(var(--chrome-height) + .65rem); }
+  }
+  @supports (animation-timeline:view()) {
+    .journey-frame { view-timeline-name: --journey-view; }
+    .journey-image { animation: journey-depth linear both; animation-timeline: --journey-view; animation-range: entry 0% exit 90%; }
+    .journey-frame figcaption { animation: journey-text linear both; animation-timeline: --journey-view; animation-range: entry 30% entry 95%; }
+  }
+}
+@keyframes implantation-reveal { from { clip-path: inset(20% 12% 20% 12%); } to { clip-path: inset(0); } }
+@keyframes implantation-routes { from { clip-path: inset(0 68% 0 0); } to { clip-path: inset(0); } }
+@keyframes implantation-perspective { from { transform: scale(.94); clip-path: inset(22% 0); } to { transform: none; clip-path: inset(0); } }
+@keyframes journey-depth { from { transform: scale(1.065) translateY(-2%); clip-path: inset(9% 0 0); } to { transform: scale(1.13) translateY(2%); clip-path: inset(0); } }
+@keyframes journey-text { from { transform: translateY(1.6rem); } to { transform: none; } }
+@media (max-width:767px) {
+  .specimen--geology[data-geology-phase="Tempo profundo"] .geology-number { top: 35%; left: 50%; font-size: clamp(2.65rem,12vw,6rem); }
+  .implantation-caption, .comparison-grid { grid-template-columns: 1fr; }
+  .implantation-image .plate-image { height: clamp(11rem,35svh,23rem); }
+  .implantation-caption h3 { font-size: 2.6rem; }
+  .implantation-steps button { min-height: 2.5rem; }
+  .journey-frame { min-height: 76svh; }
+  .journey-image img { object-position: center; }
+}
+.sector-closeup { width: 100%; height: 7rem; display: block; margin-top: .7rem; background: #e7dac7; }
+.sector-technical img { object-fit: contain; }
+.sector-context > .exhibit-tools { margin-bottom: .55rem; }
+@media (prefers-reduced-motion:no-preference) {
+  .sector-context > .plate { animation: implantation-reveal .42s ease-out both; }
+  #hospedagem .chalet-plate { animation: implantation-perspective .48s ease-out both; }
+}
+
+.geology-room:has([data-geology-phase="Tempo profundo"]) .geology-text {
+  background: linear-gradient(90deg,#f0e5cde8,#eee1c9);
+  padding: .65rem .5rem .55rem;
+}
+@media (min-width:960px) and (min-height:700px) {
+  .plan-document { position: sticky; top: calc(var(--chrome-height) + .85rem); align-self: start; }
+}
+.implantation-static { padding-block: 1rem; }
+.implantation-static li + li { margin-top: .85rem; }
+.implantation-static a { text-decoration: underline; text-underline-offset: .2em; }

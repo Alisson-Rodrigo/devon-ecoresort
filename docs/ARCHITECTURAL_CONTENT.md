@@ -49,3 +49,7 @@ Veja os IDs, as páginas, os objetos de origem, os tamanhos e os formatos no [ma
 ## Etapa 04
 
 Os 25 chalés, as seis plantas, a recepção, o lazer e as estratégias ambientais passaram para o site com suas referências e limites. A implantação alterna diagramas oficiais e os hotspots explicam a função dos setores. Consulte a [estratégia de conteúdo](CONTENT_STRATEGY.md).
+
+## Etapa 08
+
+Consulte o [relatório da exploração arquitetônica](STAGE_08_ARCHITECTURAL_EXPERIENCE.md) para o estado atual, o diagnóstico BIM e a validação.

@@ -17,3 +17,7 @@ Primeiro incremento recomendado: Origem e Localização, com fotografias de auto
 ## Etapa 04
 
 As experiências A–G foram incorporadas à narrativa. Origem e Materialidade usam WebGL. Localização, Implantação e Tipologias usam documentos oficiais e controles acessíveis. A sequência anterior permanece em três interlúdios. Veja o [sistema de animação](ANIMATION_SYSTEM.md).
+
+## Etapa 08
+
+Consulte o [relatório da exploração arquitetônica](STAGE_08_ARCHITECTURAL_EXPERIENCE.md) para o estado atual, o diagnóstico BIM e a validação.

@@ -4,6 +4,8 @@ import type { ReactNode } from 'react';
 import { atlas, finishes } from '../../lib/exhibit';
 import { ChaletGallery, Gallery, Masterplan, SustainabilityAtlas, TerritoryMap } from './interactive';
 import { Model } from './model';
+import { ImplantationSequence, ChaletComparison } from './architecture-atlas';
+import { ArchitectureConsultation, DevonJourney } from './architectural-journey';
 import { Plate } from './visual';
 
 function Exhibit({index,heading,intro,children,theme='paper'}:{index:number;heading:string;intro:string;children:ReactNode;theme?:'paper'|'night'|'sand'}) {
@@ -63,8 +65,10 @@ export function ArchitectureExhibits({architecturalModel}:{architecturalModel:Ar
       </div>
     </Exhibit>
     <Exhibit index={4} theme="sand" heading="Uma leitura por setores." intro="Da guarita junto à via local aos chalés distribuídos nos caminhos internos, a proposta concilia percursos de pedestres, hóspedes, serviço e carrinhos de golfe. Explore a implantação e selecione os setores sobre o desenho oficial.">
+      <ArchitectureConsultation hasModel={Boolean(architecturalModel)}/>
       <Masterplan />
-      {architecturalModel && <ArchitectureViewer model={architecturalModel}/>}
+      <ImplantationSequence />
+      {architecturalModel && <div id="maquete"><ArchitectureViewer model={architecturalModel}/></div>}
     </Exhibit>
     <Exhibit index={5} theme="night" heading="Os números do terreno." intro="O memorial descreve cotas aproximadas entre +310 e +340 m, em direção ao Riacho das Tabocas. A distribuição dos blocos acompanha esse desnível. Os índices abaixo são valores da proposta acadêmica.">
       <div className="metrics-spread">
@@ -75,15 +79,17 @@ export function ArchitectureExhibits({architecturalModel}:{architecturalModel:Ar
     </Exhibit>
     <Exhibit index={6} heading="Estar perto, em sua própria cota." intro="São 25 chalés independentes, distribuídos entre quatro tipologias e três unidades acessíveis. As plantas mostram como as diferentes relações entre suíte, varanda e convivência respondem ao programa e às visadas.">
       <ChaletGallery />
+      <ChaletComparison />
     </Exhibit>
     <Exhibit index={7} theme="sand" heading="O percurso começa pelo encontro." intro="O lobby concentra acolhimento, orientação e apoio ao visitante. O restaurante ocupa o outro nível do conjunto, com salão, bar e área externa. Cozinha, lavagem e recebimento integram o percurso de apoio.">
-      <div className="hospitality-spread">
+      <div id="estudo-recepcao" className="hospitality-spread">
         <Plate src="/exhibit/a15.webp" alt="Escada e superfícies envidraçadas no conjunto" caption="Vista de arquitetura · render A15" className="hospitality-perspective"/>
         <div className="double-plate">
         <Plate src="/exhibit/reception/planta-recepcao.webp" alt="Planta numerada da recepção" caption="Recepção · slide 29. 1: lobby. 5: ligação com o restaurante. 13: convivência externa."/>
         <Plate src="/exhibit/restaurant/planta-restaurante.webp" alt="Planta numerada do restaurante" caption="Restaurante · slide 30. 1: acesso ao lobby. 3: salão. 4: bar. 5: área externa. 14: cozinha."/>
         </div>
       </div>
+      <details className="editorial-detail"><summary>Volumetria do bloco de recepção e restaurante</summary><Plate src="/exhibit/architecture/volumetria-recepcao-restaurante-01.webp" alt="Volumetria oficial da recepção e restaurante" caption="Apresentação acadêmica · slide 31"/></details>
       <details className="editorial-detail"><summary>O que o bloco reúne</summary><p>A recepção inclui concierge, loja de produtos locais, maleiro, enfermaria e administração. A área de alimentação integra salão, bar, cozinha e armazenagem, com higienização e descarte temporário previstos no programa.</p></details>
     </Exhibit>
     <Exhibit index={8} heading="O descanso também tem planta." intro="O lazer ocupa uma cota elevada, com piscinas adulta e infantil, bar de apoio e mirante. O bloco reúne ambientes de atividade e recolhimento, da brinquedoteca e academia às salas de massagem e sauna.">
@@ -105,5 +111,6 @@ export function ArchitectureExhibits({architecturalModel}:{architecturalModel:Ar
     <Exhibit index={11} heading="Um arquivo de vistas." intro="Explore a proposta em diferentes escalas, da implantação às superfícies de fachada e aos interiores. As legendas identificam o desenho, render ou fotografia usados em cada quadro.">
       <Gallery />
     </Exhibit>
+    <DevonJourney />
   </>;
 }

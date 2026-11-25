@@ -36,7 +36,7 @@ test('keeps the public plan and never requests architectural geometry without a 
   const requests:string[]=[];
   page.on('request',request=>{if(new URL(request.url()).pathname.startsWith('/models/'))requests.push(request.url());});
   await page.goto('/#implantacao');
-  await expect(page.locator('#implantacao').getByRole('button',{name:'Setores'})).toBeVisible();
+  await expect(page.locator('#implantacao').getByRole('button',{name:'Setores',exact:true})).toBeVisible();
   await expect(page.getByRole('button',{name:'Abrir modelo arquitetônico 3D'})).toHaveCount(0);
   expect(requests).toEqual([]);
 });

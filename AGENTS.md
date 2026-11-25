@@ -1,5 +1,7 @@
 # Devon Ecoresort — contexto para continuar o projeto
 
+A etapa atual está descrita no [relatório da Etapa 08](docs/STAGE_08_ARCHITECTURAL_EXPERIENCE.md).
+
 ## Como trabalhar neste repositório
 
 - Responda em português brasileiro. Explique comandos, erros e soluções em português e preserve os nomes de comandos, variáveis e sintaxe. Seja direto e use exemplos executáveis no Ubuntu.

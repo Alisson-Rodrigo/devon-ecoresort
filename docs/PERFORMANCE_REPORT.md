@@ -70,3 +70,7 @@ O acesso direto manteve a ordem de grandeza da etapa anterior. A antecipação a
 Consulte o [relatório do redesign espacial](STAGE_07_VISUAL_REDESIGN.md) para a evolução da exposição, a validação e os registros comparativos.
 
 O teste mobile limitado da etapa 07 mediu 800 ms de LCP, 2.264 ms para entrada sem aquecimento e 102 ms com antecipação. A transferência inicial foi de 201.698 B de JavaScript, com o canvas fora da abertura. A instrumentação e o comparativo completo estão na seção de desempenho do relatório da etapa.
+
+## Etapa 08
+
+Consulte o [relatório da exploração arquitetônica](STAGE_08_ARCHITECTURAL_EXPERIENCE.md) para o estado atual, o diagnóstico BIM e a validação.
