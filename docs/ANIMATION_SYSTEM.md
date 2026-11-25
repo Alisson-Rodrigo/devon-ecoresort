@@ -24,3 +24,7 @@ A câmera da geologia usa a proporção da área de desenho para recuar em telas
 ## Etapa 07
 
 Consulte o [relatório do redesign espacial](STAGE_07_VISUAL_REDESIGN.md) para a evolução da exposição, a validação e os registros comparativos.
+
+## Etapa 09
+
+Consulte o [redesign cinematográfico](STAGE_09_CINEMATIC_REDESIGN.md) para o filme em sete atos, a consulta arquitetônica e a validação.

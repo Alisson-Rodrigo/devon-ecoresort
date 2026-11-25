@@ -5,7 +5,7 @@ import { atlas } from '../lib/exhibit';
 test('opens chapters, changes atlas layers and explores the galleries', async ({page}, info) => {
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
-  await page.goto('/');
+  await page.goto('/projeto');
   const menu = page.getByRole('button', {name:'Menu', exact:true});
   const dialog = page.getByRole('dialog', {name:'Capítulos'});
   const directory = process.env.DEVON_EXHIBIT_SCREENSHOTS;
@@ -114,10 +114,10 @@ test('keeps a useful exhibit when WebGL is disabled', async ({page}) => {
     } as typeof createContext;
   });
   await page.emulateMedia({reducedMotion:'reduce'});
-  await page.goto('/#geologia');
+  await page.goto('/projeto#geologia');
   await expect(page.locator('#geologia canvas')).toHaveCount(0);
   await expect(page.locator('#geologia .specimen-fallback')).toBeVisible();
-  await page.goto('/#materiais');
+  await page.goto('/projeto#materiais');
   await page.getByRole('button',{name:'Cobogó',exact:true}).click();
   await expect(page.locator('.specimen-note')).toContainText('painéis de cobogó');
 });

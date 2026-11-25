@@ -29,7 +29,7 @@ function allowSpeculativeLoad() {
   return !connection?.saveData && !['slow-2g','2g'].includes(connection?.effectiveType ?? '');
 }
 
-export function Model({kind}:{kind:'geology'|'materials'}) {
+export function Model({kind,cinematic=false}:{kind:'geology'|'materials';cinematic?:boolean}) {
   const host = useRef<HTMLDivElement>(null);
   const [visible,setVisible] = useState(false);
   const [capable,setCapable] = useState(false);
@@ -52,6 +52,21 @@ export function Model({kind}:{kind:'geology'|'materials'}) {
     changeTimer.current=setTimeout(()=>{setIndex(next);setDeparting(false);changeTimer.current=null;},260);
   }
   const [progress,setProgress] = useState(0);
+  useEffect(()=>{
+    if(!cinematic || !visible || reduced) return;
+    let frame=0;
+    const update=()=>{
+      if(frame) return;
+      frame=requestAnimationFrame(()=>{
+        frame=0;
+        const bounds=host.current?.getBoundingClientRect();
+        if(bounds) setProgress(Math.max(0,Math.min(1,(innerHeight-bounds.top)/(innerHeight+bounds.height))));
+      });
+    };
+    update();
+    window.addEventListener('scroll',update,{passive:true});
+    return ()=>{window.removeEventListener('scroll',update);cancelAnimationFrame(frame);};
+  },[cinematic,visible,reduced]);
   useEffect(() => {
     if (kind!=='geology' || !host.current || !allowSpeculativeLoad()) return;
     let idle: number | undefined;

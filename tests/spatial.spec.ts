@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test('títulos nas âncoras ficam abaixo do cabeçalho e o progresso fica no topo', async ({page}) => {
-  await page.goto('/');
+  await page.goto('/projeto');
   await page.locator('#cinema[data-motion]').waitFor();
   for (const [id, label] of [['geologia','Origem geológica'],['implantacao','Implantação e setorização'],['materiais','Materialidade'],['sustentabilidade','Sustentabilidade']]) {
     await page.getByRole('button',{name:'Menu',exact:true}).click();
@@ -16,7 +16,7 @@ test('títulos nas âncoras ficam abaixo do cabeçalho e o progresso fica no top
 });
 
 test('geologia separa, reúne e revela a paisagem em rolagem reversível',async ({page})=>{
-  await page.goto('/#geologia');
+  await page.goto('/projeto#geologia');
   await page.locator('#cinema[data-motion]').waitFor();
   const geology=page.locator('.specimen--geology');
   for(const [ratio, phase] of [[.16,'Aproximação'],[.47,'Separação'],[.65,'Exploração'],[.76,'Reunião'],[.99,'Paisagem'],[.65,'Exploração'],[.01,'Descoberta']] as const) {

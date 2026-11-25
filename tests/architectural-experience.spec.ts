@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 test('groups navigation and connects official drawings to sector views and chalet comparisons',async({page})=>{
-  await page.goto('/');
+  await page.goto('/projeto');
   await page.getByRole('button',{name:'Menu',exact:true}).click();
   const menu=page.getByRole('dialog',{name:'Capítulos'});
   for(const label of ['Origem','Arquitetura','Experiências','Legado']) await expect(menu.getByRole('heading',{name:label,exact:true})).toBeVisible();
@@ -19,7 +19,7 @@ test('groups navigation and connects official drawings to sector views and chale
 });
 
 test('runs six implantation moments forwards and backwards and accepts manual override',async({page})=>{
-  await page.goto('/#implantacao');
+  await page.goto('/projeto#implantacao');
   await page.locator('#cinema[data-motion]').waitFor();
   const sequence=page.locator('.implantation-sequence');
   for(const phase of [1,2,3,4,5,6,2]) {

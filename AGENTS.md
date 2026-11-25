@@ -1,6 +1,6 @@
 # Devon Ecoresort — contexto para continuar o projeto
 
-A etapa atual está descrita no [relatório da Etapa 08](docs/STAGE_08_ARCHITECTURAL_EXPERIENCE.md).
+A etapa atual está descrita no [relatório da Etapa 09](docs/STAGE_09_CINEMATIC_REDESIGN.md). A raiz apresenta o filme em sete atos. A rota /projeto mantém a consulta e a apresentação acadêmica completas.
 
 ## Como trabalhar neste repositório
 

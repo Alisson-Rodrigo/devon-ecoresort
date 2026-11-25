@@ -52,6 +52,19 @@ export function SiteNavigation() {
     }
   }
 
+  useEffect(()=>{
+    if(location.hash==='#consulta-arquitetonica') {
+      const consultation=document.querySelector<HTMLDetailsElement>('#consulta-arquitetonica');
+      if(consultation) consultation.open=true;
+    }
+    const search=new URLSearchParams(location.search);
+    if(search.get('apresentar')!=='1') return;
+    search.delete('apresentar');
+    history.replaceState(history.state,'',location.pathname+(search.size?`?${search}`:'')+location.hash);
+    const frame=requestAnimationFrame(()=>{setPresenting(true);goToSlide(0);});
+    return ()=>cancelAnimationFrame(frame);
+  },[goToSlide]);
+
   const endPresentation=useCallback(()=>{
     setPresenting(false);
     if(ownsFullscreen.current && document.fullscreenElement) void document.exitFullscreen().catch(()=>undefined);

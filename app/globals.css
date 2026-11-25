@@ -371,7 +371,7 @@ body:has(.chapter-menu[open]) { overflow: hidden; }
 .specimen-display{height:clamp(18rem,42vw,41rem);position:relative;isolation:isolate;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 53%,#6d483c66,transparent 65%)}
 .specimen-canvas{position:absolute;inset:0;touch-action:pan-y}
 .specimen-fallback{width:min(55%,20rem);transform:rotate(-6deg);opacity:.9}
-.specimen-display:has(canvas) .specimen-fallback{visibility:hidden}
+.specimen-display:has(canvas[data-frame-ready]) .specimen-fallback{visibility:hidden}
 .fallback-strata{display:grid;justify-items:center;gap:.33rem}
 .fallback-strata i{height:1.1rem;background:#b58964;border-radius:55% 35% 42% 25%}
 .fallback-finish{aspect-ratio:1.8;background:var(--sample);box-shadow:0 16px 0 color-mix(in srgb,var(--sample),#000 44%)}

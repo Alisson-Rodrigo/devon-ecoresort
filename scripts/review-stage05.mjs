@@ -126,7 +126,7 @@ try {
     await page.waitForFunction(() => document.querySelector("#cinema")?.hasAttribute("data-motion"));
     if(profile==='mobile-com-antecipacao') {
       await geology.locator('.specimen-display').evaluate(element => {
-        window.scrollTo(0,element.getBoundingClientRect().top+scrollY-innerHeight-550);
+        window.scrollTo(0,Math.max(120,element.getBoundingClientRect().top+scrollY-innerHeight-550));
       });
       await page.waitForTimeout(2700);
     }

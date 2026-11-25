@@ -6,6 +6,7 @@ import './globals.css';
 import './art-direction.css';
 import './spatial-design.css';
 import './architectural-experience.css';
+import './devon-film.css';
 
 export const viewport: Viewport = { viewportFit: 'cover' };
 

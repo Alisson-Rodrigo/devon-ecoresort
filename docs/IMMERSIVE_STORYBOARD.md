@@ -21,3 +21,7 @@ As experiências A–G foram incorporadas à narrativa. Origem e Materialidade u
 ## Etapa 08
 
 Consulte o [relatório da exploração arquitetônica](STAGE_08_ARCHITECTURAL_EXPERIENCE.md) para o estado atual, o diagnóstico BIM e a validação.
+
+## Etapa 09
+
+Consulte o [redesign cinematográfico](STAGE_09_CINEMATIC_REDESIGN.md) para o filme em sete atos, a consulta arquitetônica e a validação.
