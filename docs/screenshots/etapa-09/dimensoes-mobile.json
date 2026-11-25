@@ -1,0 +1,42 @@
+{
+  "viewport": 844,
+  "document": 12784,
+  "acts": [
+    {
+      "id": "chegada",
+      "top": 0,
+      "height": 1334
+    },
+    {
+      "id": "origem",
+      "top": 1333.515625,
+      "height": 1494
+    },
+    {
+      "id": "territorio",
+      "top": 2827.390625,
+      "height": 1620
+    },
+    {
+      "id": "hospedagem",
+      "top": 4447.859375,
+      "height": 1739
+    },
+    {
+      "id": "sentir",
+      "top": 6186.484375,
+      "height": 1815
+    },
+    {
+      "id": "materiais",
+      "top": 8001.078125,
+      "height": 2705
+    },
+    {
+      "id": "contemplacao",
+      "top": 10706.234375,
+      "height": 1620
+    }
+  ],
+  "technical": 30772
+}

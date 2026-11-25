@@ -1,5 +1,7 @@
 # Devon Ecoresort — contexto para continuar o projeto
 
+A etapa atual está descrita no [relatório da Etapa 09](docs/STAGE_09_CINEMATIC_REDESIGN.md). A raiz apresenta o filme em sete atos. A rota /projeto mantém a consulta e a apresentação acadêmica completas.
+
 ## Como trabalhar neste repositório
 
 - Responda em português brasileiro. Explique comandos, erros e soluções em português e preserve os nomes de comandos, variáveis e sintaxe. Seja direto e use exemplos executáveis no Ubuntu.

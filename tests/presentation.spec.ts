@@ -5,7 +5,7 @@ test('presents the fifteen chapters, respects control focus and exits without fu
   await page.addInitScript(()=>{
     Object.defineProperty(Element.prototype,'requestFullscreen',{configurable:true,value:()=>Promise.reject(new Error('Tela cheia indisponível'))});
   });
-  await page.goto('/');
+  await page.goto('/projeto');
   const menu=page.getByRole('button',{name:'Menu',exact:true});
   await menu.click();
   await page.getByRole('button',{name:'Modo de apresentação ↗'}).click();

@@ -16,24 +16,30 @@ export function TerritoryMap() {
   </div>;
 }
 
-const planViews = [['Implantação','implantacao-geral.webp'],['Setores','setorizacao.svg'],['Fluxos e acessos','fluxos-acessos.svg'],['Topografia','topografia-terreno.webp'],['Vegetação','vegetacao.webp']];
+const planViews = [['Implantação','implantacao-geral.webp'],['Setores','setorizacao.svg'],['Fluxos e acessos','fluxos-acessos.svg'],['Topografia','topografia-terreno.webp'],['Vegetação','vegetacao.webp'],['Locação dos blocos','locacao-edificacoes.webp']];
 
-const sectorContext: Partial<Record<(typeof sectors)[number][0],{asset:string;caption:string;href?:string;link?:string}>> = {
-  'Recepção e restaurante': {asset:'architecture/volumetria-recepcao-restaurante-01.webp',caption:'Volumetria da recepção e do restaurante · apresentação acadêmica',href:'#gastronomia',link:'Ver recepção e restaurante'},
-  Lazer: {asset:'a22.webp',caption:'Pavilhão e piscinas · render A22',href:'#lazer',link:'Ver lazer e bem-estar'},
-  Hospedagem: {asset:'chalets/presidencial-volume.webp',caption:'Chalé presidencial · apresentação acadêmica',href:'#hospedagem',link:'Ver tipologias'},
-  Serviço: {asset:'architecture/volumetria-servico.webp',caption:'Volumetria do setor de serviço · apresentação acadêmica'},
+const sectorContext: Partial<Record<(typeof sectors)[number][0],{asset:string;caption:string;href?:string;link?:string;plan?:string;secondPlan?:string}>> = {
+  'Recepção e restaurante': {asset:'architecture/volumetria-recepcao-restaurante-01.webp',caption:'Volumetria da recepção e do restaurante · apresentação acadêmica',plan:'reception/planta-recepcao.webp',secondPlan:'restaurant/planta-restaurante.webp',href:'#gastronomia',link:'Ver recepção e restaurante'},
+  Lazer: {asset:'a22.webp',caption:'Pavilhão e piscinas · render A22',plan:'leisure/planta-lazer-terreo.webp',secondPlan:'wellness/planta-lazer-bem-estar.webp',href:'#lazer',link:'Ver lazer e bem-estar'},
+  Hospedagem: {asset:'chalets/presidencial-volume.webp',caption:'Chalé presidencial · apresentação acadêmica',plan:'chalets/presidencial-planta.webp',href:'#hospedagem',link:'Ver tipologias'},
+  Serviço: {asset:'architecture/volumetria-servico.webp',caption:'Volumetria do setor de serviço · apresentação acadêmica',plan:'floorplans/planta-servico.webp'},
 };
 
 export function Masterplan() {
   const [layer,setLayer] = useState(0);
   const [loaded,setLoaded] = useState<number|null>(null);
   const [sector,setSector] = useState(1);
+  const [view,setView] = useState<'perspective'|'plan'|'second'>('perspective');
+  function selectSector(index:number) {
+    if (index !== sector) setView('perspective');
+    setSector(index);
+  }
   const [large,setLarge] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const openButton = useRef<HTMLButtonElement>(null);
   const [title,description,x,y] = sectors[sector];
   const context = sectorContext[title];
+  const contextualPlan = view==='plan' ? context?.plan : view==='second' ? context?.secondPlan : undefined;
   const [layerName,filename] = planViews[layer];
   const url = `/exhibit/masterplan/${filename}`;
   function showLayer(index:number) {
@@ -42,7 +48,7 @@ export function Masterplan() {
       setLayer(index);
     }
   }
-  return <div className="atlas-widget masterplan-widget">
+  return <div className="atlas-widget masterplan-widget" id="atlas-implantacao">
     <div className="exhibit-tools plan-tabs" aria-label="Camadas da implantação">{planViews.map(([label],i)=><button key={label} aria-pressed={i===layer} onClick={()=>showLayer(i)}>{label}</button>)}</div>
     <div className="plan-workspace">
       <div className="plan-document">
@@ -51,16 +57,25 @@ export function Masterplan() {
           {layer===1 && loaded===layer && <svg className="sector-locator" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
             <path d={`M ${x} ${y} H 98`}/>
           </svg>}
-          {layer===1 && loaded===layer && sectors.map(([label,,x,y],i)=><button className="hotspot" key={label} style={{left:`${x}%`,top:`${y}%`}} aria-label={`Destacar ${label}`} aria-pressed={i===sector} onClick={()=>setSector(i)}>{i+1}</button>)}
+          {layer===1 && loaded===layer && sectors.map(([label,,x,y],i)=><button className="hotspot" key={label} style={{left:`${x}%`,top:`${y}%`}} aria-label={`Destacar ${label}`} aria-pressed={i===sector} onClick={()=>selectSector(i)}>{i+1}</button>)}
         </div>
         <div className="plan-caption"><span>{layerName} · prancha acadêmica</span><button ref={openButton} onClick={()=>{setLarge(false);dialog.current?.showModal();}}>Ampliar prancha ↗</button></div>
         {layer===2 && <p className="flow-caption">Verde · carrinhos de golfe. Ocre · veículos dos hóspedes. Roxo · serviço.</p>}
       </div>
       <aside className="sector-index">
-        <div className="exhibit-tools sector-buttons" aria-label="Setores da implantação">{sectors.map(([label],i)=><button key={label} aria-pressed={i===sector && layer===1} onClick={()=>{setSector(i);showLayer(1);}}><span>{String(i+1).padStart(2,'0')}</span>{label}</button>)}</div>
+        <div className="exhibit-tools sector-buttons" aria-label="Setores da implantação">{sectors.map(([label],i)=><button key={label} aria-pressed={i===sector && layer===1} onClick={()=>{selectSector(i);showLayer(1);}}><span>{String(i+1).padStart(2,'0')}</span>{label}</button>)}</div>
         <div className="widget-note sector-note" aria-live="polite"><h3>{title}</h3><p>{description}</p>
+          {layer===1 && <svg className="sector-closeup" viewBox={`${Math.max(0,Math.min(x-12,76))*12.98} ${Math.max(0,Math.min(y-14,72))*6.24} 311.52 174.72`} role="img" aria-label={`Recorte do setor ${title} na prancha oficial`}>
+            <image href="/exhibit/masterplan/setorizacao.svg" width="1298" height="624"/>
+            <circle cx={x*12.98} cy={y*6.24} r="8" fill="#883d28" stroke="#fff" strokeWidth="2"/>
+          </svg>}
           {context && <div className="sector-context">
-            <Plate src={`/exhibit/${context.asset}`} alt={context.caption} caption={context.caption}/>
+            {context.plan && <div className="exhibit-tools" aria-label="Representações do setor">
+              <button aria-pressed={view==='perspective'} onClick={()=>setView('perspective')}>Perspectiva</button>
+              <button aria-pressed={view==='plan'} onClick={()=>setView('plan')}>{title==='Recepção e restaurante'?'Planta da recepção':'Planta'}</button>
+              {context.secondPlan && <button aria-pressed={view==='second'} onClick={()=>setView('second')}>{title==='Lazer'?'Planta de bem-estar':'Planta do restaurante'}</button>}
+            </div>}
+            <Plate key={contextualPlan??context.asset} src={`/exhibit/${contextualPlan??context.asset}`} alt={contextualPlan ? `Planta oficial · ${title}` : context.caption} caption={contextualPlan ? 'Planta do acervo acadêmico' : context.caption} className={contextualPlan?'sector-technical':''}/>
             {context.href && <a href={context.href}>{context.link} ↗</a>}
           </div>}
         </div>
@@ -107,9 +122,10 @@ export function ChaletGallery() {
         return <article key={id} className="chalet">
           <span className="micro">Tipologia {String(i+1).padStart(2,'0')}</span>
           <h3>{name}</h3>
-          <Plate key={String(plan)} src={`/exhibit/chalets/${id}-${plan?'planta':'volume'}.webp`} alt={`${name} · ${plan?'Planta':'Perspectiva'}`} className="chalet-plate"/>
+          <Plate key={String(plan)} src={`/exhibit/chalets/${id}-${plan?'planta':'volume'}.webp`} alt={`${name} · ${plan?'Planta':'Perspectiva'}`} className={`chalet-plate ${plan?'chalet-plan':''}`}/>
           <div className="exhibit-tools"><button aria-pressed={!plan} onClick={()=>setPlans({...plans,[id]:false})}>Perspectiva</button><button aria-pressed={plan} onClick={()=>setPlans({...plans,[id]:true})}>Planta</button><a href={`/exhibit/chalets/${id}-planta.webp`}>Abrir planta ↗</a></div>
           <p>{description}</p>
+          <p className="chalet-capacity">Até {[2,3,3,6,4,4][i]} pessoas <small>· memorial, pp. 115–116</small></p>
         </article>;
       })}
     </div>
@@ -155,13 +171,13 @@ export function Gallery() {
 
 const strategyDiagrams = [
   [['Cotas do terreno','Apoios elevados','Passagem da chuva']],
-  [['Orientação e sombra','Ventilação cruzada','Conforto passivo']],
+  [['Fachadas a oeste','Proteção solar'],['Aberturas opostas','Ventilação cruzada'],['Aberturas altas','Saída do ar quente']],
   [['Resíduos orgânicos','Compostagem','Horta'],['Sol','Painéis fotovoltaicos','Energia'],['Efluentes','Tratamento previsto']],
 ];
 
 const strategies = [
   ['Solo, sombra e água','masterplan/condicionantes-ambientais.webp','Condicionantes ambientais · slide 24','Apoios elevados em alguns chalés e implantação em cotas ajudam a manter a passagem das águas pluviais. A proposta prioriza vegetação adaptada ao semiárido e áreas livres permeáveis.'],
-  ['Conforto passivo','sustainability/telhado-verde.webp','Telhado verde · figura 40 do memorial','Ventilação cruzada, aberturas altas e sombreamento acompanham a orientação dos blocos. O restaurante recebe telhado verde, e o bar da piscina tem isolamento com argila expandida.'],
+  ['Conforto passivo','sustainability/telhado-verde.webp','Telhado verde · figura 40 do memorial','O diagnóstico identifica maior incidência direta à tarde nas fachadas a oeste. No projeto, aberturas opostas favorecem a ventilação cruzada e aberturas altas permitem a saída do ar quente. O restaurante recebe telhado verde, e o bar da piscina tem isolamento com argila expandida.'],
   ['Energia e ciclos de recursos','masterplan/setorizacao.svg','Horta, compostagem e tratamento de efluentes · slide 27','O programa prevê geração fotovoltaica, tratamento de efluentes, compostagem e horta. O memorial deixa o dimensionamento para a fase executiva.'],
 ];
 
@@ -174,6 +190,7 @@ export function SustainabilityAtlas() {
       <div className="strategy-list">
         <div className="exhibit-tools">{strategies.map(([name],i)=><button key={name} aria-pressed={i===index} onClick={()=>setIndex(i)}>{name}</button>)}</div>
         <div className="widget-note" aria-live="polite"><h3>{title}</h3><p>{description}</p></div>
+        <p className="source-note">Diagrama conceitual · relações qualitativas do memorial</p>
         <div key={index} className="strategy-diagrams" aria-label="Relações propostas no projeto">
           {strategyDiagrams[index].map((nodes)=><ol key={nodes[0]} className="strategy-route">
             {nodes.map((label,i)=><li key={label}>

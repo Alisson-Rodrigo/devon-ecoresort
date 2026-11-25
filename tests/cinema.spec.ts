@@ -16,7 +16,7 @@ test('shows the five scenes and reverses the day-to-night transition', async ({ 
     if (response.status() >= 400) errors.push(`${response.status()} ${response.url()}`);
   });
 
-  await page.goto('/');
+  await page.goto('/projeto');
   await expect(page.locator('#cinema')).toHaveAttribute('data-motion', 'true');
   const brand = page.getByRole('heading', { name: 'DEVON ECORESORT' }).getByRole('img');
   await expect(brand).toHaveAttribute('src', '/brand/devon-ivory.svg');
@@ -83,7 +83,7 @@ test('shows the five scenes and reverses the day-to-night transition', async ({ 
 });
 
 test('navigates by keyboard and restores focus from the menu', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/projeto');
   await expect(page.locator('#cinema')).toHaveAttribute('data-motion', 'true');
   const menu = page.getByRole('button', { name: 'Menu', exact: true });
   await menu.press('Enter');
@@ -100,14 +100,14 @@ test('navigates by keyboard and restores focus from the menu', async ({ page }) 
 });
 
 test('keeps a direct chapter link in view after motion initializes', async ({ page }) => {
-  await page.goto('/#transformacao');
+  await page.goto('/projeto#transformacao');
   await expect(page.locator('#cinema')).toHaveAttribute('data-motion', 'true');
   await expect(page.locator('#transformacao h2')).toBeInViewport();
 });
 
 test('presents both renders without motion when requested', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
+  await page.goto('/projeto');
   await expect(page.locator('#cinema')).not.toHaveAttribute('data-motion');
   await page.getByRole('link', { name: 'A transformação' }).click();
   await expect(page.locator('#transformacao .scene-frame')).toHaveCSS('position', 'relative');
@@ -117,7 +117,7 @@ test('presents both renders without motion when requested', async ({ page }) => 
 
 test('preserves the storyboard without JavaScript', async ({ browser }, info) => {
   const tab = await browser.newPage({ javaScriptEnabled: false, baseURL: info.project.use.baseURL });
-  await tab.goto('/');
+  await tab.goto('/projeto');
   await expect(tab.getByRole('heading', { name: 'DEVON ECORESORT' })).toBeVisible();
   await tab.getByRole('link', { name: 'A contemplação' }).press('Enter');
   await expect(tab.getByRole('heading', { name: /O tempo desacelera/ })).toBeInViewport();

@@ -1,4 +1,15 @@
-export function AcademicCredits() {
+import { OfficialBrand } from './official-brand';
+
+export function AcademicCredits({compact=false}:{compact?:boolean}) {
+  if(compact) return <footer id="creditos" className="film-credits" tabIndex={-1}>
+    <div><OfficialBrand/><p className="micro">Projeto acadêmico de arquitetura</p></div>
+    <dl>
+      <div><dt>Autoria</dt><dd>Jamille Leal Brito Rocha</dd></div>
+      <div><dt>Orientação</dt><dd>Verika Michelle de Pádua Rios Magalhães</dd></div>
+      <div><dt>Arquitetura e Urbanismo · 2026.2</dt><dd>Centro Universitário Santo Agostinho — UNIFSA</dd></div>
+    </dl>
+    <a href="#chegada" className="micro">Voltar à chegada ↑</a>
+  </footer>;
   return (
     <footer id="creditos" className="credits" tabIndex={-1}>
       <div className="credits-intro">

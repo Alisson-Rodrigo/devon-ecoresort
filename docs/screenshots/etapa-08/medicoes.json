@@ -1,0 +1,24 @@
+{
+  "mobile-limitado": {
+    "lcp": 836,
+    "cls": 0,
+    "draws": 0,
+    "jsBytes": 203619,
+    "heroBytes": 98978,
+    "canvasAtHero": 0,
+    "canvasMs": 2253,
+    "settledDraws": 456,
+    "idleDraws": 0
+  },
+  "mobile-com-antecipacao": {
+    "lcp": 776,
+    "cls": 0,
+    "draws": 0,
+    "jsBytes": 203619,
+    "heroBytes": 98978,
+    "canvasAtHero": 0,
+    "canvasMs": 114,
+    "settledDraws": 464,
+    "idleDraws": 0
+  }
+}

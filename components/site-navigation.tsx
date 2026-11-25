@@ -8,6 +8,13 @@ import { OfficialBrand } from './official-brand';
 
 const navigation = [chapters[0], chapters[1], ...atlas.slice(0,3), chapters[2], ...atlas.slice(3), chapters[3], chapters[4], { id:'creditos', title:'Créditos acadêmicos' }];
 
+const chapterGroups = [
+  ['Origem',['chegada','origem','geologia','capadocia','localizacao']],
+  ['Arquitetura',['conceito','implantacao','indicadores']],
+  ['Experiências',['hospedagem','gastronomia','lazer','materiais']],
+  ['Legado',['sustentabilidade','galeria','creditos']],
+] as const;
+
 const presentationChapters = navigation.filter(({id})=>!['territorio','transformacao','contemplacao'].includes(id));
 
 export function SiteNavigation() {
@@ -44,6 +51,19 @@ export function SiteNavigation() {
       void document.documentElement.requestFullscreen().catch(()=>{ownsFullscreen.current=false;});
     }
   }
+
+  useEffect(()=>{
+    if(location.hash==='#consulta-arquitetonica') {
+      const consultation=document.querySelector<HTMLDetailsElement>('#consulta-arquitetonica');
+      if(consultation) consultation.open=true;
+    }
+    const search=new URLSearchParams(location.search);
+    if(search.get('apresentar')!=='1') return;
+    search.delete('apresentar');
+    history.replaceState(history.state,'',location.pathname+(search.size?`?${search}`:'')+location.hash);
+    const frame=requestAnimationFrame(()=>{setPresenting(true);goToSlide(0);});
+    return ()=>cancelAnimationFrame(frame);
+  },[goToSlide]);
 
   const endPresentation=useCallback(()=>{
     setPresenting(false);
@@ -159,7 +179,9 @@ export function SiteNavigation() {
           </form>
         </div>
         <nav aria-label="Capítulos do Devon Ecoresort">
-          {navigation.map(({ id, title }) => (
+          {chapterGroups.map(([group,ids])=><div className="chapter-group" key={group}>
+            <h3 className="micro">{group}</h3>
+            {navigation.filter(({id})=>(ids as readonly string[]).includes(id)).map(({ id, title }) => (
             <a key={id} href={`#${id}`}
               onPointerEnter={id==='geologia'?warmSpecimenRenderer:undefined}
               onFocus={id==='geologia'?warmSpecimenRenderer:undefined} aria-current={navigation[activeChapter]?.id === id ? 'location' : undefined} onClick={() => {
@@ -174,6 +196,23 @@ export function SiteNavigation() {
               <span>{title}</span><span aria-hidden="true">↗</span>
             </a>
           ))}
+          {group==='Arquitetura' && <a href="#consulta-arquitetonica" onClick={()=>{
+            const consultation=document.querySelector<HTMLDetailsElement>('#consulta-arquitetonica');
+            if(consultation) consultation.open=true;
+            destination.current='consulta-arquitetonica';
+            dialog.current?.close();
+          }}>Consulta arquitetônica <span aria-hidden="true">↗</span></a>}
+          {group==='Experiências' && <a href="#jornada" onClick={()=>{
+            destination.current='jornada';
+            dialog.current?.close();
+          }}>Uma jornada pelo Devon <span aria-hidden="true">↗</span></a>}
+          </div>)}
+          <div className="chapter-group chapter-interludes"><h3 className="micro">Interlúdios</h3>
+            {navigation.filter(({id})=>['territorio','transformacao','contemplacao'].includes(id)).map(({id,title})=><a key={id} href={`#${id}`} onClick={()=>{
+              destination.current=id;
+              dialog.current?.close();
+            }}>{title} <span aria-hidden="true">↗</span></a>)}
+          </div>
         </nav>
         <button className="presentation-entry micro" hidden={presenting} onClick={startPresentation}>Modo de apresentação ↗</button>
       </dialog>

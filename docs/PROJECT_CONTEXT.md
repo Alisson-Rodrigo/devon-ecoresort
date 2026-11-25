@@ -38,3 +38,11 @@ A exposição agora contextualiza o Devoniano, a Capadócia Nordestina e o progr
 ## Etapa 07
 
 Consulte o [relatório do redesign espacial](STAGE_07_VISUAL_REDESIGN.md) para a evolução da exposição, a validação e os registros comparativos.
+
+## Etapa 08
+
+Consulte o [relatório da exploração arquitetônica](STAGE_08_ARCHITECTURAL_EXPERIENCE.md) para o estado atual, o diagnóstico BIM e a validação.
+
+## Etapa 09
+
+Consulte o [redesign cinematográfico](STAGE_09_CINEMATIC_REDESIGN.md) para o filme em sete atos, a consulta arquitetônica e a validação.

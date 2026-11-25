@@ -75,7 +75,7 @@ function Layers({turn,progress,reduced,separation,low}:Motion & {low:boolean}) {
   </group></group>;
 }
 
-function Sample({index,turn,reduced,low,departing}:Pick<SceneProps,'index'|'turn'|'reduced'|'departing'> & {low:boolean}) {
+function Sample({index,turn,reduced,low,departing,progress}:Pick<SceneProps,'index'|'turn'|'reduced'|'departing'|'progress'> & {low:boolean}) {
   const group=useRef<Group>(null);
   const sample=useRef<Mesh>(null);
   const invalidate=useThree(state=>state.invalidate);
@@ -93,12 +93,13 @@ function Sample({index,turn,reduced,low,departing}:Pick<SceneProps,'index'|'turn
   useEffect(()=>()=>{texture.map.dispose();texture.bump.dispose();geometry.dispose();},[texture,geometry]);
   const elapsed=useRef(0);
   useEffect(()=>{elapsed.current=0;invalidate();},[index,turn,reduced,departing,invalidate]);
+  useEffect(()=>invalidate(),[progress,invalidate]);
   useFrame(({camera,pointer},delta)=>{
     if(!group.current) return;
     elapsed.current+=Math.min(delta,.06);
     const opening=reduced?1:Math.min(1,elapsed.current*(departing?3.85:2.3));
     const blend=reduced?1:1-Math.exp(-Math.min(delta,.1)*7);
-    const target=.61+turn*.68+(reduced?0:pointer.x*.35);
+    const target=.61+turn*.68+(reduced?0:pointer.x*.35+progress*.95);
     const tilt=.13+(reduced?0:-pointer.y*.23);
     group.current.rotation.y=MathUtils.lerp(group.current.rotation.y,target,blend);
     group.current.rotation.x=MathUtils.lerp(group.current.rotation.x,tilt,blend);
@@ -129,7 +130,12 @@ function Sample({index,turn,reduced,low,departing}:Pick<SceneProps,'index'|'turn
 
 function QualityMonitor() {
   const slowFrames=useRef(0);
-  useFrame(({viewport,setDpr},delta)=>{
+  const firstFrame=useRef(true);
+  useFrame(({gl,viewport,setDpr},delta)=>{
+    if (firstFrame.current) {
+      firstFrame.current=false;
+      requestAnimationFrame(()=>{gl.domElement.dataset.frameReady='true';});
+    }
     if (viewport.dpr<=1 || delta>.14) return;
     slowFrames.current = delta>.035 ? slowFrames.current+1 : Math.max(0,slowFrames.current-1);
     if (slowFrames.current>=8) setDpr(1);
@@ -148,6 +154,6 @@ export default function ModelCanvas({kind,index,turn,progress,reduced,separation
     <directionalLight position={[3,1,-4]} color="#a9bcd2" intensity={1.65}/>
     <QualityMonitor/>
     <Ground low={low}/>
-    {kind==='geology'?<Layers {...{turn,progress,reduced,low,separation}}/>:<Sample {...{index,turn,reduced,low,departing}}/>}
+    {kind==='geology'?<Layers {...{turn,progress,reduced,low,separation}}/>:<Sample {...{index,turn,reduced,low,departing,progress}}/>}
   </Canvas>;
 }
