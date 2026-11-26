@@ -34,20 +34,25 @@ cleanup() {
   exit "$result"
 }
 trap cleanup EXIT
-# Limita o pacote recebido a 256 MiB e recusa links, dispositivos e caminhos externos.
+# Limita o pacote e permite apenas links relativos internos usados pelo pnpm.
 head -c 268435457 > "$workspace/release.tar.gz"
 [[ $(stat -c %s "$workspace/release.tar.gz") -le 268435456 ]]
 mkdir "$release"
 python3 - "$workspace/release.tar.gz" "$release" <<'PY'
-import pathlib, sys, tarfile
+import os, pathlib, sys, tarfile
+root = pathlib.Path(sys.argv[2]).resolve()
 with tarfile.open(sys.argv[1], 'r:gz') as archive:
     members = archive.getmembers()
     if len(members) > 100000 or sum(m.size for m in members) > 1073741824:
         raise ValueError('Pacote excede o limite')
     for member in members:
         path = pathlib.PurePosixPath(member.name)
-        if path.is_absolute() or '..' in path.parts or not (member.isfile() or member.isdir()):
+        if path.is_absolute() or '..' in path.parts or not (member.isfile() or member.isdir() or member.issym()):
             raise ValueError('Entrada não permitida: ' + member.name)
+        if member.issym():
+            target = pathlib.Path(os.path.abspath(root / path.parent / member.linkname))
+            if pathlib.PurePosixPath(member.linkname).is_absolute() or not target.is_relative_to(root):
+                raise ValueError('Link externo não permitido: ' + member.name)
     archive.extractall(sys.argv[2], members=members, filter='data')
 PY
 test -s "$release/server.js"

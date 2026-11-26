@@ -33,10 +33,15 @@ jobs:
         env:
           NEXT_TELEMETRY_DISABLED: '1'
       - run: pnpm typecheck
-      - name: Preparar runtime standalone dos testes
+      - name: Empacotar e isolar runtime standalone dos testes
         run: |
           cp -r public .next/standalone/
           cp -r .next/static .next/standalone/.next/
+          printf '%s\n' "$GITHUB_SHA" > .next/standalone/.deployment-revision
+          tar --hard-dereference -czf devon-release.tar.gz -C .next/standalone .
+          runtime=$(mktemp -d /tmp/devon-runtime.XXXXXX)
+          tar -xzf devon-release.tar.gz -C "$runtime"
+          printf 'DEVON_TEST_RUNTIME=%s\n' "$runtime" >> "$GITHUB_ENV"
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:e2e --workers=2
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -47,11 +52,6 @@ jobs:
             test-results/
             playwright-report/
           retention-days: 7
-      - name: Preparar pacote standalone
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        run: |
-          printf '%s\n' "$GITHUB_SHA" > .next/standalone/.deployment-revision
-          tar --dereference --hard-dereference -czf devon-release.tar.gz -C .next/standalone .
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:

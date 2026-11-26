@@ -6,7 +6,7 @@ O workflow `.github/workflows/deploy.yml` valida pull requests para `main` e pub
 
 1. Ubuntu 24.04, Node 22.23.1 e pnpm 12.18.0 instalam o lockfile.
 2. ESLint, build, TypeScript e Playwright Chromium desktop/mobile precisam passar.
-3. O pacote Next.js standalone inclui `public`, `.next/static` e o SHA do commit. O artefato fica no Actions por sete dias.
+3. Os testes rodam com o pacote extraído em uma pasta isolada em `/tmp`, sem depender do `node_modules` do checkout. Links relativos internos do pnpm são preservados e validados na extração. O pacote Next.js standalone inclui `public`, `.next/static` e o SHA do commit. O artefato fica no Actions por sete dias.
 4. Um job separado recebe os secrets e transmite o pacote via SSH com a chave de host fixada.
 5. A VPS valida o pacote, instala em `/var/www/devon-releases/ci-<SHA>-<timestamp>` e troca `/var/www/devon-current`. Reinicia apenas `devon-ecoresort` na porta interna 9010.
 6. Se as rotas `/`, `/projeto` ou HTTPS local falharem, restaura o destino e a configuração anteriores. Há uma breve interrupção durante o restart do Devon.

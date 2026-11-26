@@ -12,7 +12,7 @@ export default defineConfig({
     { name: 'mobile', use: { ...devices['iPhone 13'], defaultBrowserType: 'chromium', viewport: { width: 390, height: 844 } } },
   ],
   webServer: process.env.PLAYWRIGHT_BASE_URL ? undefined : {
-    command: process.env.CI ? 'node .next/standalone/server.js' : 'pnpm start --hostname 127.0.0.1 --port 3001',
+    command: process.env.CI ? 'node "$DEVON_TEST_RUNTIME/server.js"' : 'pnpm start --hostname 127.0.0.1 --port 3001',
     env: { HOSTNAME: '127.0.0.1', PORT: '3001' },
     url: baseURL,
   },
