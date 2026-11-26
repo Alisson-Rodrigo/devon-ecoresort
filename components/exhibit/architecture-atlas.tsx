@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { chalets } from '../../lib/exhibit';
+import { subscribeViewport } from '../../lib/viewport-motion';
 import { Plate } from './visual';
 
 const movements = [
@@ -22,32 +23,30 @@ export function ImplantationSequence() {
     const element=host.current;
     const room=element?.firstElementChild;
     if(!element || !room) return;
-    let frame=0;
-    const update=()=>{
-      if(frame) return;
-      frame=requestAnimationFrame(()=>{
-        frame=0;
-        const max=element.offsetHeight-room.clientHeight;
-        if(getComputedStyle(room).position!=='sticky' || max<=0) return;
-        const offset=parseFloat(getComputedStyle(room).top)-element.getBoundingClientRect().top;
-        setPhase(Math.max(0,Math.min(movements.length-1,Math.floor(offset/max*movements.length))));
-      });
-    };
+    if (!('IntersectionObserver' in window)) return;
+    let stop: (() => void) | undefined;
+    let start=0;
+    let distance=0;
     const observer=new IntersectionObserver(([entry])=>{
-      if(entry.isIntersecting) {
-        window.addEventListener('scroll',update,{passive:true});
-        update();
-      } else window.removeEventListener('scroll',update);
+      stop?.();
+      stop=entry.isIntersecting ? subscribeViewport(({ y, layout })=>{
+        if(layout) {
+          const style=getComputedStyle(room);
+          distance=style.position==='sticky' ? element.offsetHeight-room.clientHeight : 0;
+          start=y+element.getBoundingClientRect().top-(parseFloat(style.top)||0);
+        }
+        const next=distance>0 ? Math.floor((y-start)/distance*movements.length) : 0;
+        setPhase(Math.max(0,Math.min(movements.length-1,next)));
+      }) : undefined;
     },{rootMargin:'120px 0px'});
     observer.observe(element);
-    window.addEventListener('resize',update);
-    return ()=>{observer.disconnect();window.removeEventListener('scroll',update);window.removeEventListener('resize',update);cancelAnimationFrame(frame);};
+    return ()=>{observer.disconnect();stop?.();};
   },[]);
   const [title,asset,description]=movements[current];
   return <div className="implantation-sequence" ref={host} data-phase={current+1}>
     <div className="implantation-room">
       <div className="implantation-frame" data-phase={current+1}>
-        <Plate key={asset} src={`/exhibit/${asset}`} alt={title} className="implantation-image"/>
+        <Plate src={`/exhibit/${asset}`} alt={title} className="implantation-image"/>
       </div>
       <div className="implantation-caption">
         <div><p className="micro">A arquitetura nasce do território</p><h3>{title}</h3><p>{description}</p></div>
@@ -71,7 +70,7 @@ export function ChaletComparison() {
   return <details className="editorial-detail chalet-comparison">
     <summary>Comparar plantas de chalés</summary>
     <p>As pranchas são apresentadas em seu enquadramento original. Consulte as cotas de cada desenho para comparar dimensões.</p>
-    <div className="comparison-grid">
+    <div className="comparison-grid" data-image-sequence="vertical">
       {([[left,setLeft],[right,setRight]] as const).map(([value,set],i)=>{
         const [name,id,description]=chalets[value];
         const src=`/exhibit/chalets/${id}-planta.webp`;
@@ -79,7 +78,7 @@ export function ChaletComparison() {
           <label>Planta {i+1} <select value={value} onChange={event=>set(Number(event.target.value))}>
             {chalets.map(([label,key],index)=><option key={key} value={index}>{label}</option>)}
           </select></label>
-          <Plate key={id} src={src} alt={`Planta comparativa · ${name}`} caption={description}/>
+          <Plate src={src} alt={`Planta comparativa · ${name}`} caption={description}/>
           <a href={src}>Consultar planta integral ↗</a>
         </div>;
       })}

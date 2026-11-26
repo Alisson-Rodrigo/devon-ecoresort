@@ -1,10 +1,10 @@
 # Experiências WebGL
 
-A Origem Geológica usa sete malhas extrudadas com contornos irregulares, microvariação de altura, texturas de grão procedurais e iluminação direcional quente. A posição na janela controla aproximação e rotação. Girar e Separar camadas permitem inspecionar a amostra com teclado e toque. O objeto é identificado como representação conceitual de arenito.
+A Origem Geológica usa sete malhas com fraturas, juntas e foliação contínua. A textura e o microrelevo derivam de um recorte de `figura-04-tres-irmaos.webp`, com projeção nos três eixos para conservar a leitura das superfícies. A posição na janela controla a aproximação e a rotação. Girar e Separar camadas permitem inspecionar a amostra com teclado e toque. O objeto é identificado como representação conceitual de arenito.
 
-A Materialidade apresenta pedra, madeira, cerâmica, vidro e cobogó. O seletor altera malha, cor, relevo e rugosidade. A seção usa amostras ilustrativas e, quando selecionadas, reproduções do catálogo do memorial identificadas separadamente. O vidro é translúcido e o cobogó tem aberturas geométricas.
+A Materialidade apresenta pedra, madeira, cerâmica, vidro e cobogó. As amostras de pedra, madeira e cerâmica usam texturas e relevo derivados das imagens de Pedra Moledo, forro amadeirado e tijolinho do acervo. Os derivados ficam em `public/exhibit/materials/textures/`. O vidro usa transmissão com espessura e reflexos de estúdio. A amostra ilustrativa de cobogó usa blocos chanfrados com vazios atravessáveis pela luz.
 
-As cenas carregam o módulo WebGL sob demanda. O canvas é montado quando visível e removido fora da área observada. A resolução de renderização tem DPR máximo de 1,4. As malhas e texturas criadas pela aplicação são liberadas ao desmontar. Quando WebGL 2 falha, a área exibe uma alternativa gráfica e o conteúdo editorial permanece disponível. A preferência de movimento reduzido desativa a reação de câmera à rolagem e ao cursor. Os controles explícitos continuam disponíveis.
+As cenas carregam o módulo WebGL sob demanda. O canvas é montado quando visível e pausa fora da área observada. O DPR é adaptativo, limitado a 1,55 no desktop e a 1,12 em telas com toque ou processadores mais limitados. Malhas e mapas de relevo gerados em execução são liberados ao desmontar. A cena mostra fotografias do acervo até o primeiro quadro WebGL e mantém essa alternativa quando WebGL 2 está indisponível. A preferência de movimento reduzido desativa a reação da câmera à rolagem e ao cursor. Os controles explícitos continuam disponíveis.
 
 ## Modelo arquitetônico
 

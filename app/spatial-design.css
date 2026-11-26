@@ -59,7 +59,7 @@
   isolation: auto;
 }
 .specimen--geology .specimen-canvas { inset: 4% 13% 4%; opacity: var(--geology-object); }
-.specimen--geology .specimen-fallback { opacity: var(--geology-object); }
+.specimen--geology .specimen-fallback { opacity: var(--geology-object); background-position: 50% 48%; }
 .specimen--geology .geology-number {
   z-index: 0;
   top: 56%;

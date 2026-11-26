@@ -56,8 +56,11 @@ test('keeps the complete photo sequence and archive link with reduced motion',as
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.goto('/');
   await expect(page.locator('[data-film-motion]')).toHaveCount(0);
+  await page.locator('#sentir').scrollIntoViewIfNeeded();
   await expect(page.getByRole('img',{name:'Interior da sala de massagem'})).toBeVisible();
+  await page.locator('#contemplacao').scrollIntoViewIfNeeded();
   await expect(page.getByRole('img',{name:'Lago e arquitetura iluminada à noite'})).toBeVisible();
+  await expect(page.locator('[data-scroll-state]')).toHaveCount(0);
   await expect(page.getByRole('link',{name:/Conheça o projeto/})).toHaveAttribute('href','/projeto#consulta-arquitetonica');
 });
 
@@ -76,9 +79,15 @@ test('keeps usable photography and geological fallback without WebGL or JavaScri
   try {
     const staticPage=await context.newPage();
     await staticPage.goto(new URL('/',page.url()).href);
+    await staticPage.getByRole('link',{name:'Abrir versão completa sem JavaScript'}).click();
     await expect(staticPage.locator('.devon-film > [data-act]')).toHaveCount(7);
-    await expect(staticPage.getByRole('img',{name:'Lago e arquitetura iluminada à noite'})).toBeVisible();
+    const photo=staticPage.getByRole('img',{name:'Lago e arquitetura iluminada à noite'});
+    await photo.scrollIntoViewIfNeeded();
+    await expect.poll(()=>photo.evaluate(node=>(node as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
     await expect(staticPage.getByRole('link',{name:/Conheça o projeto/})).toBeVisible();
+    await staticPage.getByRole('link',{name:/Lazer e bem-estar/}).click();
+    await expect(staticPage).toHaveURL(/\/leitura\/projeto#lazer$/);
+    await expect(staticPage.getByRole('heading',{name:'O descanso também tem planta.'})).toBeInViewport();
   } finally {
     await context.close();
   }

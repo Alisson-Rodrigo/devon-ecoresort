@@ -4,7 +4,9 @@ import dynamic from 'next/dynamic';
 import { Component, useEffect, useRef, useState, type ReactNode } from 'react';
 import { geologySequence } from '../../lib/geology-sequence';
 import { finishes } from '../../lib/exhibit';
+import { finishSurface } from '../../lib/specimen-assets';
 import { loadSpecimenRenderer, warmSpecimenRenderer } from '../../lib/specimen-loader';
+import { subscribeViewport } from '../../lib/viewport-motion';
 import { Plate } from './visual';
 
 const ModelCanvas = dynamic(loadSpecimenRenderer, {ssr:false});
@@ -48,34 +50,47 @@ export function Model({kind,cinematic=false}:{kind:'geology'|'materials';cinemat
       setIndex(next);
       return;
     }
+    const finish = finishes[next];
+    if ('asset' in finish) {
+      const preview = new Image();
+      preview.src = finishSurface(finish.asset);
+    }
     setDeparting(true);
     changeTimer.current=setTimeout(()=>{setIndex(next);setDeparting(false);changeTimer.current=null;},260);
   }
   const [progress,setProgress] = useState(0);
   useEffect(()=>{
-    if(!cinematic || !visible || reduced) return;
-    let frame=0;
-    const update=()=>{
-      if(frame) return;
-      frame=requestAnimationFrame(()=>{
-        frame=0;
-        const bounds=host.current?.getBoundingClientRect();
-        if(bounds) setProgress(Math.max(0,Math.min(1,(innerHeight-bounds.top)/(innerHeight+bounds.height))));
-      });
-    };
-    update();
-    window.addEventListener('scroll',update,{passive:true});
-    return ()=>{window.removeEventListener('scroll',update);cancelAnimationFrame(frame);};
-  },[cinematic,visible,reduced]);
+    const element=host.current;
+    if(!element || !visible || reduced || (!cinematic && kind!=='geology')) return;
+    const room=element.closest<HTMLElement>('[data-geology-room]');
+    const section=room?.parentElement;
+    let start=0;
+    let distance=0;
+    return subscribeViewport(({y,height,layout})=>{
+      if(layout) {
+        if(kind==='geology' && room && section) {
+          const style=getComputedStyle(room);
+          distance=style.position==='sticky' ? section.offsetHeight-room.offsetHeight : 0;
+          start=y+section.getBoundingClientRect().top-(parseFloat(style.top)||0);
+        } else if(cinematic) {
+          const bounds=element.getBoundingClientRect();
+          distance=height+bounds.height;
+          start=y+bounds.top-height;
+        }
+      }
+      const next=distance>0 ? Math.max(0,Math.min(1,(y-start)/distance)) : 0;
+      setProgress(Math.round(next*1000)/1000);
+    });
+  },[cinematic,kind,visible,reduced]);
   useEffect(() => {
-    if (kind!=='geology' || !host.current || !allowSpeculativeLoad()) return;
+    if (kind!=='geology' || !host.current || !allowSpeculativeLoad() || !('IntersectionObserver' in window)) return;
     let idle: number | undefined;
     let timer: ReturnType<typeof setTimeout> | undefined;
     let inRange = false;
     const anticipate = () => {
       if (!inRange || window.scrollY < 96) return;
       nearby.disconnect();
-      window.removeEventListener('scroll', anticipate);
+      stop();
       const warm = () => { if (detectWebGL()) warmSpecimenRenderer(); };
       if ('requestIdleCallback' in window) idle=window.requestIdleCallback(warm,{timeout:650});
       else timer=setTimeout(warm,180);
@@ -85,15 +100,16 @@ export function Model({kind,cinematic=false}:{kind:'geology'|'materials';cinemat
       anticipate();
     },{rootMargin:'900px 0px'});
     nearby.observe(host.current);
-    window.addEventListener('scroll',anticipate,{passive:true});
+    const stop=subscribeViewport(anticipate);
     return () => {
       nearby.disconnect();
-      window.removeEventListener('scroll',anticipate);
+      stop();
       if (idle !== undefined) window.cancelIdleCallback(idle);
       if (timer !== undefined) clearTimeout(timer);
     };
   },[kind]);
   useEffect(() => {
+    if (!('IntersectionObserver' in window)) return;
     const query = matchMedia('(prefers-reduced-motion: reduce)');
     const sync = () => setReduced(query.matches);
     query.addEventListener('change',sync);
@@ -105,27 +121,6 @@ export function Model({kind,cinematic=false}:{kind:'geology'|'materials';cinemat
     if (host.current) observer.observe(host.current);
     return () => {observer.disconnect();query.removeEventListener('change',sync);};
   },[]);
-  useEffect(() => {
-    if (!visible || reduced || kind !== 'geology') return;
-    let frame = 0;
-    const update = () => {
-      if (frame) return;
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        const room=host.current?.closest<HTMLElement>('[data-geology-room]');
-        const section=room?.parentElement;
-        if(!room||!section)return;
-        const distance=section.offsetHeight-room.offsetHeight;
-        const pinned=getComputedStyle(room).position==='sticky';
-        const top=Number.parseFloat(getComputedStyle(room).top)||0;
-        setProgress(pinned && distance>0 ? Math.min(1,Math.max(0,(top-section.getBoundingClientRect().top)/distance)) : 0);
-      });
-    };
-    update();
-    addEventListener('scroll',update,{passive:true});
-    addEventListener('resize',update);
-    return () => {removeEventListener('scroll',update);removeEventListener('resize',update);cancelAnimationFrame(frame);};
-  },[kind,reduced,visible]);
   const sequence=geologySequence(reduced?0:progress);
   const exploded=manual===true;
   const separation=manual===null?sequence.spread:Number(manual);
@@ -137,6 +132,8 @@ export function Model({kind,cinematic=false}:{kind:'geology'|'materials';cinemat
     ['/exhibit/a15.webp','Panorama da fachada envidraçada · render A15'],
     ['/exhibit/materials/moodboard.webp','Moodboard de materiais · memorial acadêmico'],
   ][index];
+  const preview = kind === 'geology' ? '/exhibit/geology/arenito-paisagem.webp'
+    : 'asset' in item ? finishSurface(item.asset) : application[0];
   return <div className={`specimen specimen--${kind}`} ref={host} data-geology-phase={kind==='geology'?sequence.phase:undefined}
     style={kind==='geology'?{
       '--geology-land':`${sequence.landscape*100}%`, '--geology-number':String(.14+sequence.number*.63), '--geology-object':String(1-sequence.landscape*.72),
@@ -150,10 +147,8 @@ export function Model({kind,cinematic=false}:{kind:'geology'|'materials';cinemat
           </div>
           <span className="geology-number" aria-hidden="true">380.000.000</span>
         </>}
-        <div className={`specimen-fallback ${kind==='geology'?'fallback-strata':'fallback-finish'}`} aria-hidden="true" style={{'--sample':item.color} as React.CSSProperties}>
-          {kind==='geology' && Array.from({length:7},(_,i)=><i key={i} style={{width:`${92-i*7}%`,opacity:1-i*.07,translate:`${i%2*5}px`}}/>)}
-        </div>
-        {capable && visible && <RendererBoundary><div className="specimen-canvas" aria-hidden="true"><ModelCanvas {...{kind,index,turn,progress,reduced,separation,departing}}/></div></RendererBoundary>}
+        <div className="specimen-fallback" aria-hidden="true" style={{'--sample-preview': `url("${preview}")`} as React.CSSProperties}/>
+        {capable && <RendererBoundary><div className="specimen-canvas" aria-hidden="true"><ModelCanvas active={visible} {...{kind,index,turn,progress,reduced,separation,departing}}/></div></RendererBoundary>}
       </div>
       <div className="specimen-bar">
         <span>{kind==='geology'?'Arenito · representação conceitual':'Amostra volumétrica ilustrativa'}</span>
@@ -165,7 +160,7 @@ export function Model({kind,cinematic=false}:{kind:'geology'|'materials';cinemat
         </div>}
       </div>
     </div>
-    {kind==='materials' && <div key={item.name} className="material-note" aria-live="polite">
+    {kind==='materials' && <div className="material-note" aria-live="polite">
       <Plate src={application[0]} alt={application[1]} caption={application[1]} className="material-application"/>
       <p className="specimen-note"><strong>{item.name}.</strong> {item.description}</p>
     </div>}

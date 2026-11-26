@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import { ScrollImage } from '../scroll-image';
 
 const journey = [
   ['À sombra do pórtico','/renders/a06.webp','O pórtico marca a chegada junto à via de acesso.','Render A06'],
@@ -11,13 +11,13 @@ const journey = [
 ] as const;
 
 export function DevonJourney() {
-  return <section id="jornada" tabIndex={-1} className="devon-journey" aria-labelledby="journey-title">
+  return <>
     <header><h2 id="journey-title">Uma jornada pelo Devon.</h2><p>Sequência editorial de vistas do projeto acadêmico em diferentes escalas.</p></header>
     {journey.map(([title,src,description,source])=><figure className="journey-frame" key={src}>
-      <div className="journey-image"><Image src={src} fill unoptimized sizes="100vw" alt={`${title} · ${source}`}/></div>
+      <div className="journey-image"><ScrollImage src={src} alt={`${title} · ${source}`}/></div>
       <figcaption><span className="micro">{source}</span><h3>{title}</h3><p>{description}</p></figcaption>
     </figure>)}
-  </section>;
+  </>;
 }
 
 export function ArchitectureConsultation({hasModel}:{hasModel:boolean}) {

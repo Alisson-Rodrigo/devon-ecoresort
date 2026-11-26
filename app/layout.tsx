@@ -7,6 +7,7 @@ import './art-direction.css';
 import './spatial-design.css';
 import './architectural-experience.css';
 import './devon-film.css';
+import './scroll-reveal.css';
 
 export const viewport: Viewport = { viewportFit: 'cover' };
 
@@ -16,5 +17,8 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="pt-BR"><body>{children}</body></html>;
+  return <html lang="pt-BR"><body>
+    <noscript><style>{'.scroll-image:not([src]), .render:has(> .scroll-image:not([src])), section:has(.progressive-slot), footer:has(.progressive-slot){display:none}.day-night-gallery > noscript{display:contents}'}</style></noscript>
+    {children}
+  </body></html>;
 }
