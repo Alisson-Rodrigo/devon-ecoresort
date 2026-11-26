@@ -1,6 +1,6 @@
 # Devon Ecoresort — contexto para continuar o projeto
 
-A etapa atual está descrita no [relatório da Etapa 09](docs/STAGE_09_CINEMATIC_REDESIGN.md). A raiz apresenta o filme em sete atos. A rota /projeto mantém a consulta e a apresentação acadêmica completas...
+A etapa atual está descrita no [relatório da Etapa 09](docs/STAGE_09_CINEMATIC_REDESIGN.md). A raiz apresenta seis experiências fotográficas em fluxo natural e autoria, reconstruídas conforme o briefing de frontend. A rota /projeto mantém a consulta e a apresentação acadêmica completas. O código da landing page está em `components/home/`, com tokens em `app/devon-home.css` e conteúdo em `lib/home.ts`. A validação e os registros atuais constam do relatório da Etapa 09.
 
 
 
@@ -58,7 +58,7 @@ A suíte sobe o build em `127.0.0.1:3001`. Para usar um servidor já iniciado, d
 
 ## Mapa do código
 
-- `app/page.tsx` compõe a exposição e prepara a imagem oficial da abertura. `app/globals.css`, `app/art-direction.css` e `app/spatial-design.css` definem as bases e os refinamentos visuais.
+- `app/page.tsx` abre a landing page de `components/home/`, com conteúdo em `lib/home.ts`, fontes locais antecipadas e estilos isolados em `app/devon-home.css`. A rota `/projeto` usa a exposição acadêmica e suas bases em `app/globals.css`, `app/art-direction.css` e `app/spatial-design.css`.
 - `components/cinema/` reúne as cenas cinematográficas e as animações GSAP/ScrollTrigger. `components/site-navigation.tsx` cuida de menu, progresso, foco e modo de apresentação.
 - `components/exhibit/` reúne mapas, implantação, galeria, materiais e geologia. `lib/exhibit.ts` guarda dados editoriais. `lib/geology-sequence.ts` converte a rolagem em estado reversível.
 - `components/architecture/` e `lib/architectural-*.ts` implementam e validam a visualização arquitetônica opcional.
@@ -67,7 +67,18 @@ A suíte sobe o build em `127.0.0.1:3001`. Para usar um servidor já iniciado, d
 
 ## Verificação e próximos insumos
 
-- Última validação da interface: build, TypeScript e ESLint aprovados, 26 testes Playwright aprovados no Chromium desktop e mobile. A suíte cobre navegação, sobreposição nas âncoras, rolagem reversa, hotspots, zoom, modo de apresentação, movimento reduzido, ausência de WebGL e ausência de JavaScript. Na auditoria local, 30 originais conferiram por SHA-256.
+- Validação atual da reconstrução: build, TypeScript e ESLint aprovados; suíte completa com 49 testes aprovados e uma duplicação da matriz omitida, em execução serial. A rodada final da landing page com AVIF aprovou 11 casos e omitiu a mesma duplicação. Consulte o relatório da Etapa 09 para acessibilidade, métricas e a limitação dos testes WebGL concorrentes.
+- Validação histórica da Etapa 07: 26 testes Playwright aprovados no Chromium desktop e mobile. A suíte cobre navegação, sobreposição nas âncoras, rolagem reversa, hotspots, zoom, modo de apresentação, movimento reduzido, ausência de WebGL e ausência de JavaScript. Na auditoria local, 30 originais conferiram por SHA-256.
 - Na comparação mobile limitada com a Etapa 06, a entrada na geologia sem aquecimento caiu de 4,67 s para 2,26 s. Com antecipação, passou de 113 ms para 102 ms. O LCP do hero passou de 724 ms para 800 ms. São medidas de laboratório. Falta validar em celulares físicos e projetores.
 - Em telas baixas, no modo de apresentação e com movimento reduzido, a geologia prioriza a leitura e o controle manual quando WebGL está disponível. Sem WebGL, há uma alternativa gráfica. Geologia e amostras são representações conceituais.
 - O arquivo de origem do modelo chama-se `TCC - ECORESORT(Recuperação).rvt`. A próxima etapa 3D depende de receber ou exportar o terreno e a implantação a partir dele, conferir geometria, norte, escala e pontos de controle, e registrar os arquivos em `public/models/manifest.json`. O build estático só oferece o visualizador após aprovar e validar o manifesto. A implantação pública atual usa as pranchas e os renders oficiais. Consulte o [contrato GLB/GLTF](docs/GLB_ASSET_CONTRACT.md) e o [checklist](docs/3D_INTEGRATION_CHECKLIST.md).
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

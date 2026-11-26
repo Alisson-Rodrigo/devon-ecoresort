@@ -47,7 +47,8 @@ function Layers({turn, progress, reduced, separation, low}: Motion & {low: boole
 
   useFrame(({camera, pointer, size}, delta) => {
     if (!specimen.current) return;
-    const blend = reduced ? 1 : 1 - Math.exp(-Math.min(delta, .1) * 7);
+    // A stalled software frame must settle immediately instead of queuing many expensive redraws.
+    const blend = reduced || delta > .14 ? 1 : 1 - Math.exp(-delta * 7);
     const scene = geologySequence(progress);
     const framing = 1 + Math.max(0, 1.49 - size.width / Math.max(1, size.height)) * .68;
     let moving = false;
@@ -164,7 +165,7 @@ function Sample({index, turn, reduced, low, departing, progress}: Omit<SceneProp
     const solid = 'asset' in finish;
     const viewpoint = solid ? 1.96 : 1.10;
     const framing = 1 + Math.max(0, 1.32 - size.width / Math.max(1, size.height)) * .4;
-    const blend = reduced ? 1 : 1 - Math.exp(-Math.min(delta, .1) * 8);
+    const blend = reduced || delta > .14 ? 1 : 1 - Math.exp(-delta * 8);
     const angle = (solid ? -.31 : -.36) + turn * .65 + (reduced ? 0 : .23 * progress + pointer.x * .12);
     const scale = departing && !reduced ? .965 : 1;
     group.rotation.y = MathUtils.lerp(group.rotation.y, angle, blend);
