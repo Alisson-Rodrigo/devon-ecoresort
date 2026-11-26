@@ -1,0 +1,33 @@
+{
+  "source": "WhatsApp Image 2026-11-24 at 19.19.12.jpeg",
+  "sha256": "cebf12e59d8661ad84fe58ff297174ea6097852a7825c59ca085a552c4bf33c6",
+  "settings": {
+    "quality": 55,
+    "effort": 6,
+    "chromaSubsampling": "4:4:4"
+  },
+  "desktop": {
+    "format": "heif",
+    "width": 1600,
+    "height": 685,
+    "channels": 3,
+    "premultiplied": false,
+    "hasAlpha": false,
+    "size": 115387
+  },
+  "mobile": {
+    "format": "heif",
+    "width": 640,
+    "height": 685,
+    "channels": 3,
+    "premultiplied": false,
+    "hasAlpha": false,
+    "size": 45446
+  },
+  "mobileCrop": {
+    "left": 345,
+    "top": 0,
+    "width": 640,
+    "height": 685
+  }
+}
