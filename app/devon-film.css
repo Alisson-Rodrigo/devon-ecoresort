@@ -58,7 +58,7 @@
 .film-stage .film-window { display: grid; }
 .film-shot { position: relative; isolation: isolate; min-height: 78svh; background: #29281f; overflow: clip; }
 .film-image { object-fit: cover; }
-.film-shot > .film-image { z-index: -2; }
+.film-shot > .film-image, .film-shot > noscript > .film-image { z-index: -2; }
 .film-shot::after { z-index: -1; }
 .film-shot figcaption { position: absolute; inset: 5.25rem var(--gutter) auto auto; color: #fff9ec; background: #29241fdd; padding: .42rem .62rem; letter-spacing: .1em; }
 .film-detail { position: absolute; inset: auto max(var(--gutter),8%) 16% auto; width: min(29vw,28rem); aspect-ratio: 1.22; border: 1px solid #eee4c88f; overflow: clip; }
@@ -100,6 +100,9 @@ html:not([data-presentation]) #cinema[data-film-motion] .film-origin .geology-ro
 #cinema[data-film-motion] .film-stage { min-height: inherit; }
 #cinema[data-film-motion] .film-shot { position: absolute; inset: 0; }
 #cinema[data-film-motion] .film-shot:not(:first-child) { visibility: hidden; }
+#cinema[data-film-motion] :is(.film-shot:not(:first-child), .film-bridge[data-image-cue]) { transition: opacity .2s ease-out; }
+#cinema[data-film-motion] :is(.film-shot:not(:first-child), .film-bridge[data-image-cue]):has(> img:not([data-image-loaded])) { opacity: 0; }
+#cinema[data-film-motion] .film-detail:has(> img:not([data-image-loaded])) { opacity: 0; }
 #cinema[data-film-motion] .film-stage-copy { position: absolute; z-index: 7; inset: auto auto 4svh var(--gutter); padding: 0; width: min(75vw,48rem); text-shadow: 0 1px 15px #16140d; }
 #cinema[data-film-motion] .film-stage-copy:focus-within { clip-path: none !important; transform: none !important; }
 #cinema[data-film-motion] .film-bridge { display: block; }

@@ -1,8 +1,9 @@
 import type { ArchitecturalModel } from '../../lib/architectural-model';
 import type { ReactNode } from 'react';
-import { ArchitectureExhibits, LandExhibits } from '../exhibit/exhibits';
+import { Exhibit } from '../exhibit/exhibits';
 import { StrataLines } from '../exhibit/strata-lines';
 import { OfficialBrand } from '../official-brand';
+import { SectionContent } from '../section-content';
 import { chapters, renders } from '../../lib/narrative';
 import { CinemaMotion } from './cinema-motion';
 import { RenderPicture } from './render-picture';
@@ -22,9 +23,9 @@ function Scene({ index, children, reveal = false }: { index: number; children: R
   );
 }
 
-export function Cinema({architecturalModel}:{architecturalModel:ArchitecturalModel|null}) {
+export function Cinema({ architecturalModel, staticContent }: { architecturalModel: ArchitecturalModel | null; staticContent?: boolean }) {
   return (
-    <main id="cinema" aria-label="Narrativa Devon Ecoresort">
+    <main id="cinema" aria-label="Narrativa Devon Ecoresort" data-scroll-cue-fallback={staticContent ? '' : undefined}>
       <Scene index={0}>
         <RenderPicture render={renders.arrival} priority />
         <div className="arrival-copy">
@@ -38,43 +39,28 @@ export function Cinema({architecturalModel}:{architecturalModel:ArchitecturalMod
           <span aria-hidden="true" />
         </a>
       </Scene>
-      <Scene index={1} reveal>
-        <StrataLines className="origin-etching"/>
-        <div className="scene-copy origin-copy">
-          <h2>380.000.000</h2>
-          <p>Antes da arquitetura, existia a paisagem.</p>
-          <p className="origin-context">A leitura do projeto começa nas formações da Capadócia Nordestina. Seu tempo geológico orienta o nome, o olhar sobre o terreno e a maneira de percorrê-lo.</p>
-          <span className="fine-rule" aria-hidden="true" />
-        </div>
-      </Scene>
-      <LandExhibits />
-      <Scene index={2} reveal>
-        <RenderPicture render={renders.territory} />
-        <div className="scene-copy territory-copy">
-          <h2>Uma arquitetura<br />que nasce da terra.</h2>
-          <span className="fine-rule" aria-hidden="true" />
-        </div>
-      </Scene>
-      <ArchitectureExhibits architecturalModel={architecturalModel} />
-      <Scene index={3}>
-        <div className="day-night-gallery">
-          <RenderPicture render={renders.day} />
-          <RenderPicture render={renders.night} />
-        </div>
-        <div className="scene-copy transformation-copy">
-          <h2>A transformação.</h2>
-          <span className="fine-rule" aria-hidden="true" />
-        </div>
-      </Scene>
-      <Scene index={4} reveal>
-        <RenderPicture render={renders.contemplation} />
-        <div className="scene-copy contemplation-copy">
-          <h2>O tempo desacelera.<br />O espaço convida à permanência.</h2>
-          <span className="fine-rule" aria-hidden="true" />
-        </div>
-        <a className="scroll-invite micro" href="#creditos">Créditos do projeto<span aria-hidden="true" /></a>
-      </Scene>
-      <CinemaMotion />
+      <Scene index={1} reveal><SectionContent name="origem" staticContent={staticContent}/></Scene>
+      <section id="geologia" tabIndex={-1} className="exhibit geology-exhibit" aria-label="Origem geológica">
+        <SectionContent name="geologia" staticContent={staticContent}/>
+      </section>
+      <Exhibit name="capadocia" staticContent={staticContent}/>
+      <Exhibit name="localizacao" staticContent={staticContent}/>
+      <Scene index={2} reveal><SectionContent name="territorio" staticContent={staticContent}/></Scene>
+      <Exhibit name="conceito" staticContent={staticContent}/>
+      <Exhibit name="implantacao" staticContent={staticContent} architecturalModel={architecturalModel}/>
+      <Exhibit name="indicadores" staticContent={staticContent}/>
+      <Exhibit name="hospedagem" staticContent={staticContent}/>
+      <Exhibit name="gastronomia" staticContent={staticContent}/>
+      <Exhibit name="lazer" staticContent={staticContent}/>
+      <Exhibit name="materiais" staticContent={staticContent}/>
+      <Exhibit name="sustentabilidade" staticContent={staticContent}/>
+      <Exhibit name="galeria" staticContent={staticContent}/>
+      <section id="jornada" tabIndex={-1} className="devon-journey" aria-label="Uma jornada pelo Devon">
+        <SectionContent name="jornada" staticContent={staticContent}/>
+      </section>
+      <Scene index={3}><SectionContent name="transformacao" staticContent={staticContent}/></Scene>
+      <Scene index={4} reveal><SectionContent name="contemplacao" staticContent={staticContent}/></Scene>
+      {!staticContent && <CinemaMotion/>}
     </main>
   );
 }

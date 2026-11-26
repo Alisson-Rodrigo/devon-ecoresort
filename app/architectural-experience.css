@@ -44,9 +44,6 @@
 .journey-frame h3 { font: 500 clamp(2.45rem,6vw,6rem)/.94 var(--font-editorial); margin: .35rem 0 .65rem; }
 
 @media (prefers-reduced-motion:no-preference) {
-  html:not([data-presentation]) #cinema[data-motion] .implantation-frame[data-phase] .plate { animation: implantation-reveal .58s cubic-bezier(.2,.7,.25,1) both; }
-  html:not([data-presentation]) #cinema[data-motion] .implantation-frame[data-phase="3"] .plate { animation-name: implantation-routes; }
-  html:not([data-presentation]) #cinema[data-motion] .implantation-frame:is([data-phase="5"],[data-phase="6"]) .plate { animation-name: implantation-perspective; }
   @media (min-height:720px) {
     html:not([data-presentation]) #cinema[data-motion] .implantation-sequence { min-height: 295svh; }
     html:not([data-presentation]) #cinema[data-motion] .implantation-room { position: sticky; top: calc(var(--chrome-height) + .65rem); }
@@ -57,9 +54,6 @@
     .journey-frame figcaption { animation: journey-text linear both; animation-timeline: --journey-view; animation-range: entry 30% entry 95%; }
   }
 }
-@keyframes implantation-reveal { from { clip-path: inset(20% 12% 20% 12%); } to { clip-path: inset(0); } }
-@keyframes implantation-routes { from { clip-path: inset(0 68% 0 0); } to { clip-path: inset(0); } }
-@keyframes implantation-perspective { from { transform: scale(.94); clip-path: inset(22% 0); } to { transform: none; clip-path: inset(0); } }
 @keyframes journey-depth { from { transform: scale(1.065) translateY(-2%); clip-path: inset(9% 0 0); } to { transform: scale(1.13) translateY(2%); clip-path: inset(0); } }
 @keyframes journey-text { from { transform: translateY(1.6rem); } to { transform: none; } }
 @media (max-width:767px) {
@@ -74,10 +68,6 @@
 .sector-closeup { width: 100%; height: 7rem; display: block; margin-top: .7rem; background: #e7dac7; }
 .sector-technical img { object-fit: contain; }
 .sector-context > .exhibit-tools { margin-bottom: .55rem; }
-@media (prefers-reduced-motion:no-preference) {
-  .sector-context > .plate { animation: implantation-reveal .42s ease-out both; }
-  #hospedagem .chalet-plate { animation: implantation-perspective .48s ease-out both; }
-}
 
 .geology-room:has([data-geology-phase="Tempo profundo"]) .geology-text {
   background: linear-gradient(90deg,#f0e5cde8,#eee1c9);

@@ -1,9 +1,11 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import { atlas } from '../lib/exhibit';
 import { chapters } from '../lib/narrative';
 import { warmSpecimenRenderer } from '../lib/specimen-loader';
+import { subscribeViewport } from '../lib/viewport-motion';
 import { OfficialBrand } from './official-brand';
 
 const navigation = [chapters[0], chapters[1], ...atlas.slice(0,3), chapters[2], ...atlas.slice(3), chapters[3], chapters[4], { id:'creditos', title:'Créditos acadêmicos' }];
@@ -17,7 +19,7 @@ const chapterGroups = [
 
 const presentationChapters = navigation.filter(({id})=>!['territorio','transformacao','contemplacao'].includes(id));
 
-export function SiteNavigation() {
+export function SiteNavigation({ reading = false }: { reading?: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
   const progress = useRef<HTMLElement>(null);
@@ -99,45 +101,41 @@ export function SiteNavigation() {
   },[presenting,quiet,slide,endPresentation,goToSlide]);
 
   useEffect(() => {
-    const milestones = navigation.map(({ id }) => document.getElementById(id)!);
-    let frame = 0;
+    const milestones = new Map<string, { top: number; height: number }>();
+    const previous = new Map<string, string>();
+    let distance = 0;
 
-    function update() {
-      frame = 0;
-      const midpoint = window.innerHeight / 2;
-      const chapter = milestones.findLastIndex((section) => section.getBoundingClientRect().top <= midpoint);
+    return subscribeViewport(({ y, height, layout }) => {
+      if (layout) {
+        distance = document.documentElement.scrollHeight - height;
+        for (const {id} of navigation) {
+          const bounds = document.getElementById(id)?.getBoundingClientRect();
+          if (bounds) milestones.set(id, { top: y + bounds.top, height: bounds.height });
+        }
+      }
+
+      const midpoint = y + height / 2;
+      const chapter = navigation.findLastIndex(({id}) => (milestones.get(id)?.top ?? Infinity) <= midpoint);
       const current=Math.max(0,chapter);
       setActiveChapter(current);
       if(presenting) {
         const projected=presentationChapters.findIndex(item=>item.id===navigation[current].id);
         if(projected>=0) setSlide(projected);
       }
-      const distance = document.documentElement.scrollHeight - innerHeight;
-      progress.current?.style.setProperty('--journey', String(distance > 0 ? Math.min(1,scrollY / distance) : 0));
+      function write(key: string, fraction: number) {
+        const value = fraction.toFixed(4);
+        if (value === previous.get(key)) return;
+        previous.set(key, value);
+        progress.current?.style.setProperty(key, value);
+      }
+      write('--journey', distance > 0 ? Math.min(1, y / distance) : 0);
 
       chapters.forEach(({id}, index) => {
-        const section = document.getElementById(id)!;
-        const { top, height } = section.getBoundingClientRect();
-        const fraction = Math.min(1, Math.max(0, (midpoint - top) / height));
-        progress.current?.style.setProperty(`--progress-${index}`, String(fraction));
+        const bounds = milestones.get(id);
+        if (!bounds?.height) return;
+        write(`--progress-${index}`, Math.min(1, Math.max(0, (midpoint - bounds.top) / bounds.height)));
       });
-    }
-
-    function queueUpdate() {
-      if (!frame) frame = window.requestAnimationFrame(update);
-    }
-
-    update();
-    window.addEventListener('scroll', queueUpdate, { passive: true });
-    window.addEventListener('resize', queueUpdate);
-    const layout = new ResizeObserver(queueUpdate);
-    layout.observe(document.body);
-    return () => {
-      window.cancelAnimationFrame(frame);
-      window.removeEventListener('scroll', queueUpdate);
-      window.removeEventListener('resize', queueUpdate);
-      layout.disconnect();
-    };
+    });
   }, [presenting]);
 
   function restoreFocus() {
@@ -214,6 +212,7 @@ export function SiteNavigation() {
             }}>{title} <span aria-hidden="true">↗</span></a>)}
           </div>
         </nav>
+        {!reading && <Link className="reading-access micro" prefetch={false} href="/leitura/projeto">Versão de leitura ↗</Link>}
         <button className="presentation-entry micro" hidden={presenting} onClick={startPresentation}>Modo de apresentação ↗</button>
       </dialog>
       {presenting && <aside className="presentation-controls" aria-label="Modo de apresentação">

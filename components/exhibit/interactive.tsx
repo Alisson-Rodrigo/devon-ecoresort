@@ -10,7 +10,7 @@ export function TerritoryMap() {
   return <div className="atlas-widget">
     <div className="exhibit-tools" aria-label="Escalas do mapa">{maps.map(([label],i)=><button key={label} aria-pressed={i===index} onClick={()=>setIndex(i)}>{label}</button>)}</div>
     <div className="map-grid">
-      <Plate key={asset} src={`/exhibit/masterplan/${asset}.webp`} alt={`Mapa oficial · ${name}`} caption="Cartografia da apresentação acadêmica · adaptação de Rocha (2026)" className="map-plate"/>
+      <Plate src={`/exhibit/masterplan/${asset}.webp`} alt={`Mapa oficial · ${name}`} caption="Cartografia da apresentação acadêmica · adaptação de Rocha (2026)" className="map-plate"/>
       <div className="widget-note" aria-live="polite"><small>Escala {index+1} / {maps.length}</small><h3>{name}</h3><p>{description}</p></div>
     </div>
   </div>;
@@ -53,7 +53,7 @@ export function Masterplan() {
     <div className="plan-workspace">
       <div className="plan-document">
         <div className="plan-wrap" data-layer={layer}>
-          <Plate key={layer} src={url} alt={layerName} className="plan-plate" onLoad={()=>setLoaded(layer)}/>
+          <Plate src={url} alt={layerName} className="plan-plate" onLoad={()=>setLoaded(layer)}/>
           {layer===1 && loaded===layer && <svg className="sector-locator" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
             <path d={`M ${x} ${y} H 98`}/>
           </svg>}
@@ -75,7 +75,7 @@ export function Masterplan() {
               <button aria-pressed={view==='plan'} onClick={()=>setView('plan')}>{title==='Recepção e restaurante'?'Planta da recepção':'Planta'}</button>
               {context.secondPlan && <button aria-pressed={view==='second'} onClick={()=>setView('second')}>{title==='Lazer'?'Planta de bem-estar':'Planta do restaurante'}</button>}
             </div>}
-            <Plate key={contextualPlan??context.asset} src={`/exhibit/${contextualPlan??context.asset}`} alt={contextualPlan ? `Planta oficial · ${title}` : context.caption} caption={contextualPlan ? 'Planta do acervo acadêmico' : context.caption} className={contextualPlan?'sector-technical':''}/>
+            <Plate src={`/exhibit/${contextualPlan??context.asset}`} alt={contextualPlan ? `Planta oficial · ${title}` : context.caption} caption={contextualPlan ? 'Planta do acervo acadêmico' : context.caption} className={contextualPlan?'sector-technical':''}/>
             {context.href && <a href={context.href}>{context.link} ↗</a>}
           </div>}
         </div>
@@ -116,13 +116,13 @@ export function ChaletGallery() {
   }
   return <div className="chalet-sequence"><div className="chalet-sticky">
     <div className="rail-controls exhibit-tools"><button onClick={()=>move(-1)}>← Anterior</button><button onClick={()=>move(1)}>Próximo →</button></div>
-    <div ref={rail} className="chalet-rail" tabIndex={0} aria-label="Galeria horizontal de tipologias">
+    <div ref={rail} className="chalet-rail" data-image-sequence="horizontal" tabIndex={0} aria-label="Galeria horizontal de tipologias">
       {chalets.map(([name,id,description],i)=>{
         const plan = Boolean(plans[id]);
         return <article key={id} className="chalet">
           <span className="micro">Tipologia {String(i+1).padStart(2,'0')}</span>
           <h3>{name}</h3>
-          <Plate key={String(plan)} src={`/exhibit/chalets/${id}-${plan?'planta':'volume'}.webp`} alt={`${name} · ${plan?'Planta':'Perspectiva'}`} className={`chalet-plate ${plan?'chalet-plan':''}`}/>
+          <Plate src={`/exhibit/chalets/${id}-${plan?'planta':'volume'}.webp`} alt={`${name} · ${plan?'Planta':'Perspectiva'}`} className={`chalet-plate ${plan?'chalet-plan':''}`}/>
           <div className="exhibit-tools"><button aria-pressed={!plan} onClick={()=>setPlans({...plans,[id]:false})}>Perspectiva</button><button aria-pressed={plan} onClick={()=>setPlans({...plans,[id]:true})}>Planta</button><a href={`/exhibit/chalets/${id}-planta.webp`}>Abrir planta ↗</a></div>
           <p>{description}</p>
           <p className="chalet-capacity">Até {[2,3,3,6,4,4][i]} pessoas <small>· memorial, pp. 115–116</small></p>
@@ -156,7 +156,7 @@ export function Gallery() {
   function step(delta:number) {setPhoto(value=>(value+delta+visible.length)%visible.length);}
   return <>
     <div className="exhibit-tools gallery-filters" aria-label="Categorias da galeria">{['Todos',...works.map(([label])=>label)].map(label=><button key={label} aria-pressed={label===category} onClick={()=>{setCategory(label);setPhoto(0);}}>{label}</button>)}</div>
-    <div className="gallery-spread">{visible.map(([label,asset,caption],i)=><button key={label} aria-label={`Ampliar: ${caption}`} onClick={event=>{trigger.current=event.currentTarget;setPhoto(i);dialog.current?.showModal();}}>
+    <div className="gallery-spread" data-image-sequence="vertical">{visible.map(([label,asset,caption],i)=><button key={label} aria-label={`Ampliar: ${caption}`} onClick={event=>{trigger.current=event.currentTarget;setPhoto(i);dialog.current?.showModal();}}>
       <Plate src={`/exhibit/${asset}`} alt={caption} caption={caption}/>
     </button>)}</div>
     <dialog className="gallery-dialog" ref={dialog} aria-label="Visualização ampliada" onClose={()=>trigger.current?.focus()} onKeyDown={event=>{
@@ -186,7 +186,7 @@ export function SustainabilityAtlas() {
   const [title,source,caption,description] = strategies[index];
   return <>
     <div className="concept-spread sustainability-spread">
-      <Plate key={source} src={`/exhibit/${source}`} alt={caption} caption={caption}/>
+      <Plate src={`/exhibit/${source}`} alt={caption} caption={caption}/>
       <div className="strategy-list">
         <div className="exhibit-tools">{strategies.map(([name],i)=><button key={name} aria-pressed={i===index} onClick={()=>setIndex(i)}>{name}</button>)}</div>
         <div className="widget-note" aria-live="polite"><h3>{title}</h3><p>{description}</p></div>

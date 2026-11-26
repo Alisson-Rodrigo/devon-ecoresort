@@ -59,6 +59,7 @@ test('shows the five scenes and reverses the day-to-night transition', async ({ 
   await expect(day).toHaveCSS('opacity', '1');
   await expect(night).toHaveCSS('opacity', '0');
   await expect.poll(() => day.locator('img').evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+  expect(await night.locator('img').getAttribute('src')).toBeNull();
   await capture('04-portico-dia');
   await moveWithinScene(page, 'transformacao', 0.5);
   await expect.poll(() => day.evaluate((el) => Number(getComputedStyle(el).opacity))).toBeLessThan(0.03);
@@ -103,6 +104,7 @@ test('keeps a direct chapter link in view after motion initializes', async ({ pa
   await page.goto('/projeto#transformacao');
   await expect(page.locator('#cinema')).toHaveAttribute('data-motion', 'true');
   await expect(page.locator('#transformacao h2')).toBeInViewport();
+  expect(await page.locator('#transformacao .render--a07 img').getAttribute('src')).toBeNull();
 });
 
 test('presents both renders without motion when requested', async ({ page }) => {
@@ -118,6 +120,7 @@ test('presents both renders without motion when requested', async ({ page }) => 
 test('preserves the storyboard without JavaScript', async ({ browser }, info) => {
   const tab = await browser.newPage({ javaScriptEnabled: false, baseURL: info.project.use.baseURL });
   await tab.goto('/projeto');
+  await tab.getByRole('link', { name: 'Abrir versão completa sem JavaScript' }).click();
   await expect(tab.getByRole('heading', { name: 'DEVON ECORESORT' })).toBeVisible();
   await tab.getByRole('link', { name: 'A contemplação' }).press('Enter');
   await expect(tab.getByRole('heading', { name: /O tempo desacelera/ })).toBeInViewport();

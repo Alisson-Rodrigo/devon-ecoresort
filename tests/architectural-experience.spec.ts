@@ -13,6 +13,7 @@ test('groups navigation and connects official drawings to sector views and chale
   await expect(page.getByRole('img',{name:'Recorte do setor Recepção e restaurante na prancha oficial'})).toBeVisible();
   await page.getByRole('button',{name:'Planta do restaurante',exact:true}).click();
   await expect(page.getByRole('img',{name:'Planta oficial · Recepção e restaurante'})).toHaveAttribute('src',/planta-restaurante/);
+  await page.locator('#hospedagem').scrollIntoViewIfNeeded();
   await page.getByText('Comparar plantas de chalés',{exact:true}).click();
   await page.getByLabel('Planta 2').selectOption({label:'Padrão acessível'});
   await expect(page.getByRole('img',{name:'Planta comparativa · Padrão acessível'})).toBeVisible();

@@ -140,10 +140,6 @@
 .plan-scroll { overflow: auto; max-height: 74svh; overscroll-behavior: contain; }
 .plan-scroll[data-large] .expanded-plate { width: 200%; }
 .plan-scroll[data-large] .expanded-plate .plate-image { height: auto; aspect-ratio: 2.08; }
-.map-grid .plate { animation-name: cartography-reveal; }
-@keyframes cartography-reveal { from { clip-path: inset(16% 12%); opacity: .5; } to { clip-path: inset(0); opacity: 1; } }
-.chalet-plate { animation-name: plan-reveal; }
-@keyframes plan-reveal { from { clip-path: inset(0 30% 0 0); opacity: .55; } to { clip-path: inset(0); opacity: 1; } }
 .hospitality-spread { max-width: var(--exhibit-width); margin-inline: auto; display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(1.1rem,3vw,3rem); }
 .hospitality-perspective .plate-image { aspect-ratio: .81; }
 .hospitality-spread .double-plate { display: grid; gap: 1.15rem; }

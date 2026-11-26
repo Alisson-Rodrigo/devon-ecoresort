@@ -8,6 +8,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { cameraAt, chooseLevel, type ArchitecturalModel, type ModelLayer, type Point } from '../../lib/architectural-model';
+import { subscribeViewport } from '../../lib/viewport-motion';
 
 const origin:Point=[0,0,0];
 type AssetState={status:'loading';progress:number}|{status:'ready'|'error';progress:number};
@@ -208,18 +209,17 @@ export default function ViewerCanvas({model}:{model:ArchitecturalModel}) {
   },[]);
   useEffect(()=>{
     if(!follow||reduced||!onScreen) return;
-    let frame=0;
-    const sync=()=>{
-      if(frame)return;
-      frame=requestAnimationFrame(()=>{
-        frame=0;
+    let start=0;
+    let distance=0;
+    return subscribeViewport(({y,height,layout})=>{
+      if(layout) {
         const bounds=stage.current?.getBoundingClientRect();
-        if(bounds)setProgress(Math.max(0,Math.min(1,(innerHeight-bounds.top)/(innerHeight+bounds.height))));
-      });
-    };
-    addEventListener('scroll',sync,{passive:true});
-    sync();
-    return ()=>{removeEventListener('scroll',sync);cancelAnimationFrame(frame);};
+        if(!bounds) return;
+        start=y+bounds.top-height;
+        distance=height+bounds.height;
+      }
+      if(distance) setProgress(Math.max(0,Math.min(1,(y-start)/distance)));
+    });
   },[follow,onScreen,reduced]);
 
   const landmark=follow&&!reduced
@@ -265,7 +265,7 @@ export default function ViewerCanvas({model}:{model:ArchitecturalModel}) {
     </div>
     <p className="architecture-status" role="status">{!onScreen?'Modelo pausado.':failures?'Um ou mais arquivos não carregaram. A prancha oficial continua disponível.':ready?'Modelo carregado. Arraste para girar ou use as vistas.':`Carregando modelos · ${loaded}%`}</p>
     <div className="architecture-stage" ref={stage} data-architecture-stage>
-      {onScreen&&<Canvas camera={{position:[...model.viewpoints[0].position],near:.1,far:5000,fov:43}} dpr={[1,1.4]} frameloop="demand">
+      <Canvas camera={{position:[...model.viewpoints[0].position],near:.1,far:5000,fov:43}} dpr={[1,1.4]} frameloop={onScreen?'demand':'never'}>
         <color attach="background" args={[night?'#16222e':'#e8e0d0']}/>
         <hemisphereLight args={[night?'#98b8ff':'#ffffff','#776149',night?1.1:2.2]}/>
         <directionalLight position={[36,78,-42]} color={night?'#a7bbff':'#ffe1b7'} intensity={night?1.1:2.4}/>
@@ -283,7 +283,7 @@ export default function ViewerCanvas({model}:{model:ArchitecturalModel}) {
             <button className="architecture-pin" aria-label={spot.label} onClick={()=>select(spot.sector,spot.building)}>+</button>
           </Html>;
         })}
-      </Canvas>}
+      </Canvas>
     </div>
     <div className="exhibit-tools" aria-label="Elementos do modelo">
       {model.hotspots.map(spot=><button key={spot.id} aria-pressed={selected?.id===spot.sector&&selected.building===spot.building} onClick={()=>{setVisible([spot.sector]);select(spot.sector,spot.building);}}>{spot.label}</button>)}

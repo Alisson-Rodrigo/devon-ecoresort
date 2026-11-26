@@ -294,6 +294,73 @@ body:has(.chapter-menu[open]) { overflow: hidden; }
 .exhibit h3{font:550 clamp(2rem,4vw,4rem)/.95 var(--font-editorial);margin:.45rem 0 .8rem}
 .plate{min-width:0}
 .plate-image{position:relative;overflow:hidden;aspect-ratio:4/3;background:rgb(137 120 93 / 10%);isolation:isolate}
+.scroll-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.scroll-image:not([src]) {
+  opacity: 0;
+}
+.progressive-slot {
+  --section-reserve: var(--section-desktop);
+  min-block-size: var(--section-reserve);
+  width: 100%;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  padding-block-start: min(28svh, 13rem);
+  text-align: center;
+}
+.progressive-slot button {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.progressive-slot p[role="status"] {
+  opacity: 0;
+  animation: section-wait .2s .7s var(--motion-enter) forwards;
+}
+@keyframes section-wait {
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .progressive-slot p[role="status"] {
+    animation-timing-function: steps(1, end);
+  }
+}
+.scene-frame:has(> .progressive-slot), .exhibit:has(> .progressive-slot) {
+  padding-block: 0;
+}
+.credits > .progressive-slot, .film-credits > .progressive-slot {
+  grid-column: 1 / -1;
+}
+.film-origin > .progressive-slot, .film-habitar > .progressive-slot {
+  color: var(--film-ink);
+}
+.film-habitar:has(> .progressive-slot) {
+  background: var(--film-paper);
+}
+.reading-link {
+  background: #eee2ca;
+  color: #2d271d;
+  text-align: center;
+  padding: 1rem var(--gutter);
+}
+.reading-link a {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.film-header ~ noscript .reading-link {
+  margin-block-start: var(--chrome-height);
+}
+@media (max-width: 767px) {
+  .progressive-slot {
+    --section-reserve: var(--section-mobile);
+  }
+}
 .plate-image img{object-fit:cover}
 .plate figcaption,.source-note{font-size:.73rem;margin-top:.8rem;line-height:1.5}
 .plate figcaption{padding-top:.55rem;border-top:1px solid var(--rule)}
@@ -370,11 +437,8 @@ body:has(.chapter-menu[open]) { overflow: hidden; }
 .specimen{width:100%;max-width:90rem;margin-inline:auto}
 .specimen-display{height:clamp(18rem,42vw,41rem);position:relative;isolation:isolate;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 53%,#6d483c66,transparent 65%)}
 .specimen-canvas{position:absolute;inset:0;touch-action:pan-y}
-.specimen-fallback{width:min(55%,20rem);transform:rotate(-6deg);opacity:.9}
+.specimen-fallback{width:min(63%,24rem);aspect-ratio:1.57;background:#b7a488 var(--sample-preview) center / cover no-repeat;box-shadow:0 12px 30px #3c302029}
 .specimen-display:has(canvas[data-frame-ready]) .specimen-fallback{visibility:hidden}
-.fallback-strata{display:grid;justify-items:center;gap:.33rem}
-.fallback-strata i{height:1.1rem;background:#b58964;border-radius:55% 35% 42% 25%}
-.fallback-finish{aspect-ratio:1.8;background:var(--sample);box-shadow:0 16px 0 color-mix(in srgb,var(--sample),#000 44%)}
 .specimen-bar{display:flex;gap:.55rem;justify-content:space-between;align-items:center;border-block:1px solid var(--rule);padding:.7rem .45rem;color:var(--accent);font-size:.74rem}
 .specimen-note{max-width:66ch;margin-top:1rem}
 .credits-intro>p:not(.micro){max-width:47ch;margin-top:1rem}
@@ -413,9 +477,6 @@ body:has(.chapter-menu[open]) { overflow: hidden; }
   .progress[data-atlas] .current-chapter{max-width:18ch;margin-left:0}
 }
 .strategy-list .widget-note{margin-top:1.2rem}
-.map-grid .plate,.plan-plate,.chalet-plate,.sustainability-spread .plate{animation:reveal-plate .45s ease-out}
-@keyframes reveal-plate{from{opacity:.35;clip-path:inset(2% 0)}to{opacity:1;clip-path:inset(0)}}
-@media(prefers-reduced-motion:reduce){.map-grid .plate,.plan-plate,.chalet-plate,.sustainability-spread .plate{animation:none}}
 .chapter-menu[open]{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
 .chapter-menu .menu-top{position:relative;flex:none}
 .chapter-menu nav{overflow-y:auto;overscroll-behavior:contain;padding-inline:.3rem;min-height:0}
