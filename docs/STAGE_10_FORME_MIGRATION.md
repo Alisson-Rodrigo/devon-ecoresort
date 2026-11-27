@@ -93,3 +93,13 @@ As imagens entram por opacidade, sem deslocamentos de entrada ou zoom. A navega�
 As capturas editoriais usam movimento reduzido, texto lateral sem sticky para preservar sua posição de origem no registro completo e ocultação do link de salto apenas na captura. Essas alterações de captura não modificam a página servida.
 
 Validação final do refinamento: build, TypeScript e ESLint aprovados; 11 testes aprovados, com uma duplicação da matriz mobile omitida. Foram aprovados os controles por clique e teclado, carregamento dos oito renders, revelações por opacidade e limites internos nas nove dimensões da matriz responsiva.
+
+## Catálogo de chalés e escala tipográfica
+
+Na branch `codex/chales-tipografia`, a seção Habitar passou a exibir um catálogo com seletor lateral, perspectiva em fundo branco e alternância para a planta. O tratamento difere da faixa fotográfica da Experiência Devon: uma ficha por vez, índice de tipologias, descrição ao lado dos controles e troca por opacidade. No celular, o índice passa para uma grade compacta acima da ficha, com navegação por toque, setas e teclado.
+
+Conteúdo reutilizado de `lib/exhibit.ts` e dos derivados oficiais em `public/exhibit/chalets`: Presidencial, Premium, Familiar e Padrão, com variantes acessíveis Premium e Padrão. A interface explica que as perspectivas das variantes acessíveis são compartilhadas e suas plantas são específicas. Nenhuma área, capacidade ou geometria nova foi criada. Sem JavaScript e no modo de leitura, todas as fichas aparecem em fluxo.
+
+Os títulos da landing foram reduzidos aproximadamente 15%, preservando o corpo dos textos e os alvos dos controles. Capturas desktop/mobile em `output/playwright/forme-chales`. A alteração ainda não foi publicada e o pacote manual anterior não inclui esta revisão.
+
+Validação: build de produção com TypeScript e ESLint aprovados. Na rodada inicial, 10 casos passaram e foram detectados um seletor ambíguo na nova asserção responsiva e a ocultação indevida das fichas sem JavaScript. O seletor foi restringido à imagem visível, e a seleção interativa passou a ser ativada apenas após a hidratação. A matriz de nove telas passou na repetição; a rodada final de movimento reduzido, leitura, ausência de JavaScript e navegação dos chalés aprovou os quatro casos desktop/mobile. Os originais permaneceram sem alterações. As capturas usam movimento reduzido e ocultam o link de salto apenas no registro visual.
