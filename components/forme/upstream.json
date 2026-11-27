@@ -1,0 +1,13 @@
+{
+  "repository": "https://github.com/somnathraz/nextjs-webgl-templates",
+  "commit": "24501525c2a23715bc5b67789c95da55d5a52c84",
+  "files": {
+    "src/features/forme/home.tsx": "09415179567e509940321a484c1c1af78d042c134f0b11819f129a3383f5ca54",
+    "src/features/forme/styles/theme.css": "a2e4bde56e6aff7c0e130be4c7c0e817569b3a88542e4af600af899b68333d9d",
+    "src/features/forme/components/reveal.tsx": "8150a4b52fb68537fb534c780a0c16f922d53915c45511fad4da165c5b2d4c5d",
+    "src/features/forme/components/project-details.tsx": "25263b274276ccb76d4e18f62fd66aef4b978b6c0a43cb4e44162eec16033fcf",
+    "src/features/forme/components/architecture-experience.tsx": "02464aab624a5458141d9149e699b5b0f46206b867c0d192bdc3562b1bd8ee5c",
+    "src/features/forme/hooks/use-architecture-scroll.ts": "a7a7df35bfe14ac529a30279ea86812e3102c5caef4cfb73447245c0a65a68ba",
+    "LICENSE": "0c6536cf45ed03416d74f78693af59ab27af01baa411594712f0b5c676bf7b42"
+  }
+}

@@ -1,109 +1,72 @@
 import { expect, test } from '@playwright/test';
 
-// The old seven pinned acts are replaced by six flow sections and the authorship.
-// Technical-route tests remain in the existing suites.
-test('serves six complete photographic experiences and academic credits in HTML', async ({ page }) => {
-  const response = await page.goto('/');
-  expect(await response!.text()).toContain('Da amplitude do terraço');
-  await expect(page.locator('.devon-home main > section')).toHaveCount(6);
-  await expect(page.locator('h1')).toHaveText('380 milhões de anos em paisagem.');
-  const arrival = page.locator('.dh-arrival-frame img');
-  await expect.poll(() => arrival.evaluate(node => (node as HTMLImageElement).currentSrc)).toMatch(/optimized\/a01(-mobile)?\.avif$/);
-  await expect(arrival).toHaveAttribute('src', '/renders/a01.webp');
-  await expect(page.locator('#atlas-implantacao, canvas, .progressive-slot')).toHaveCount(0);
-  await page.getByRole('button', { name: 'Menu', exact: true }).click();
-  const menu = page.getByRole('dialog', { name: 'Experiência Devon' });
-  await expect(menu.getByRole('navigation').getByRole('link')).toHaveCount(6);
-  await menu.getByRole('link', { name: 'A experiência', exact: true }).click();
-  await expect(page).toHaveURL(/#sentir$/);
-  await expect(page.locator('#sentir')).toBeFocused();
-  await page.getByRole('button', { name: 'Menu', exact: true }).click();
-  await page.keyboard.press('Escape');
-  await expect(page.getByRole('button', { name: 'Menu', exact: true })).toBeFocused();
-  await expect(page.locator('body')).not.toHaveCSS('overflow', 'hidden');
-  await page.goto('/#implantacao');
-  await expect(page).toHaveURL(/\/projeto#implantacao$/);
-  await expect(page.locator('#atlas-implantacao')).toBeVisible();
+test('uses a single-page Devon experience without technical navigation',async({page,isMobile})=>{
+  const response=await page.goto('/');
+  expect(await response!.text()).toContain('Capadócia Nordestina');
+  await expect(page.locator('.theme-forme main > section')).toHaveCount(7);
+  await expect(page.getByRole('heading',{level:1})).toHaveText('Um lugar para sentir.');
+  await expect(page.getByText('380 milhões de anos em paisagem.',{exact:true})).toBeVisible();
+  await expect(page.locator('.forme-logo img')).toHaveAttribute('src','/brand/devon-ivory.svg');
+  await expect(page.locator('canvas,.dh-header,.devon-home')).toHaveCount(0);
+  if(isMobile){
+    const menu=page.getByRole('button',{name:'Menu',exact:true});await menu.click();
+    await page.getByRole('dialog',{name:'Experiência Devon'}).getByRole('link',{name:'Habitar',exact:true}).click();
+    await expect(page).toHaveURL(/#hospedagem$/);await expect(page.locator('#hospedagem')).toBeFocused();
+    await page.goto('/');await menu.click();await page.keyboard.press('Escape');await expect(menu).toBeFocused();
+  }else{
+    await page.getByRole('navigation',{name:'Navegação Devon'}).getByRole('link',{name:'Arquitetura',exact:true}).click();
+    await expect(page).toHaveURL(/#territorio$/);
+  }
+  await expect(page.locator('.theme-forme a[href^="/projeto"], .theme-forme a[href^="/leitura/projeto"]')).toHaveCount(0);
+  await expect(page.getByRole('button',{name:'Notas do projeto'})).toHaveCount(0);
 });
 
-test('reverses four bounded photographic transitions without changing section geometry', async ({ page }) => {
-  await page.goto('/');
-  await page.locator('[data-home-motion="ready"]').waitFor();
-  const cases = [
-    ['.dh-expand', '.dh-expand', .95, .18],
-    ['.dh-gallery', '.dh-gallery-image', .95, .18],
-    ['.dh-material-main', '.dh-material-main', .95, .20],
-    ['.dh-day-night', '.dh-night-layer', .65, .65],
-  ] as const;
-  for (const [trigger, target, start, end] of cases) {
-    const coordinates = await page.locator(trigger).evaluate((node, edges) => {
-      const rect = node.getBoundingClientRect();
-      const top = scrollY + rect.top;
-      return [top - innerHeight * edges[0], top + (node.matches('.dh-day-night') ? rect.height : 0) - innerHeight * edges[1]];
-    }, [start, end]);
-    const height = await page.locator(trigger).evaluate(node => node.getBoundingClientRect().height);
-    const states: string[] = [];
-    for (const progress of [0, .25, .5, .75, 1, .5, 0]) {
-      await page.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), coordinates[0] + (coordinates[1] - coordinates[0]) * progress);
-      await page.waitForTimeout(60);
-      states.push(await page.locator(target).first().evaluate(node => getComputedStyle(node).clipPath));
-      expect(await page.locator(trigger).evaluate(node => node.getBoundingClientRect().height)).toBeCloseTo(height, 0);
-    }
-    expect(new Set(states).size).toBeGreaterThan(3);
-    expect(states.at(-1)).toBe(states[0]);
+test('preserves FORME scroll chapters, manual views and reversibility with official images',async({page})=>{
+  await page.goto('/');const section=page.locator('#territorio');
+  for(const [ratio,index] of [[.02,0],[.45,1],[.9,2],[.45,1],[.02,0]]){
+    await section.evaluate((node,progress)=>scrollTo({top:scrollY+node.getBoundingClientRect().top+(node.clientHeight-innerHeight)*progress,behavior:'instant'}),ratio);
+    await expect(section).toHaveAttribute('data-view',String(index));
+    await expect(section.locator('.forme-spatial-photo.is-active img')).toHaveAttribute('src', ['/renders/a03.webp','/renders/a06.webp','/renders/a07.webp'][index]);
   }
+  await section.getByRole('button',{name:'Permanência'}).click();await expect(section).toHaveAttribute('data-view','2');
+  await section.evaluate(node=>scrollTo({top:scrollY+node.getBoundingClientRect().top,behavior:'instant'}));
+  await expect(section).toHaveAttribute('data-view','2');await section.getByRole('button',{name:'Seguir rolagem'}).click();await expect(section).toHaveAttribute('data-view','0');
   await expect(page.locator('.pin-spacer')).toHaveCount(0);
 });
 
-test('navigates the gallery with buttons and keyboard, including the last photograph', async ({ page, isMobile }) => {
-  await page.goto('/#sentir');
-  // Gallery has a named container and native horizontal scroll; no global wheel handling.
-  const rail = page.locator('.dh-gallery-rail');
+test('reveals eight verified renders through opacity only while scrolling',async({page})=>{
+  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
+  await page.goto('/');
+  const sequence=page.getByRole('region',{name:'Experiência Devon em renderizações'});
+  await expect(sequence.locator('figure')).toHaveCount(8);
+  for(const figure of await sequence.locator('figure').all()){
+    await figure.scrollIntoViewIfNeeded();
+    const photo=figure.locator('.forme-photo');
+    await expect(photo).toHaveCSS('opacity','1');
+    await expect(photo).toHaveCSS('transform','none');
+    await expect(figure.locator('img')).toHaveCSS('transform','none');
+    await expect.poll(()=>figure.locator('img').evaluate(node=>(node as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  }
+  for(const reveal of await page.locator('[data-forme-reveal]').all())await expect(reveal).toHaveCSS('transform','none');
+  const rail=page.getByLabel('Carrossel de ambientes Devon',{exact:true});
   await rail.scrollIntoViewIfNeeded();
-  await expect(page.getByRole('button', { name: 'Fotografia anterior' })).toBeDisabled();
-  for (let i = 0; i < 3; i++) {
-    await page.getByRole('button', { name: 'Próxima fotografia' }).click();
-    await expect(page.locator('.dh-gallery-controls > span')).toContainText(`${i + 2} de 4`);
-  }
-  await expect(page.getByRole('button', { name: 'Próxima fotografia' })).toBeDisabled();
+  await rail.evaluate(node=>node.scrollTo({left:0,behavior:'instant'}));
+  await expect(page.getByRole('button',{name:'Ambiente anterior',exact:true})).toBeDisabled();
+  await page.getByRole('button',{name:'Próximo ambiente',exact:true}).click();
+  await expect(page.locator('.forme-interior-toolbar > span')).toHaveText('02 / 04');
+  await expect.poll(()=>rail.evaluate(node=>node.scrollLeft)).toBeGreaterThan(0);
   await rail.focus();
-  await page.keyboard.press('ArrowLeft');
-  await expect(page.locator('.dh-gallery-controls > span')).toContainText('3 de 4');
-  await expect(page.getByRole('img', { name: 'Interior da sala de massagem' })).toBeInViewport();
-  if (isMobile) {
-    const session = await page.context().newCDPSession(page);
-    const box = (await rail.boundingBox())!;
-    const width = page.viewportSize()!.width;
-    const y = Math.max(90, box.y + Math.min(150, box.height / 3));
-    await session.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: width * .85, y }] });
-    for (let step = 1; step <= 15; step++) {
-      await session.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: width * (.85 - .73 * step / 15), y }] });
-      await page.waitForTimeout(12);
-    }
-    await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-    await expect(page.locator('.dh-gallery-controls > span')).toContainText('4 de 4');
-    await session.detach();
-  }
-
+  await page.keyboard.press('ArrowRight');
+  await expect(page.locator('.forme-interior-toolbar > span')).toHaveText('03 / 04');
+  expect(errors).toEqual([]);
 });
 
-test('retains every image and native navigation without animation, WebGL or JavaScript', async ({ page, browser }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
-  await expect(page.locator('[data-home-motion]')).toHaveCount(0);
-  await page.locator('#contemplacao').scrollIntoViewIfNeeded();
-  await expect(page.getByRole('img', { name: 'Pórtico de madeira durante o dia' })).toBeVisible();
-  await expect(page.getByRole('img', { name: 'Mesmo pórtico sob iluminação noturna' })).toBeVisible();
-  const context = await browser.newContext({ javaScriptEnabled: false, viewport: page.viewportSize()! });
-  try {
-    const staticPage = await context.newPage();
-    await staticPage.goto(new URL('/', page.url()).href);
-    await expect(staticPage.locator('main > section')).toHaveCount(6);
-    const night = staticPage.getByRole('img', { name: 'Lago e arquitetura iluminada à noite' });
-    await night.scrollIntoViewIfNeeded();
-    await expect.poll(() => night.evaluate(node => (node as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
-    await expect(staticPage.getByRole('button', { name: 'Menu', exact: true })).toBeHidden();
-    await expect(staticPage.getByRole('link', { name: 'Conheça o projeto completo' })).toBeVisible();
-    await expect(staticPage.locator('canvas')).toHaveCount(0);
-  } finally { await context.close(); }
+test('supports reduced motion, static reading and no JavaScript without WebGL',async({page,browser})=>{
+  await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/');
+  await expect(page.locator('#territorio')).toHaveAttribute('data-static','true');
+  await expect(page.locator('.forme-spatial-photo')).toHaveCount(3);
+  for(const photo of await page.locator('.forme-spatial-photo').all())await expect(photo).toHaveCSS('opacity','1');
+  const context=await browser.newContext({javaScriptEnabled:false,viewport:page.viewportSize()!});
+  try{const staticPage=await context.newPage();await staticPage.goto(page.url());await expect(staticPage.locator('main > section')).toHaveCount(7);await expect(staticPage.locator('h1')).toHaveCSS('opacity','1');await expect(staticPage.getByRole('button',{name:'Notas do projeto'})).toBeHidden();const last=staticPage.getByRole('img',{name:'Lago e arquitetura iluminada à noite'});await last.scrollIntoViewIfNeeded();await expect.poll(()=>last.evaluate(node=>(node as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);await expect(staticPage.locator('canvas')).toHaveCount(0);}finally{await context.close();}
+  await page.goto('/leitura/filme');await expect(page.locator('.theme-forme')).toHaveAttribute('data-reading','true');
 });

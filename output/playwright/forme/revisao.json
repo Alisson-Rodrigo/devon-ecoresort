@@ -1,0 +1,24 @@
+{
+  "url": "http://127.0.0.1:3000",
+  "profiles": {
+    "desktop": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "height": 8923,
+      "overflow": 0
+    },
+    "mobile": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "height": 8071,
+      "overflow": 0
+    }
+  },
+  "errors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+}

@@ -21,7 +21,7 @@ test('shows the five scenes and reverses the day-to-night transition', async ({ 
   const brand = page.getByRole('heading', { name: 'DEVON ECORESORT' }).getByRole('img');
   await expect(brand).toHaveAttribute('src', '/brand/devon-ivory.svg');
   await expect.poll(() => brand.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(618);
-  await expect(page.getByRole('link', { name: 'Devon Ecoresort, início' }).getByRole('img')).toHaveAttribute('src', '/brand/devon-ivory.svg');
+  await expect(page.getByRole('link', { name: 'Devon Ecoresort, início' }).getByRole('img')).toHaveAttribute('src', '/brand/devon-earth.svg');
   const hero = page.locator('#chegada .render img');
   const source = info.project.name === 'mobile' ? 'a01-mobile.webp' : 'a01.webp';
   await expect.poll(() => hero.evaluate((image: HTMLImageElement) => image.currentSrc)).toContain(source);

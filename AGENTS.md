@@ -1,6 +1,8 @@
 # Devon Ecoresort — contexto para continuar o projeto
 
-A etapa atual está descrita no [relatório da Etapa 09](docs/STAGE_09_CINEMATIC_REDESIGN.md). A raiz apresenta seis experiências fotográficas em fluxo natural e autoria, reconstruídas conforme o briefing de frontend. A rota /projeto mantém a consulta e a apresentação acadêmica completas. O código da landing page está em `components/home/`, com tokens em `app/devon-home.css` e conteúdo em `lib/home.ts`. A validação e os registros atuais constam do relatório da Etapa 09.
+A etapa atual está descrita no [relatório da migração FORME](docs/STAGE_10_FORME_MIGRATION.md). Na branch `codex/forme-devon`, a raiz usa o código real do template FORME, adaptado em `components/forme/`, com a licença MIT em `licenses/FORME-MIT.txt`. A rota `/projeto` mantém a consulta e a apresentação acadêmica. A versão anterior está documentada na [Etapa 09](docs/STAGE_09_CINEMATIC_REDESIGN.md), com checkpoint Git `checkpoint/pre-forme-2026-11-27`.
+
+A revisão da experiência principal removeu os acessos à consulta técnica, organizou a seção Experiência Devon em uma colagem editorial de quatro renders e um carrossel com outros quatro ambientes e usa revelações somente por opacidade. A consulta acadêmica continua preservada em `/projeto`, fora da navegação principal. Validação desta revisão: build, TypeScript e ESLint aprovados; 11 testes da landing aprovados e uma duplicação responsiva omitida.
 
 
 
@@ -58,7 +60,7 @@ A suíte sobe o build em `127.0.0.1:3001`. Para usar um servidor já iniciado, d
 
 ## Mapa do código
 
-- `app/page.tsx` abre a landing page de `components/home/`, com conteúdo em `lib/home.ts`, fontes locais antecipadas e estilos isolados em `app/devon-home.css`. A rota `/projeto` usa a exposição acadêmica e suas bases em `app/globals.css`, `app/art-direction.css` e `app/spatial-design.css`.
+- `app/page.tsx` abre a landing page FORME de `components/forme/`, com dados em `content.ts`, estilo original em `styles/theme.css` e adaptações em `styles/devon.css`. A rota `/projeto` usa a exposição acadêmica e suas bases em `app/globals.css`, `app/art-direction.css` e `app/spatial-design.css`.
 - `components/cinema/` reúne as cenas cinematográficas e as animações GSAP/ScrollTrigger. `components/site-navigation.tsx` cuida de menu, progresso, foco e modo de apresentação.
 - `components/exhibit/` reúne mapas, implantação, galeria, materiais e geologia. `lib/exhibit.ts` guarda dados editoriais. `lib/geology-sequence.ts` converte a rolagem em estado reversível.
 - `components/architecture/` e `lib/architectural-*.ts` implementam e validam a visualização arquitetônica opcional.
@@ -67,7 +69,9 @@ A suíte sobe o build em `127.0.0.1:3001`. Para usar um servidor já iniciado, d
 
 ## Verificação e próximos insumos
 
-- Validação atual da reconstrução: build, TypeScript e ESLint aprovados; suíte completa com 49 testes aprovados e uma duplicação da matriz omitida, em execução serial. A rodada final da landing page com AVIF aprovou 11 casos e omitiu a mesma duplicação. Consulte o relatório da Etapa 09 para acessibilidade, métricas e a limitação dos testes WebGL concorrentes.
+- Migração FORME: build, TypeScript e lint aprovados. Na suíte de 52 casos, 47 passaram, 1 foi omitido e 4 falharam na consulta acadêmica. Os 13 casos executados da landing page passaram. A falha da âncora de materiais foi reproduzida no checkpoint anterior. Consulte `docs/STAGE_10_FORME_MIGRATION.md`.
+
+- Validação histórica da reconstrução anterior: build, TypeScript e ESLint aprovados; suíte completa com 49 testes aprovados e uma duplicação da matriz omitida, em execução serial. A rodada final da landing page com AVIF aprovou 11 casos e omitiu a mesma duplicação. Consulte o relatório da Etapa 09 para acessibilidade, métricas e a limitação dos testes WebGL concorrentes.
 - Validação histórica da Etapa 07: 26 testes Playwright aprovados no Chromium desktop e mobile. A suíte cobre navegação, sobreposição nas âncoras, rolagem reversa, hotspots, zoom, modo de apresentação, movimento reduzido, ausência de WebGL e ausência de JavaScript. Na auditoria local, 30 originais conferiram por SHA-256.
 - Na comparação mobile limitada com a Etapa 06, a entrada na geologia sem aquecimento caiu de 4,67 s para 2,26 s. Com antecipação, passou de 113 ms para 102 ms. O LCP do hero passou de 724 ms para 800 ms. São medidas de laboratório. Falta validar em celulares físicos e projetores.
 - Em telas baixas, no modo de apresentação e com movimento reduzido, a geologia prioriza a leitura e o controle manual quando WebGL está disponível. Sem WebGL, há uma alternativa gráfica. Geologia e amostras são representações conceituais.

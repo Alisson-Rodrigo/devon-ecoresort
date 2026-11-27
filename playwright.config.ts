@@ -6,7 +6,7 @@ export default defineConfig({
   testDir: './tests',
   // Os cenários WebGL completos usam renderização por software no runner.
   timeout: process.env.CI ? 120_000 : 30_000,
-  use: { baseURL },
+  use: { baseURL, launchOptions: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE } : undefined },
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } } },
     { name: 'mobile', use: { ...devices['iPhone 13'], defaultBrowserType: 'chromium', viewport: { width: 390, height: 844 } } },
