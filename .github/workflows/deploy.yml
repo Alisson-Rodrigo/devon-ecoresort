@@ -1,0 +1,92 @@
+name: Validar e publicar Devon
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: devon-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+        with:
+          version: 12.18.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22.23.1
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm build
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
+      - run: pnpm typecheck
+      - name: Empacotar e isolar runtime standalone dos testes
+        run: |
+          cp -r public .next/standalone/
+          cp -r .next/static .next/standalone/.next/
+          printf '%s\n' "$GITHUB_SHA" > .next/standalone/.deployment-revision
+          tar --hard-dereference -czf devon-release.tar.gz -C .next/standalone .
+          runtime=$(mktemp -d /tmp/devon-runtime.XXXXXX)
+          tar -xzf devon-release.tar.gz -C "$runtime"
+          printf 'DEVON_TEST_RUNTIME=%s\n' "$runtime" >> "$GITHUB_ENV"
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:e2e --workers=2
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: failure()
+        with:
+          name: playwright-diagnostics
+          path: |
+            test-results/
+            playwright-report/
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          name: devon-release
+          path: devon-release.tar.gz
+          retention-days: 7
+          if-no-files-found: error
+
+  deploy:
+    needs: validate
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: devon-release
+      - name: Publicar na VPS
+        env:
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+          VPS_HOST: ${{ vars.VPS_HOST }}
+        run: |
+          set -euo pipefail
+          test -n "$VPS_HOST"
+          test -n "$VPS_SSH_KEY"
+          test -n "$VPS_KNOWN_HOSTS"
+          install -m 700 -d ~/.ssh
+          trap 'rm -f ~/.ssh/devon_deploy' EXIT
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/devon_deploy
+          chmod 600 ~/.ssh/devon_deploy
+          printf '%s\n' "$VPS_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          ssh -T -i ~/.ssh/devon_deploy -o BatchMode=yes -o StrictHostKeyChecking=yes \
+            -o ConnectTimeout=15 "devon-deploy@$VPS_HOST" "deploy $GITHUB_SHA" < devon-release.tar.gz
+      - name: Verificar HTTPS público
+        run: |
+          curl --fail --silent --show-error --retry 5 --retry-delay 3 https://devonecoresort.online/ -o /dev/null
+          curl --fail --silent --show-error --retry 5 --retry-delay 3 https://devonecoresort.online/projeto -o /dev/null
