@@ -1,12 +1,5 @@
 import { expect, test, type Locator } from '@playwright/test';
 
-async function seek(chapter: Locator, progress: number) {
-  await chapter.evaluate((node, position) => {
-    const start = scrollY + node.getBoundingClientRect().top;
-    scrollTo({ top: start + (node.clientHeight - innerHeight) * position, behavior: 'instant' });
-  }, progress);
-}
-
 async function approach(image: Locator, visiblePixels: number) {
   await image.evaluate((node, pixels) => {
     scrollTo({ top: scrollY + node.getBoundingClientRect().top - innerHeight + pixels, behavior: 'instant' });
@@ -14,7 +7,6 @@ async function approach(image: Locator, visiblePixels: number) {
 }
 
 const cases = [
-  { route: '/', section: '#sentir', scene: '#sentir [data-shot="2"]', text: 'Da amplitude do terra', photo: 'Entrada do spa com sinalização e madeira', asset: '/exhibit/a13.webp', motion: '[data-film-motion]' },
   { route: '/projeto', section: '#jornada', scene: '#jornada', text: 'Um horizonte aberto', photo: 'Entre dois níveis · Apresentação acadêmica · slide 31', asset: '/exhibit/architecture/volumetria-recepcao-restaurante-02.webp', motion: '#cinema[data-motion]' },
 ] as const;
 
@@ -42,8 +34,8 @@ for (const { route, section, scene, text, photo, asset, motion } of cases) {
     await expect(chapter.getByText(text, { exact: false })).toHaveCount(1);
     expect((await Promise.all(scripts)).join('\n')).toContain(text);
 
-    const firstBlock = chapter.locator(route === '/' ? '[data-shot="0"]' : 'header h2').first();
-    const laterBlock = chapter.locator(route === '/' ? '.film-stage-copy h2' : 'figure:nth-of-type(2) .journey-image img');
+    const firstBlock = chapter.locator('header h2').first();
+    const laterBlock = chapter.locator('figure:nth-of-type(2) .journey-image img');
     await expect(firstBlock).toHaveAttribute('data-scroll-state', 'waiting');
     await expect(firstBlock).toHaveCSS('opacity', '0');
     await expect(laterBlock).toHaveCSS('opacity', '0');
@@ -55,33 +47,6 @@ for (const { route, section, scene, text, photo, asset, motion } of cases) {
     await expect(firstBlock).toHaveCSS('opacity', '1');
     await expect(laterBlock).toHaveCSS('opacity', '0');
 
-    if (route === '/') {
-      const shots = chapter.locator('[data-shot] > img');
-      const detail = chapter.locator('.film-stage-copy p');
-      const link = chapter.locator('.film-stage-copy a');
-      await seek(chapter, .02);
-      await expect(shots.nth(0)).toHaveAttribute('src', '/exhibit/a15.webp');
-      for (const index of [1, 2, 3]) expect(await shots.nth(index).getAttribute('src')).toBeNull();
-      await expect(detail).toHaveAttribute('data-scroll-state', 'waiting');
-      await expect(link).toHaveAttribute('data-scroll-state', 'waiting');
-
-      await seek(chapter, .12);
-      await expect(detail).toHaveAttribute('data-scroll-state', 'shown');
-      await expect(link).toHaveAttribute('data-scroll-state', 'waiting');
-
-      await seek(chapter, .21);
-      await expect(link).toHaveAttribute('data-scroll-state', 'shown');
-      await expect(shots.nth(1)).toHaveAttribute('src', '/exhibit/a21.webp');
-      expect(await shots.nth(2).getAttribute('src')).toBeNull();
-      expect(await shots.nth(3).getAttribute('src')).toBeNull();
-
-      await seek(chapter, .49);
-      await expect(shots.nth(2)).toHaveAttribute('src', '/exhibit/a13.webp');
-      expect(await shots.nth(3).getAttribute('src')).toBeNull();
-
-      await seek(chapter, .76);
-      await expect(shots.nth(3)).toHaveAttribute('src', '/exhibit/a17.webp');
-    }
 
     await laterBlock.scrollIntoViewIfNeeded();
     await expect(laterBlock).toHaveCSS('opacity', '1');

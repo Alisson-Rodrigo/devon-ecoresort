@@ -1,0 +1,655 @@
+{
+  "profile": {
+    "viewport": "390×844",
+    "cache": false,
+    "latencyMs": 150,
+    "downloadBytesPerSecond": 200000,
+    "uploadBytesPerSecond": 93750,
+    "cpuSlowdown": 4
+  },
+  "measurements": [
+    {
+      "lcp": 7296,
+      "cls": 0,
+      "lcpElement": "<img alt=\"Caminho junto ao lago, vegetação e pórtico de madeira do Devon Ecoresort\" fetchpriority=\"high\" loading=\"eager\" decoding=\"async\" data-nimg=\"fill\" style=\"position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+      "resources": [
+        {
+          "name": "/_next/static/media/cormorant_garamond_latin_wght_normal-s.p.0jvcp-grhfvvq.woff2",
+          "transferSize": 37940,
+          "initiatorType": "link",
+          "startTime": 2167.5,
+          "responseEnd": 3245.4000000003725,
+          "duration": 1077.9000000003725
+        },
+        {
+          "name": "/_next/static/media/manrope_latin_wght_normal-s.p.1p_a2k8qd5zhp.woff2",
+          "transferSize": 25136,
+          "initiatorType": "link",
+          "startTime": 2243.2000000001863,
+          "responseEnd": 2969.0999999996275,
+          "duration": 725.8999999994412
+        },
+        {
+          "name": "/renders/optimized/a01-mobile.avif",
+          "transferSize": 45746,
+          "initiatorType": "link",
+          "startTime": 2255,
+          "responseEnd": 3405.5,
+          "duration": 1150.5
+        },
+        {
+          "name": "/brand/devon-earth.svg",
+          "transferSize": 5291,
+          "initiatorType": "link",
+          "startTime": 2255.9000000003725,
+          "responseEnd": 2599.5999999996275,
+          "duration": 343.69999999925494
+        },
+        {
+          "name": "/_next/static/chunks/35zl9mruge3dw.css",
+          "transferSize": 16530,
+          "initiatorType": "link",
+          "startTime": 2256.7000000001863,
+          "responseEnd": 2824.2000000001863,
+          "duration": 567.5
+        },
+        {
+          "name": "/_next/static/chunks/1tdzqv20sisvc.css",
+          "transferSize": 1212,
+          "initiatorType": "link",
+          "startTime": 2257.5,
+          "responseEnd": 2451.7999999998137,
+          "duration": 194.29999999981374
+        },
+        {
+          "name": "/_next/static/chunks/3ydzt3b7vrw8w.js",
+          "transferSize": 2330,
+          "initiatorType": "link",
+          "startTime": 2265,
+          "responseEnd": 2842.5999999996275,
+          "duration": 577.5999999996275
+        },
+        {
+          "name": "/_next/static/chunks/060dn0mvh0vhm.js",
+          "transferSize": 7026,
+          "initiatorType": "script",
+          "startTime": 2272.7999999998137,
+          "responseEnd": 2948.5,
+          "duration": 675.7000000001863
+        },
+        {
+          "name": "/_next/static/chunks/2jrhv1_foyr8j.js",
+          "transferSize": 45649,
+          "initiatorType": "script",
+          "startTime": 2276.5999999996275,
+          "responseEnd": 3860.4000000003725,
+          "duration": 1583.800000000745
+        },
+        {
+          "name": "/_next/static/chunks/373qe-77-mu2a.js",
+          "transferSize": 65663,
+          "initiatorType": "script",
+          "startTime": 2277.7000000001863,
+          "responseEnd": 3973,
+          "duration": 1695.2999999998137
+        },
+        {
+          "name": "/_next/static/chunks/3vrykqlt6yr-8.js",
+          "transferSize": 9248,
+          "initiatorType": "script",
+          "startTime": 2278,
+          "responseEnd": 3370.2000000001863,
+          "duration": 1092.2000000001863
+        },
+        {
+          "name": "/_next/static/chunks/turbopack-2u1d16houkiyo.js",
+          "transferSize": 4205,
+          "initiatorType": "script",
+          "startTime": 2278.2000000001863,
+          "responseEnd": 3260.5,
+          "duration": 982.2999999998137
+        },
+        {
+          "name": "/_next/static/chunks/1ooykzvs0-b_k.js",
+          "transferSize": 3809,
+          "initiatorType": "script",
+          "startTime": 2278.5,
+          "responseEnd": 3494.5999999996275,
+          "duration": 1216.0999999996275
+        },
+        {
+          "name": "/_next/static/chunks/1j68bz8w21_-t.js",
+          "transferSize": 14470,
+          "initiatorType": "script",
+          "startTime": 2278.7000000001863,
+          "responseEnd": 3717.5999999996275,
+          "duration": 1438.8999999994412
+        },
+        {
+          "name": "/_next/static/chunks/3b-gmt6gehkkd.js",
+          "transferSize": 16636,
+          "initiatorType": "script",
+          "startTime": 2278.9000000003725,
+          "responseEnd": 3851.5999999996275,
+          "duration": 1572.699999999255
+        },
+        {
+          "name": "/exhibit/geology/figura-03-cidade-encantada.webp",
+          "transferSize": 354372,
+          "initiatorType": "img",
+          "startTime": 7232.9000000003725,
+          "responseEnd": 9911.5,
+          "duration": 2678.5999999996275
+        },
+        {
+          "name": "/renders/a03-mobile.webp",
+          "transferSize": 130798,
+          "initiatorType": "img",
+          "startTime": 7249,
+          "responseEnd": 8764.200000000186,
+          "duration": 1515.2000000001863
+        },
+        {
+          "name": "/_next/static/chunks/3s761tu965v6f.js",
+          "transferSize": 27760,
+          "initiatorType": "script",
+          "startTime": 12357.400000000373,
+          "responseEnd": 12768.900000000373,
+          "duration": 411.5
+        },
+        {
+          "name": "/_next/static/chunks/0q4pe--g2g-ka.js",
+          "transferSize": 17809,
+          "initiatorType": "script",
+          "startTime": 12436.900000000373,
+          "responseEnd": 12784.900000000373,
+          "duration": 348
+        }
+      ],
+      "navigation": {
+        "name": "http://127.0.0.1:3000/",
+        "entryType": "navigation",
+        "startTime": 0,
+        "duration": 10330,
+        "navigationId": 4535,
+        "initiatorType": "navigation",
+        "deliveryType": "",
+        "nextHopProtocol": "http/1.1",
+        "renderBlockingStatus": "non-blocking",
+        "contentType": "text/html",
+        "contentEncoding": "gzip",
+        "workerStart": 0,
+        "workerRouterEvaluationStart": 0,
+        "workerCacheLookupStart": 0,
+        "workerMatchedRouterSource": "",
+        "workerFinalRouterSource": "",
+        "workerMatchedSourceType": "",
+        "workerFinalSourceType": "",
+        "redirectStart": 0,
+        "redirectEnd": 0,
+        "fetchStart": 5.7000000001862645,
+        "domainLookupStart": 60.799999999813735,
+        "domainLookupEnd": 67.79999999981374,
+        "connectStart": 67.79999999981374,
+        "secureConnectionStart": 0,
+        "connectEnd": 77.70000000018626,
+        "requestStart": 83.29999999981374,
+        "responseStart": 1011,
+        "firstInterimResponseStart": 0,
+        "finalResponseHeadersStart": 1011,
+        "responseEnd": 1117.5,
+        "transferSize": 7255,
+        "encodedBodySize": 6955,
+        "decodedBodySize": 33073,
+        "responseStatus": 200,
+        "serverTiming": [],
+        "unloadEventStart": 0,
+        "unloadEventEnd": 0,
+        "domInteractive": 7692.700000000186,
+        "domContentLoadedEventStart": 7692.700000000186,
+        "domContentLoadedEventEnd": 7698.700000000186,
+        "domComplete": 10328.599999999627,
+        "loadEventStart": 10329.900000000373,
+        "loadEventEnd": 10330,
+        "type": "navigate",
+        "redirectCount": 0,
+        "activationStart": 0,
+        "criticalCHRestart": 0,
+        "notRestoredReasons": null,
+        "confidence": {
+          "randomizedTriggerRate": 0.4994798,
+          "value": "high"
+        }
+      }
+    },
+    {
+      "lcp": 2244,
+      "cls": 0,
+      "lcpElement": "<img alt=\"Caminho junto ao lago, vegetação e pórtico de madeira do Devon Ecoresort\" fetchpriority=\"high\" loading=\"eager\" decoding=\"async\" data-nimg=\"fill\" style=\"position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+      "resources": [
+        {
+          "name": "/_next/static/media/cormorant_garamond_latin_wght_normal-s.p.0jvcp-grhfvvq.woff2",
+          "transferSize": 37940,
+          "initiatorType": "link",
+          "startTime": 334.79999999981374,
+          "responseEnd": 1342.7000000001863,
+          "duration": 1007.9000000003725
+        },
+        {
+          "name": "/_next/static/media/manrope_latin_wght_normal-s.p.1p_a2k8qd5zhp.woff2",
+          "transferSize": 25136,
+          "initiatorType": "link",
+          "startTime": 345.29999999981374,
+          "responseEnd": 1120.9000000003725,
+          "duration": 775.6000000005588
+        },
+        {
+          "name": "/renders/optimized/a01-mobile.avif",
+          "transferSize": 45746,
+          "initiatorType": "link",
+          "startTime": 345.6000000005588,
+          "responseEnd": 1580.2999999998137,
+          "duration": 1234.699999999255
+        },
+        {
+          "name": "/brand/devon-earth.svg",
+          "transferSize": 5291,
+          "initiatorType": "link",
+          "startTime": 346,
+          "responseEnd": 695.6000000005588,
+          "duration": 349.6000000005588
+        },
+        {
+          "name": "/_next/static/chunks/35zl9mruge3dw.css",
+          "transferSize": 16530,
+          "initiatorType": "link",
+          "startTime": 346.20000000018626,
+          "responseEnd": 938.9000000003725,
+          "duration": 592.7000000001863
+        },
+        {
+          "name": "/_next/static/chunks/1tdzqv20sisvc.css",
+          "transferSize": 1212,
+          "initiatorType": "link",
+          "startTime": 349.79999999981374,
+          "responseEnd": 553.5,
+          "duration": 203.70000000018626
+        },
+        {
+          "name": "/_next/static/chunks/3ydzt3b7vrw8w.js",
+          "transferSize": 2330,
+          "initiatorType": "link",
+          "startTime": 355,
+          "responseEnd": 775,
+          "duration": 420
+        },
+        {
+          "name": "/_next/static/chunks/060dn0mvh0vhm.js",
+          "transferSize": 7026,
+          "initiatorType": "script",
+          "startTime": 355.40000000037253,
+          "responseEnd": 1042.6000000005588,
+          "duration": 687.2000000001863
+        },
+        {
+          "name": "/_next/static/chunks/2jrhv1_foyr8j.js",
+          "transferSize": 45649,
+          "initiatorType": "script",
+          "startTime": 355.70000000018626,
+          "responseEnd": 1904.4000000003725,
+          "duration": 1548.7000000001863
+        },
+        {
+          "name": "/_next/static/chunks/373qe-77-mu2a.js",
+          "transferSize": 65663,
+          "initiatorType": "script",
+          "startTime": 355.90000000037253,
+          "responseEnd": 2170.100000000559,
+          "duration": 1814.2000000001863
+        },
+        {
+          "name": "/_next/static/chunks/3vrykqlt6yr-8.js",
+          "transferSize": 9248,
+          "initiatorType": "script",
+          "startTime": 356.20000000018626,
+          "responseEnd": 1456.5,
+          "duration": 1100.2999999998137
+        },
+        {
+          "name": "/_next/static/chunks/turbopack-2u1d16houkiyo.js",
+          "transferSize": 4205,
+          "initiatorType": "script",
+          "startTime": 356.40000000037253,
+          "responseEnd": 1428.9000000003725,
+          "duration": 1072.5
+        },
+        {
+          "name": "/_next/static/chunks/1ooykzvs0-b_k.js",
+          "transferSize": 3809,
+          "initiatorType": "script",
+          "startTime": 356.6000000005588,
+          "responseEnd": 1599,
+          "duration": 1242.3999999994412
+        },
+        {
+          "name": "/_next/static/chunks/1j68bz8w21_-t.js",
+          "transferSize": 14470,
+          "initiatorType": "script",
+          "startTime": 360.20000000018626,
+          "responseEnd": 1878.5,
+          "duration": 1518.2999999998137
+        },
+        {
+          "name": "/_next/static/chunks/3b-gmt6gehkkd.js",
+          "transferSize": 16636,
+          "initiatorType": "script",
+          "startTime": 361.40000000037253,
+          "responseEnd": 1939.4000000003725,
+          "duration": 1578
+        },
+        {
+          "name": "/exhibit/geology/figura-03-cidade-encantada.webp",
+          "transferSize": 354372,
+          "initiatorType": "img",
+          "startTime": 1854.1000000005588,
+          "responseEnd": 4534.9000000003725,
+          "duration": 2680.7999999998137
+        },
+        {
+          "name": "/renders/a03-mobile.webp",
+          "transferSize": 130798,
+          "initiatorType": "img",
+          "startTime": 1869.1000000005588,
+          "responseEnd": 3395.9000000003725,
+          "duration": 1526.7999999998137
+        },
+        {
+          "name": "/_next/static/chunks/3s761tu965v6f.js",
+          "transferSize": 27760,
+          "initiatorType": "script",
+          "startTime": 4405.100000000559,
+          "responseEnd": 4826.100000000559,
+          "duration": 421
+        },
+        {
+          "name": "/_next/static/chunks/0q4pe--g2g-ka.js",
+          "transferSize": 17809,
+          "initiatorType": "script",
+          "startTime": 4421.100000000559,
+          "responseEnd": 4741.600000000559,
+          "duration": 320.5
+        }
+      ],
+      "navigation": {
+        "name": "http://127.0.0.1:3000/",
+        "entryType": "navigation",
+        "startTime": 0,
+        "duration": 5607.700000000186,
+        "navigationId": 2183,
+        "initiatorType": "navigation",
+        "deliveryType": "",
+        "nextHopProtocol": "http/1.1",
+        "renderBlockingStatus": "non-blocking",
+        "contentType": "text/html",
+        "contentEncoding": "gzip",
+        "workerStart": 0,
+        "workerRouterEvaluationStart": 0,
+        "workerCacheLookupStart": 0,
+        "workerMatchedRouterSource": "",
+        "workerFinalRouterSource": "",
+        "workerMatchedSourceType": "",
+        "workerFinalSourceType": "",
+        "redirectStart": 0,
+        "redirectEnd": 0,
+        "fetchStart": 4.7000000001862645,
+        "domainLookupStart": 11.200000000186265,
+        "domainLookupEnd": 11.400000000372529,
+        "connectStart": 11.400000000372529,
+        "secureConnectionStart": 0,
+        "connectEnd": 11.700000000186265,
+        "requestStart": 18.600000000558794,
+        "responseStart": 171.29999999981374,
+        "firstInterimResponseStart": 0,
+        "finalResponseHeadersStart": 171.29999999981374,
+        "responseEnd": 205.5,
+        "transferSize": 7255,
+        "encodedBodySize": 6955,
+        "decodedBodySize": 33073,
+        "responseStatus": 200,
+        "serverTiming": [],
+        "unloadEventStart": 0,
+        "unloadEventEnd": 0,
+        "domInteractive": 2080.9000000003725,
+        "domContentLoadedEventStart": 2080.9000000003725,
+        "domContentLoadedEventEnd": 2080.9000000003725,
+        "domComplete": 5545.100000000559,
+        "loadEventStart": 5545.200000000186,
+        "loadEventEnd": 5607.700000000186,
+        "type": "navigate",
+        "redirectCount": 0,
+        "activationStart": 0,
+        "criticalCHRestart": 0,
+        "notRestoredReasons": null,
+        "confidence": {
+          "randomizedTriggerRate": 0.4994798,
+          "value": "high"
+        }
+      }
+    },
+    {
+      "lcp": 2364,
+      "cls": 0,
+      "lcpElement": "<img alt=\"Caminho junto ao lago, vegetação e pórtico de madeira do Devon Ecoresort\" fetchpriority=\"high\" loading=\"eager\" decoding=\"async\" data-nimg=\"fill\" style=\"position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+      "resources": [
+        {
+          "name": "/_next/static/media/cormorant_garamond_latin_wght_normal-s.p.0jvcp-grhfvvq.woff2",
+          "transferSize": 37940,
+          "initiatorType": "link",
+          "startTime": 335.5,
+          "responseEnd": 1215.4000000003725,
+          "duration": 879.9000000003725
+        },
+        {
+          "name": "/_next/static/media/manrope_latin_wght_normal-s.p.1p_a2k8qd5zhp.woff2",
+          "transferSize": 25136,
+          "initiatorType": "link",
+          "startTime": 349.1000000005588,
+          "responseEnd": 1026.7999999998137,
+          "duration": 677.6999999992549
+        },
+        {
+          "name": "/renders/optimized/a01-mobile.avif",
+          "transferSize": 45746,
+          "initiatorType": "link",
+          "startTime": 359.40000000037253,
+          "responseEnd": 1471.4000000003725,
+          "duration": 1112
+        },
+        {
+          "name": "/brand/devon-earth.svg",
+          "transferSize": 5291,
+          "initiatorType": "link",
+          "startTime": 359.90000000037253,
+          "responseEnd": 785,
+          "duration": 425.09999999962747
+        },
+        {
+          "name": "/_next/static/chunks/35zl9mruge3dw.css",
+          "transferSize": 16530,
+          "initiatorType": "link",
+          "startTime": 360.1000000005588,
+          "responseEnd": 1078.4000000003725,
+          "duration": 718.2999999998137
+        },
+        {
+          "name": "/_next/static/chunks/1tdzqv20sisvc.css",
+          "transferSize": 1212,
+          "initiatorType": "link",
+          "startTime": 366.1000000005588,
+          "responseEnd": 652.7999999998137,
+          "duration": 286.69999999925494
+        },
+        {
+          "name": "/_next/static/chunks/3ydzt3b7vrw8w.js",
+          "transferSize": 2330,
+          "initiatorType": "link",
+          "startTime": 373.20000000018626,
+          "responseEnd": 883.7000000001863,
+          "duration": 510.5
+        },
+        {
+          "name": "/_next/static/chunks/060dn0mvh0vhm.js",
+          "transferSize": 7026,
+          "initiatorType": "script",
+          "startTime": 379.90000000037253,
+          "responseEnd": 1121.7000000001863,
+          "duration": 741.7999999998137
+        },
+        {
+          "name": "/_next/static/chunks/2jrhv1_foyr8j.js",
+          "transferSize": 45649,
+          "initiatorType": "script",
+          "startTime": 380.40000000037253,
+          "responseEnd": 1890,
+          "duration": 1509.5999999996275
+        },
+        {
+          "name": "/_next/static/chunks/373qe-77-mu2a.js",
+          "transferSize": 65663,
+          "initiatorType": "script",
+          "startTime": 380.70000000018626,
+          "responseEnd": 2215.4000000003725,
+          "duration": 1834.7000000001863
+        },
+        {
+          "name": "/_next/static/chunks/3vrykqlt6yr-8.js",
+          "transferSize": 9248,
+          "initiatorType": "script",
+          "startTime": 381.1000000005588,
+          "responseEnd": 1482.9000000003725,
+          "duration": 1101.7999999998137
+        },
+        {
+          "name": "/_next/static/chunks/turbopack-2u1d16houkiyo.js",
+          "transferSize": 4205,
+          "initiatorType": "script",
+          "startTime": 393.20000000018626,
+          "responseEnd": 1386.2999999998137,
+          "duration": 993.0999999996275
+        },
+        {
+          "name": "/_next/static/chunks/1ooykzvs0-b_k.js",
+          "transferSize": 3809,
+          "initiatorType": "script",
+          "startTime": 393.6000000005588,
+          "responseEnd": 1495.5,
+          "duration": 1101.8999999994412
+        },
+        {
+          "name": "/_next/static/chunks/1j68bz8w21_-t.js",
+          "transferSize": 14470,
+          "initiatorType": "script",
+          "startTime": 393.90000000037253,
+          "responseEnd": 1833.2000000001863,
+          "duration": 1439.2999999998137
+        },
+        {
+          "name": "/_next/static/chunks/3b-gmt6gehkkd.js",
+          "transferSize": 16636,
+          "initiatorType": "script",
+          "startTime": 400,
+          "responseEnd": 1943.6000000005588,
+          "duration": 1543.6000000005588
+        },
+        {
+          "name": "/exhibit/geology/figura-03-cidade-encantada.webp",
+          "transferSize": 354372,
+          "initiatorType": "img",
+          "startTime": 1794,
+          "responseEnd": 4491.200000000186,
+          "duration": 2697.2000000001863
+        },
+        {
+          "name": "/renders/a03-mobile.webp",
+          "transferSize": 130798,
+          "initiatorType": "img",
+          "startTime": 1809.5,
+          "responseEnd": 3373.2999999998137,
+          "duration": 1563.7999999998137
+        },
+        {
+          "name": "/_next/static/chunks/3s761tu965v6f.js",
+          "transferSize": 27760,
+          "initiatorType": "script",
+          "startTime": 4843.9000000003725,
+          "responseEnd": 5225.5,
+          "duration": 381.59999999962747
+        },
+        {
+          "name": "/_next/static/chunks/0q4pe--g2g-ka.js",
+          "transferSize": 17809,
+          "initiatorType": "script",
+          "startTime": 4855.600000000559,
+          "responseEnd": 5182.9000000003725,
+          "duration": 327.29999999981374
+        }
+      ],
+      "navigation": {
+        "name": "http://127.0.0.1:3000/",
+        "entryType": "navigation",
+        "startTime": 0,
+        "duration": 4542.200000000186,
+        "navigationId": 4878,
+        "initiatorType": "navigation",
+        "deliveryType": "",
+        "nextHopProtocol": "http/1.1",
+        "renderBlockingStatus": "non-blocking",
+        "contentType": "text/html",
+        "contentEncoding": "gzip",
+        "workerStart": 0,
+        "workerRouterEvaluationStart": 0,
+        "workerCacheLookupStart": 0,
+        "workerMatchedRouterSource": "",
+        "workerFinalRouterSource": "",
+        "workerMatchedSourceType": "",
+        "workerFinalSourceType": "",
+        "redirectStart": 0,
+        "redirectEnd": 0,
+        "fetchStart": 3.1000000005587935,
+        "domainLookupStart": 6.2999999998137355,
+        "domainLookupEnd": 6.2999999998137355,
+        "connectStart": 6.2999999998137355,
+        "secureConnectionStart": 0,
+        "connectEnd": 6.7000000001862645,
+        "requestStart": 6.900000000372529,
+        "responseStart": 182.90000000037253,
+        "firstInterimResponseStart": 0,
+        "finalResponseHeadersStart": 182.90000000037253,
+        "responseEnd": 216.5,
+        "transferSize": 7255,
+        "encodedBodySize": 6955,
+        "decodedBodySize": 33073,
+        "responseStatus": 200,
+        "serverTiming": [],
+        "unloadEventStart": 0,
+        "unloadEventEnd": 0,
+        "domInteractive": 2909.2999999998137,
+        "domContentLoadedEventStart": 2909.2999999998137,
+        "domContentLoadedEventEnd": 2909.4000000003725,
+        "domComplete": 4542.100000000559,
+        "loadEventStart": 4542.200000000186,
+        "loadEventEnd": 4542.200000000186,
+        "type": "navigate",
+        "redirectCount": 0,
+        "activationStart": 0,
+        "criticalCHRestart": 0,
+        "notRestoredReasons": null,
+        "confidence": {
+          "randomizedTriggerRate": 0.4994798,
+          "value": "low"
+        }
+      }
+    }
+  ],
+  "INP": "Não medido: sem amostragem de interações Event Timing suficiente."
+}
