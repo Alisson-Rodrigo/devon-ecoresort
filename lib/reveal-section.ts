@@ -28,7 +28,7 @@ const entrances = [
 ] as const;
 
 function reachesFilmCue(element: HTMLElement) {
-  return element.matches('.film-stage-copy > :is(h2,p,a), .film-habitar-room > header > p, .film-habitar-link');
+  return element.matches('.film-stage-copy > :is(p,a), .film-habitar-room > header > p, .film-habitar-link');
 }
 
 export function revealSection(section: HTMLElement) {

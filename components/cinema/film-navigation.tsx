@@ -23,16 +23,9 @@ export function FilmNavigation({ reading = false }: { reading?: boolean }) {
   return <>
     <a className="skip-link" href="#chegada">Ir para a narrativa</a>
     <header className="film-header">
-      <a className="film-brand" href="#chegada" aria-label="Devon Ecoresort, início"><OfficialBrand tone="earth"/></a>
-      <nav className="film-header-links" aria-label="Atalhos da narrativa">
-        {[acts[1], acts[2], acts[3], acts[4]].map(([id, title]) =>
-          <a key={id} href={`#${id}`} data-film-link={id}>{title}</a>
-        )}
-      </nav>
-      <div className="film-header-actions">
-        <a className="film-project-link devon-button" href={`${project}#consulta-arquitetonica`}>Conheça o projeto ↗</a>
-        <button ref={trigger} className="menu-button" aria-haspopup="dialog" aria-controls="film-menu" onClick={()=>menu.current?.showModal()}>Menu <span className="menu-icon" aria-hidden="true"/></button>
-      </div>
+      <a href="#chegada" aria-label="Devon Ecoresort, início"><OfficialBrand/></a>
+      <a className="film-project-link micro" href={`${project}#consulta-arquitetonica`}>Conheça o projeto ↗</a>
+      <button ref={trigger} className="micro" aria-haspopup="dialog" aria-controls="film-menu" onClick={()=>menu.current?.showModal()}>Menu <span aria-hidden="true">☰</span></button>
       <div className="film-progress" aria-hidden="true"/>
     </header>
     <dialog ref={menu} id="film-menu" className="chapter-menu film-menu" aria-labelledby="film-menu-title" onClose={()=>{

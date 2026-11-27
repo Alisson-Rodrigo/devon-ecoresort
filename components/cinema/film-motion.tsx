@@ -66,7 +66,7 @@ export function FilmMotion() {
         const arrivalTrack=timeline(arrival);
         arrivalTrack.to(arrival.querySelector('.render img'),{scale:()=>compact.matches?1.12:1.24,yPercent:-2,duration:1},0)
           .to(opening,{yPercent:-40,clipPath:'inset(0 0 100% 0)',duration:.58},.22)
-          .to(arrival.querySelectorAll('.film-invite, .film-opening-panel'),{opacity:0,duration:.33},.18);
+          .to(arrival.querySelector('.film-invite'),{autoAlpha:0,duration:.33},.18);
         revealBridge(arrivalTrack,arrival,.46,.54);
 
         const prepared = new WeakSet<Element>();
@@ -93,10 +93,8 @@ export function FilmMotion() {
               if(detail) tl.fromTo(detail,{clipPath:'inset(0 0 100% 0)',yPercent:20},{clipPath:'inset(0 0 0% 0)',yPercent:0,duration:.19},start+.1);
             });
             const caption=stage.querySelector('[data-copy]');
-            const title=caption?.querySelector('h2');
             const detail=caption?.querySelector('p');
             const link=caption?.querySelector('a');
-            if(title) tl.call(()=>releaseScrollCue(title),[],.035);
             if(detail) tl.call(()=>releaseScrollCue(detail),[],.075);
             if(link) tl.call(()=>releaseScrollCue(link),[],.18);
             tl.fromTo(caption,{yPercent:10},{yPercent:-8,duration:.64},0);

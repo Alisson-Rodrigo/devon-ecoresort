@@ -24,16 +24,6 @@ export function CinemaMotion() {
       gsap.registerPlugin(ScrollTrigger);
       const media = gsap.matchMedia(cinema);
       media.add(sceneMotionQuery, context => {
-        function sceneTrack(section: HTMLElement) {
-          const frame = section.querySelector<HTMLElement>('.scene-frame')!;
-          return {
-            trigger: section,
-            start: 'top top',
-            end: () => `+=${Math.max(1, section.offsetHeight - frame.offsetHeight)}`,
-            scrub: true,
-          };
-        }
-
         const target = document.getElementById(window.location.hash.slice(1));
         const keepTarget = target && (window.scrollY === 0 || target.getBoundingClientRect().top < window.innerHeight
           && target.getBoundingClientRect().bottom > 0);
@@ -45,7 +35,7 @@ export function CinemaMotion() {
 
         const arrivalTimeline = gsap.timeline({
           defaults: { ease: 'none' },
-          scrollTrigger: sceneTrack(arrival),
+          scrollTrigger: { trigger: arrival, start: 'top top', end: 'bottom bottom', scrub: true },
         });
         arrivalTimeline
           .to(arrival.querySelector('.render img'), { scale: 1.095, yPercent: -1.7, duration: 1 }, 0)
@@ -97,7 +87,7 @@ export function CinemaMotion() {
               // A07 has different silhouettes and framing. Fade to the backdrop before showing it.
               const change = gsap.timeline({
                 defaults: { ease: 'none' },
-                scrollTrigger: sceneTrack(section),
+                scrollTrigger: { trigger: section, start: 'top top', end: 'bottom bottom', scrub: true },
               });
               const night = section.querySelector('.render--a07');
               if (night) change.call(() => releaseScrollCue(night), [], .4);

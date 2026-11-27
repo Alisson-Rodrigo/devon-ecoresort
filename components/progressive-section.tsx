@@ -39,11 +39,7 @@ export function ProgressiveSection({ name, architecturalModel }: SectionContentP
 
     function followHash() {
       const id = location.hash.slice(1);
-      if (id === section?.id) {
-        destination.current = id;
-        start();
-        return;
-      }
+      if (id === section?.id) start();
       if (!aliases?.includes(id)) return;
       destination.current = id;
       section?.scrollIntoView({ block: 'start', behavior: 'instant' });
@@ -91,7 +87,6 @@ export function ProgressiveSection({ name, architecturalModel }: SectionContentP
     if (!id || location.hash !== `#${id}`) return cleanup;
     const target = document.getElementById(id);
     if (!target) return cleanup;
-    if (target === section && (section.getBoundingClientRect().top >= innerHeight || section.getBoundingClientRect().bottom <= 0)) return cleanup;
     if (target instanceof HTMLDetailsElement) target.open = true;
     if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
     target.scrollIntoView({ block: 'start', behavior: 'instant' });

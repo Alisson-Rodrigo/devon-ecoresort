@@ -26,7 +26,7 @@ export function HomePage({ staticContent = false }: { staticContent?: boolean })
 export async function ProjectPage({ staticContent = false }: { staticContent?: boolean }) {
   const architecturalModel=await readArchitecturalModel();
   return (
-    <div className="devon-project">
+    <>
       <link rel="preload" as="image" media={mobileRenderQuery} href={renderPath(renders.arrival.id, true)} />
       <link rel="preload" as="image" media="(min-width: 768px)" href={renderPath(renders.arrival.id)} />
       <noscript><style>{'.site-header .menu-button { visibility: hidden; }'}</style></noscript>
@@ -35,6 +35,6 @@ export async function ProjectPage({ staticContent = false }: { staticContent?: b
       {!staticContent && <ReadingLink page="projeto"/>}
       <Cinema architecturalModel={architecturalModel} staticContent={staticContent} />
       <AcademicCredits staticContent={staticContent} />
-    </div>
+    </>
   );
 }

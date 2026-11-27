@@ -61,12 +61,9 @@ export function SiteNavigation({ reading = false }: { reading?: boolean }) {
     }
     const search=new URLSearchParams(location.search);
     if(search.get('apresentar')!=='1') return;
-    const frame=requestAnimationFrame(()=>{
-      search.delete('apresentar');
-      history.replaceState(history.state,'',location.pathname+(search.size?`?${search}`:'')+location.hash);
-      setPresenting(true);
-      goToSlide(0);
-    });
+    search.delete('apresentar');
+    history.replaceState(history.state,'',location.pathname+(search.size?`?${search}`:'')+location.hash);
+    const frame=requestAnimationFrame(()=>{setPresenting(true);goToSlide(0);});
     return ()=>cancelAnimationFrame(frame);
   },[goToSlide]);
 
@@ -154,7 +151,7 @@ export function SiteNavigation({ reading = false }: { reading?: boolean }) {
     <>
       <a className="skip-link" href="#chegada">Ir para a narrativa</a>
       <header className="site-header" data-exhibit={atlas.some(({id})=>id===navigation[activeChapter].id) || undefined} data-light={atlas.some(({id}, i)=>id===navigation[activeChapter].id && i!==5) || undefined}>
-        <a href="#chegada" className="header-brand" aria-label="Devon Ecoresort, início"><OfficialBrand tone="earth"/></a>
+        <a href="#chegada" className="header-brand" aria-label="Devon Ecoresort, início"><OfficialBrand /></a>
         <span className="project-label micro">Projeto acadêmico</span>
         <button ref={menuButton} className="menu-button micro" aria-haspopup="dialog" aria-controls="chapter-menu" onClick={() => dialog.current?.showModal()}>
           Menu <span className="menu-icon" aria-hidden="true" />
