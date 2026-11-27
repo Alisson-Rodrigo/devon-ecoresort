@@ -5,6 +5,9 @@ test('keeps the FORME composition contained across the required viewport matrix'
  for(const [width,height]of[[360,800],[390,844],[430,932],[768,1024],[1024,768],[1280,720],[1440,900],[1920,1080],[844,390]]){
   await page.setViewportSize({width,height});await page.waitForTimeout(150);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth),`${width}×${height}`).toBe(width);
+  for(const selector of ['.forme-render-collage','.forme-interior-toolbar','.forme-interior-rail']){
+   const bounds=await page.locator(selector).boundingBox();expect(bounds!.x).toBeGreaterThanOrEqual(0);expect(bounds!.x+bounds!.width,`${selector} em ${width}`).toBeLessThanOrEqual(width+1);
+  }
   const sections=page.locator('.theme-forme main > section');
   const overlaps=await sections.evaluateAll(nodes=>nodes.slice(1).map((node,index)=>nodes[index].getBoundingClientRect().bottom-node.getBoundingClientRect().top));expect(overlaps.every(value=>value<=1)).toBeTruthy();
   for(const h of await page.locator('.theme-forme main h1,.theme-forme main h2:not(dialog h2)').all()){

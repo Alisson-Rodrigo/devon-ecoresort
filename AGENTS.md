@@ -2,6 +2,8 @@
 
 A etapa atual está descrita no [relatório da migração FORME](docs/STAGE_10_FORME_MIGRATION.md). Na branch `codex/forme-devon`, a raiz usa o código real do template FORME, adaptado em `components/forme/`, com a licença MIT em `licenses/FORME-MIT.txt`. A rota `/projeto` mantém a consulta e a apresentação acadêmica. A versão anterior está documentada na [Etapa 09](docs/STAGE_09_CINEMATIC_REDESIGN.md), com checkpoint Git `checkpoint/pre-forme-2026-11-27`.
 
+A revisão da experiência principal removeu os acessos à consulta técnica, organizou a seção Experiência Devon em uma colagem editorial de quatro renders e um carrossel com outros quatro ambientes e usa revelações somente por opacidade. A consulta acadêmica continua preservada em `/projeto`, fora da navegação principal. Validação desta revisão: build, TypeScript e ESLint aprovados; 11 testes da landing aprovados e uma duplicação responsiva omitida.
+
 
 
 ## Como trabalhar neste repositório

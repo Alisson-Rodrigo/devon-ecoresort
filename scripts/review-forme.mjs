@@ -1,7 +1,7 @@
 import {chromium,devices} from '@playwright/test';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
-const out='output/playwright/forme';const url=process.env.PLAYWRIGHT_BASE_URL??'http://127.0.0.1:3000';
+const out=process.env.DEVON_REVIEW_OUTPUT??'output/playwright/forme';const url=process.env.PLAYWRIGHT_BASE_URL??'http://127.0.0.1:3000';
 await mkdir(out,{recursive:true});const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE});const report={url,profiles:{},errors:[]};
 async function continuous(page,to,duration){await page.evaluate(({to,duration})=>new Promise(resolve=>{const from=scrollY,start=performance.now();function frame(now){const fraction=Math.min(1,(now-start)/duration);scrollTo({top:from+(to-from)*fraction,behavior:'instant'});if(fraction<1)requestAnimationFrame(frame);else resolve();}requestAnimationFrame(frame);}),{to,duration});}
 try{
@@ -22,6 +22,6 @@ try{
   await still.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await still.waitForTimeout(1000);await still.screenshot({path:join(out,`${name}-full.jpg`),fullPage:true,quality:88});
   report.profiles[name]={viewport,height,overflow:await still.evaluate(()=>document.documentElement.scrollWidth-innerWidth)};await stills.close();
  }
- const interaction=await browser.newContext({viewport:{width:1440,height:900},recordVideo:{dir:join(out,'raw'),size:{width:1440,height:900}}});const page=await interaction.newPage();await page.goto(url);await page.locator('#territorio').scrollIntoViewIfNeeded();await page.getByRole('button',{name:'Aproximação'}).click();await page.waitForTimeout(1000);await page.getByRole('button',{name:'Permanência'}).click();await page.waitForTimeout(1000);await page.getByRole('button',{name:'Seguir rolagem'}).click();await page.getByRole('button',{name:'Notas do projeto'}).click();await page.waitForTimeout(1200);await page.keyboard.press('Escape');await page.locator('#galeria-renders').scrollIntoViewIfNeeded();await page.getByRole('button',{name:'Próxima fotografia'}).click();await page.waitForTimeout(1000);const video=page.video();await interaction.close();await video.saveAs(join(out,'interacoes.webm'));await video.delete();
+ const interaction=await browser.newContext({viewport:{width:1440,height:900},recordVideo:{dir:join(out,'raw'),size:{width:1440,height:900}}});const page=await interaction.newPage();await page.goto(url);await page.locator('#territorio').scrollIntoViewIfNeeded();await page.getByRole('button',{name:'Aproximação'}).click();await page.waitForTimeout(1000);await page.getByRole('button',{name:'Permanência'}).click();await page.waitForTimeout(1000);await page.getByRole('button',{name:'Seguir rolagem'}).click();for(const figure of await page.locator('.forme-render-sequence figure').all()){await figure.scrollIntoViewIfNeeded();await page.waitForTimeout(1200);}const video=page.video();await interaction.close();await video.saveAs(join(out,'interacoes.webm'));await video.delete();
  await writeFile(join(out,'revisao.json'),JSON.stringify(report,null,2)+'\n');console.log(report);
 }finally{await browser.close();}

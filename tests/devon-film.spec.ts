@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('uses FORME composition with Devon identity and preserved academic access',async({page,isMobile})=>{
+test('uses a single-page Devon experience without technical navigation',async({page,isMobile})=>{
   const response=await page.goto('/');
   expect(await response!.text()).toContain('Capadócia Nordestina');
   await expect(page.locator('.theme-forme main > section')).toHaveCount(7);
@@ -17,7 +17,8 @@ test('uses FORME composition with Devon identity and preserved academic access',
     await page.getByRole('navigation',{name:'Navegação Devon'}).getByRole('link',{name:'Arquitetura',exact:true}).click();
     await expect(page).toHaveURL(/#territorio$/);
   }
-  await page.goto('/#implantacao');await expect(page).toHaveURL(/\/projeto#implantacao$/);await expect(page.locator('#atlas-implantacao')).toBeVisible();
+  await expect(page.locator('.theme-forme a[href^="/projeto"], .theme-forme a[href^="/leitura/projeto"]')).toHaveCount(0);
+  await expect(page.getByRole('button',{name:'Notas do projeto'})).toHaveCount(0);
 });
 
 test('preserves FORME scroll chapters, manual views and reversibility with official images',async({page})=>{
@@ -33,16 +34,31 @@ test('preserves FORME scroll chapters, manual views and reversibility with offic
   await expect(page.locator('.pin-spacer')).toHaveCount(0);
 });
 
-test('opens the original FORME notes dialog with verified Devon content and returns focus',async({page})=>{
-  await page.goto('/#hospedagem');const button=page.getByRole('button',{name:'Notas do projeto'});await button.click();
-  const dialog=page.getByRole('dialog',{name:'Uma arquitetura que nasce do território.'});await expect(dialog).toBeVisible();
-  await expect(dialog).toContainText('25 chalés');await expect(dialog).toContainText('UNIFSA');await page.keyboard.press('Escape');await expect(button).toBeFocused();await expect(page.locator('body')).not.toHaveCSS('overflow','hidden');
-});
-
-test('navigates official render gallery by controls and keyboard',async({page})=>{
-  await page.goto('/#galeria-renders');const next=page.getByRole('button',{name:'Próxima fotografia'});
-  for(const number of [2,3]){await next.click();await expect(page.locator('.forme-gallery-controls > span')).toHaveText(`${number} / 3`);}
-  await expect(next).toBeDisabled();await page.locator('.forme-gallery-rail').focus();await page.keyboard.press('ArrowLeft');await expect(page.locator('.forme-gallery-controls > span')).toHaveText('2 / 3');
+test('reveals eight verified renders through opacity only while scrolling',async({page})=>{
+  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
+  await page.goto('/');
+  const sequence=page.getByRole('region',{name:'Experiência Devon em renderizações'});
+  await expect(sequence.locator('figure')).toHaveCount(8);
+  for(const figure of await sequence.locator('figure').all()){
+    await figure.scrollIntoViewIfNeeded();
+    const photo=figure.locator('.forme-photo');
+    await expect(photo).toHaveCSS('opacity','1');
+    await expect(photo).toHaveCSS('transform','none');
+    await expect(figure.locator('img')).toHaveCSS('transform','none');
+    await expect.poll(()=>figure.locator('img').evaluate(node=>(node as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  }
+  for(const reveal of await page.locator('[data-forme-reveal]').all())await expect(reveal).toHaveCSS('transform','none');
+  const rail=page.getByLabel('Carrossel de ambientes Devon',{exact:true});
+  await rail.scrollIntoViewIfNeeded();
+  await rail.evaluate(node=>node.scrollTo({left:0,behavior:'instant'}));
+  await expect(page.getByRole('button',{name:'Ambiente anterior',exact:true})).toBeDisabled();
+  await page.getByRole('button',{name:'Próximo ambiente',exact:true}).click();
+  await expect(page.locator('.forme-interior-toolbar > span')).toHaveText('02 / 04');
+  await expect.poll(()=>rail.evaluate(node=>node.scrollLeft)).toBeGreaterThan(0);
+  await rail.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.locator('.forme-interior-toolbar > span')).toHaveText('03 / 04');
+  expect(errors).toEqual([]);
 });
 
 test('supports reduced motion, static reading and no JavaScript without WebGL',async({page,browser})=>{

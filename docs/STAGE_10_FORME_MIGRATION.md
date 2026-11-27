@@ -75,3 +75,21 @@ A gravação inicial registrou uma resposta 404 de `/favicon.ico`. O metadata ag
 ## Limites
 
 Não houve publicação, push ou fusão com `Jorge-Dev`. A validação mobile usa emulação, não aparelhos físicos. Não se declara superioridade artística como métrica objetiva, nem Core Web Vitals de produção: o objetivo é preservar a linguagem FORME com conteúdo e arquitetura verificáveis. O WebGL fictício foi excluído deliberadamente. A execução isolada do template sofreu carregamento lento e avisos da sua versão de Next; isso não foi transferido à stack do Devon.
+
+## Revisão — experiência em uma página
+
+A navegação principal agora permanece na landing. Foram retirados os links para a consulta acadêmica, o acesso às notas e os indicadores técnicos do bloco Habitar. A rota `/projeto` e seu conteúdo permanecem preservados separadamente, assim como os créditos acadêmicos no rodapé.
+
+A seção Experiência Devon passou de três imagens em carrossel para oito renders oficiais em sequência vertical: A21, A14, A22, A02, A10, A09, A24 e A17. Os originais não foram alterados. Imagens e textos aparecem por opacidade ao entrar na área visível; não há animação de deslocamento ou zoom das imagens. A troca das vistas espaciais também usa apenas opacidade. Movimento reduzido e acesso sem JavaScript continuam contemplados.
+
+Build de produção, TypeScript e ESLint aprovados. A suíte específica da landing (`devon-film.spec.ts` e `home-layout.spec.ts`) aprovou 11 casos e omitiu a repetição mobile da matriz responsiva. A nova cobertura verifica as oito imagens carregadas e a ausência de transformações nas revelações. As capturas desktop/mobile desta revisão estão em `output/playwright/forme-experiencia`. A suíte acadêmica não foi reexecutada nesta revisão; os quatro resultados anteriores registrados acima continuam pendentes. O roteiro de revisão aceita `DEVON_REVIEW_OUTPUT` para salvar novas evidências sem sobrescrever as anteriores.
+
+## Refinamento — colagem editorial e carrossel
+
+A sequência vertical foi substituída por uma composição com hierarquia: texto lateral sobre a relação entre água e paisagem, colagem assimétrica de quatro renders com legendas e carrossel dos quatro ambientes internos. No desktop, o texto acompanha a colagem; no tablet ele assume duas colunas acima das imagens; no celular, a colagem alterna imagens de destaque e pares menores. O carrossel oferece prévia do próximo ambiente, setas, contador, indicador de posição, navegação por teclado e rolagem nativa por toque. Sem JavaScript, a faixa continua acessível por rolagem e os controles sem função ficam ocultos.
+
+As imagens entram por opacidade, sem deslocamentos de entrada ou zoom. A navegação do carrossel responde à ação do visitante e respeita movimento reduzido. A matriz responsiva verifica também os limites internos da colagem, da faixa e dos controles, evitando que o recorte externo da página esconda transbordamentos. Novas capturas em `output/playwright/forme-editorial`.
+
+As capturas editoriais usam movimento reduzido, texto lateral sem sticky para preservar sua posição de origem no registro completo e ocultação do link de salto apenas na captura. Essas alterações de captura não modificam a página servida.
+
+Validação final do refinamento: build, TypeScript e ESLint aprovados; 11 testes aprovados, com uma duplicação da matriz mobile omitida. Foram aprovados os controles por clique e teclado, carregamento dos oito renders, revelações por opacidade e limites internos nas nove dimensões da matriz responsiva.
