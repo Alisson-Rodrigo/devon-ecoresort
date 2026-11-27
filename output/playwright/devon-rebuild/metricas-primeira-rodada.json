@@ -1,0 +1,466 @@
+{
+  "profile": {
+    "viewport": "390×844",
+    "cache": false,
+    "latencyMs": 150,
+    "downloadBytesPerSecond": 200000,
+    "uploadBytesPerSecond": 93750,
+    "cpuSlowdown": 4
+  },
+  "measurements": [
+    {
+      "lcp": 3208,
+      "cls": 0,
+      "resources": [
+        {
+          "name": "/brand/devon-earth.svg",
+          "transferSize": 5291,
+          "initiatorType": "link"
+        },
+        {
+          "name": "/_next/static/chunks/2pc1koiel0zj0.css",
+          "transferSize": 16450,
+          "initiatorType": "link"
+        },
+        {
+          "name": "/_next/static/chunks/3ydzt3b7vrw8w.js",
+          "transferSize": 2330,
+          "initiatorType": "link"
+        },
+        {
+          "name": "/_next/static/chunks/060dn0mvh0vhm.js",
+          "transferSize": 7026,
+          "initiatorType": "script"
+        },
+        {
+          "name": "/_next/static/chunks/2jrhv1_foyr8j.js",
+          "transferSize": 45649,
+          "initiatorType": "script"
+        },
+        {
+          "name": "/_next/static/chunks/373qe-77-mu2a.js",
+          "transferSize": 65663,
+          "initiatorType": "script"
+        },
+        {
+          "name": "/_next/static/chunks/3vrykqlt6yr-8.js",
+          "transferSize": 9248,
+          "initiatorType": "script"
+        },
+        {
+          "name": "/_next/static/chunks/turbopack-2u1d16houkiyo.js",
+          "transferSize": 4205,
+          "initiatorType": "script"
+        },
+        {
+          "name": "/_next/static/chunks/1ooykzvs0-b_k.js",
+          "transferSize": 3809,
+          "initiatorType": "script"
+        },
+        {
+          "name": "/_next/static/chunks/2tlrtysm3powl.js",
+          "transferSize": 14470,
+          "initiatorType": "script"
+        },
+        {
+          "name": "/_next/static/chunks/3b-gmt6gehkkd.js",
+          "transferSize": 16636,
+          "initiatorType": "script"
+        },
+        {
+          "name": "/renders/a01-mobile.webp",
+          "transferSize": 98978,
+          "initiatorType": "img"
+        },
+        {
+          "name": "/_next/static/media/manrope-latin-wght-normal.1p_a2k8qd5zhp.woff2",
+          "transferSize": 25136,
+          "initiatorType": "css"
+        },
+        {
+          "name": "/_next/static/media/cormorant-garamond-latin-wght-normal.0jvcp-grhfvvq.woff2",
+          "transferSize": 37940,
+          "initiatorType": "css"
+        },
+        {
+          "name": "/exhibit/geology/figura-03-cidade-encantada.webp",
+          "transferSize": 354372,
+          "initiatorType": "img"
+        },
+        {
+          "name": "/renders/a03-mobile.webp",
+          "transferSize": 130798,
+          "initiatorType": "img"
+        },
+        {
+          "name": "/_next/static/chunks/3s761tu965v6f.js",
+          "transferSize": 27760,
+          "initiatorType": "script"
+        },
+        {
+          "name": "/_next/static/chunks/0q4pe--g2g-ka.js",
+          "transferSize": 17809,
+          "initiatorType": "script"
+        }
+      ],
+      "navigation": {
+        "name": "http://127.0.0.1:3000/",
+        "entryType": "navigation",
+        "startTime": 0,
+        "duration": 5076.199999999255,
+        "navigationId": 7158,
+        "initiatorType": "navigation",
+        "deliveryType": "",
+        "nextHopProtocol": "http/1.1",
+        "renderBlockingStatus": "non-blocking",
+        "contentType": "text/html",
+        "contentEncoding": "gzip",
+        "workerStart": 0,
+        "workerRouterEvaluationStart": 0,
+        "workerCacheLookupStart": 0,
+        "workerMatchedRouterSource": "",
+        "workerFinalRouterSource": "",
+        "workerMatchedSourceType": "",
+        "workerFinalSourceType": "",
+        "redirectStart": 0,
+        "redirectEnd": 0,
+        "fetchStart": 0.599999999627471,
+        "domainLookupStart": 7.7999999998137355,
+        "domainLookupEnd": 7.7999999998137355,
+        "connectStart": 7.7999999998137355,
+        "secureConnectionStart": 0,
+        "connectEnd": 8.599999999627471,
+        "requestStart": 10.099999999627471,
+        "responseStart": 165.79999999981374,
+        "firstInterimResponseStart": 0,
+        "finalResponseHeadersStart": 165.79999999981374,
+        "responseEnd": 199.8999999994412,
+        "transferSize": 6851,
+        "encodedBodySize": 6551,
+        "decodedBodySize": 30214,
+        "responseStatus": 200,
+        "serverTiming": [],
+        "unloadEventStart": 0,
+        "unloadEventEnd": 0,
+        "domInteractive": 1522.3999999994412,
+        "domContentLoadedEventStart": 1522.3999999994412,
+        "domContentLoadedEventEnd": 1522.5,
+        "domComplete": 5015.299999999814,
+        "loadEventStart": 5016.299999999814,
+        "loadEventEnd": 5076.199999999255,
+        "type": "navigate",
+        "redirectCount": 0,
+        "activationStart": 0,
+        "criticalCHRestart": 0,
+        "notRestoredReasons": null,
+        "confidence": {
+          "randomizedTriggerRate": 0.4994798,
+          "value": "high"
+        }
+      }
+    },
+    {
+      "lcp": 3000,
+      "cls": 0,
+      "resources": [
+        {
+          "name": "/brand/devon-earth.svg",
+          "transferSize": 5291,
+          "initiatorType": "link"
+        },
+        {
+          "name": "/_next/static/chunks/2pc1koiel0zj0.css",
+          "transferSize": 16450,
+          "initiatorType": "link"
+        },
+        {
+          "name": "/_next/static/chunks/3ydzt3b7vrw8w.js",
+          "transferSize": 2330,
+          "initiatorType": "link"
+        },
+        {
+          "name": "/_next/static/chunks/060dn0mvh0vhm.js",
+          "transferSize": 7026,
+          "initiatorType": "script"
+        },
+        {
+          "name": "/_next/static/chunks/2jrhv1_foyr8j.js",
+          "transferSize": 45649,
+          "initiatorType": "script"
+        },
+        {
+          "name": "/_next/static/chunks/373qe-77-mu2a.js",
+          "transferSize": 65663,
+          "initiatorType": "script"
+        },
+        {
+          "name": "/_next/static/chunks/3vrykqlt6yr-8.js",
+          "transferSize": 9248,
+          "initiatorType": "script"
+        },
+        {
+          "name": "/_next/static/chunks/turbopack-2u1d16houkiyo.js",
+          "transferSize": 4205,
+          "initiatorType": "script"
+        },
+        {
+          "name": "/_next/static/chunks/1ooykzvs0-b_k.js",
+          "transferSize": 3809,
+          "initiatorType": "script"
+        },
+        {
+          "name": "/_next/static/chunks/2tlrtysm3powl.js",
+          "transferSize": 14470,
+          "initiatorType": "script"
+        },
+        {
+          "name": "/_next/static/chunks/3b-gmt6gehkkd.js",
+          "transferSize": 16636,
+          "initiatorType": "script"
+        },
+        {
+          "name": "/renders/a01-mobile.webp",
+          "transferSize": 98978,
+          "initiatorType": "img"
+        },
+        {
+          "name": "/_next/static/media/manrope-latin-wght-normal.1p_a2k8qd5zhp.woff2",
+          "transferSize": 25136,
+          "initiatorType": "css"
+        },
+        {
+          "name": "/_next/static/media/cormorant-garamond-latin-wght-normal.0jvcp-grhfvvq.woff2",
+          "transferSize": 37940,
+          "initiatorType": "css"
+        },
+        {
+          "name": "/exhibit/geology/figura-03-cidade-encantada.webp",
+          "transferSize": 354372,
+          "initiatorType": "img"
+        },
+        {
+          "name": "/renders/a03-mobile.webp",
+          "transferSize": 130798,
+          "initiatorType": "img"
+        },
+        {
+          "name": "/_next/static/chunks/3s761tu965v6f.js",
+          "transferSize": 27760,
+          "initiatorType": "script"
+        },
+        {
+          "name": "/_next/static/chunks/0q4pe--g2g-ka.js",
+          "transferSize": 17809,
+          "initiatorType": "script"
+        }
+      ],
+      "navigation": {
+        "name": "http://127.0.0.1:3000/",
+        "entryType": "navigation",
+        "startTime": 0,
+        "duration": 5025.5,
+        "navigationId": 7187,
+        "initiatorType": "navigation",
+        "deliveryType": "",
+        "nextHopProtocol": "http/1.1",
+        "renderBlockingStatus": "non-blocking",
+        "contentType": "text/html",
+        "contentEncoding": "gzip",
+        "workerStart": 0,
+        "workerRouterEvaluationStart": 0,
+        "workerCacheLookupStart": 0,
+        "workerMatchedRouterSource": "",
+        "workerFinalRouterSource": "",
+        "workerMatchedSourceType": "",
+        "workerFinalSourceType": "",
+        "redirectStart": 0,
+        "redirectEnd": 0,
+        "fetchStart": 0.6999999992549419,
+        "domainLookupStart": 3.7999999998137355,
+        "domainLookupEnd": 4,
+        "connectStart": 4,
+        "secureConnectionStart": 0,
+        "connectEnd": 11.199999999254942,
+        "requestStart": 11.399999999441206,
+        "responseStart": 161.59999999962747,
+        "firstInterimResponseStart": 0,
+        "finalResponseHeadersStart": 161.59999999962747,
+        "responseEnd": 193.3999999994412,
+        "transferSize": 6851,
+        "encodedBodySize": 6551,
+        "decodedBodySize": 30214,
+        "responseStatus": 200,
+        "serverTiming": [],
+        "unloadEventStart": 0,
+        "unloadEventEnd": 0,
+        "domInteractive": 1221.7999999998137,
+        "domContentLoadedEventStart": 1222.5999999996275,
+        "domContentLoadedEventEnd": 1222.699999999255,
+        "domComplete": 4911.799999999814,
+        "loadEventStart": 4912.699999999255,
+        "loadEventEnd": 5025.5,
+        "type": "navigate",
+        "redirectCount": 0,
+        "activationStart": 0,
+        "criticalCHRestart": 0,
+        "notRestoredReasons": null,
+        "confidence": {
+          "randomizedTriggerRate": 0.4994798,
+          "value": "high"
+        }
+      }
+    },
+    {
+      "lcp": 2980,
+      "cls": 0,
+      "resources": [
+        {
+          "name": "/brand/devon-earth.svg",
+          "transferSize": 5291,
+          "initiatorType": "link"
+        },
+        {
+          "name": "/_next/static/chunks/2pc1koiel0zj0.css",
+          "transferSize": 16450,
+          "initiatorType": "link"
+        },
+        {
+          "name": "/_next/static/chunks/3ydzt3b7vrw8w.js",
+          "transferSize": 2330,
+          "initiatorType": "link"
+        },
+        {
+          "name": "/_next/static/chunks/060dn0mvh0vhm.js",
+          "transferSize": 7026,
+          "initiatorType": "script"
+        },
+        {
+          "name": "/_next/static/chunks/2jrhv1_foyr8j.js",
+          "transferSize": 45649,
+          "initiatorType": "script"
+        },
+        {
+          "name": "/_next/static/chunks/373qe-77-mu2a.js",
+          "transferSize": 65663,
+          "initiatorType": "script"
+        },
+        {
+          "name": "/_next/static/chunks/3vrykqlt6yr-8.js",
+          "transferSize": 9248,
+          "initiatorType": "script"
+        },
+        {
+          "name": "/_next/static/chunks/turbopack-2u1d16houkiyo.js",
+          "transferSize": 4205,
+          "initiatorType": "script"
+        },
+        {
+          "name": "/_next/static/chunks/1ooykzvs0-b_k.js",
+          "transferSize": 3809,
+          "initiatorType": "script"
+        },
+        {
+          "name": "/_next/static/chunks/2tlrtysm3powl.js",
+          "transferSize": 14470,
+          "initiatorType": "script"
+        },
+        {
+          "name": "/_next/static/chunks/3b-gmt6gehkkd.js",
+          "transferSize": 16636,
+          "initiatorType": "script"
+        },
+        {
+          "name": "/renders/a01-mobile.webp",
+          "transferSize": 98978,
+          "initiatorType": "img"
+        },
+        {
+          "name": "/_next/static/media/manrope-latin-wght-normal.1p_a2k8qd5zhp.woff2",
+          "transferSize": 25136,
+          "initiatorType": "css"
+        },
+        {
+          "name": "/_next/static/media/cormorant-garamond-latin-wght-normal.0jvcp-grhfvvq.woff2",
+          "transferSize": 37940,
+          "initiatorType": "css"
+        },
+        {
+          "name": "/exhibit/geology/figura-03-cidade-encantada.webp",
+          "transferSize": 354372,
+          "initiatorType": "img"
+        },
+        {
+          "name": "/renders/a03-mobile.webp",
+          "transferSize": 130798,
+          "initiatorType": "img"
+        },
+        {
+          "name": "/_next/static/chunks/3s761tu965v6f.js",
+          "transferSize": 27760,
+          "initiatorType": "script"
+        },
+        {
+          "name": "/_next/static/chunks/0q4pe--g2g-ka.js",
+          "transferSize": 17809,
+          "initiatorType": "script"
+        }
+      ],
+      "navigation": {
+        "name": "http://127.0.0.1:3000/",
+        "entryType": "navigation",
+        "startTime": 0,
+        "duration": 5020.300000000745,
+        "navigationId": 8712,
+        "initiatorType": "navigation",
+        "deliveryType": "",
+        "nextHopProtocol": "http/1.1",
+        "renderBlockingStatus": "non-blocking",
+        "contentType": "text/html",
+        "contentEncoding": "gzip",
+        "workerStart": 0,
+        "workerRouterEvaluationStart": 0,
+        "workerCacheLookupStart": 0,
+        "workerMatchedRouterSource": "",
+        "workerFinalRouterSource": "",
+        "workerMatchedSourceType": "",
+        "workerFinalSourceType": "",
+        "redirectStart": 0,
+        "redirectEnd": 0,
+        "fetchStart": 1.2000000001862645,
+        "domainLookupStart": 4.6000000005587935,
+        "domainLookupEnd": 4.800000000745058,
+        "connectStart": 4.800000000745058,
+        "secureConnectionStart": 0,
+        "connectEnd": 5,
+        "requestStart": 5.2000000001862645,
+        "responseStart": 155.40000000037253,
+        "firstInterimResponseStart": 0,
+        "finalResponseHeadersStart": 155.40000000037253,
+        "responseEnd": 192.1000000005588,
+        "transferSize": 6851,
+        "encodedBodySize": 6551,
+        "decodedBodySize": 30214,
+        "responseStatus": 200,
+        "serverTiming": [],
+        "unloadEventStart": 0,
+        "unloadEventEnd": 0,
+        "domInteractive": 1213.5,
+        "domContentLoadedEventStart": 1213.5,
+        "domContentLoadedEventEnd": 1213.7000000001863,
+        "domComplete": 4943.4000000003725,
+        "loadEventStart": 4943.4000000003725,
+        "loadEventEnd": 5020.300000000745,
+        "type": "navigate",
+        "redirectCount": 0,
+        "activationStart": 0,
+        "criticalCHRestart": 0,
+        "notRestoredReasons": null,
+        "confidence": {
+          "randomizedTriggerRate": 0.4994798,
+          "value": "high"
+        }
+      }
+    }
+  ],
+  "INP": "Não medido: sem amostragem de interações Event Timing suficiente."
+}
