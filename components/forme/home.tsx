@@ -6,12 +6,13 @@ import { Reveal } from './components/reveal';
 import { FormePhoto } from './components/photo';
 import { FormeNavigation } from './components/navigation';
 import { FormeGallery } from './components/gallery';
+import { FormeChalets } from './components/chalets';
 
 export function FormeHome({reading=false}:{reading?:boolean}) {
   return <div className="theme-forme" data-reading={reading||undefined}>
     <link rel="preload" as="image" type="image/avif" href="/renders/optimized/a01-mobile.avif" media="(max-width: 700px)" fetchPriority="high"/>
     <link rel="preload" as="image" type="image/avif" href="/renders/optimized/a01.avif" media="(min-width: 701px)" fetchPriority="high"/>
-    <noscript><style>{'.theme-forme [data-forme-reveal]{opacity:1!important;transform:none!important}.theme-forme .forme-experience{height:auto}.theme-forme .forme-experience-sticky{position:relative;height:auto;min-height:0}.theme-forme .forme-experience-heading,.theme-forme .forme-scene,.theme-forme .forme-scene-caption{position:relative;inset:auto}.theme-forme .forme-spatial-photo{position:relative;opacity:1;visibility:visible;aspect-ratio:1.5}.theme-forme .forme-view-picker,.theme-forme .forme-menu-trigger,.theme-forme .forme-gallery-controls,.theme-forme .forme-interior-toolbar > div,.theme-forme .forme-carousel-progress,.theme-forme .forme-project-button{display:none}.theme-forme .forme-experience-heading{padding:3rem 7%}.theme-forme .forme-scene-caption{padding:1rem 7%}'}</style></noscript>
+    <noscript><style>{'.theme-forme [data-forme-reveal]{opacity:1!important;transform:none!important}.theme-forme .forme-chalet-catalog{grid-template-columns:minmax(0,1fr)!important}.theme-forme .forme-chalet-panel[hidden]{display:block!important}.theme-forme .forme-chalet-types,.theme-forme .forme-chalet-view,.theme-forme .forme-chalet-controls{display:none!important}.theme-forme .forme-experience{height:auto}.theme-forme .forme-experience-sticky{position:relative;height:auto;min-height:0}.theme-forme .forme-experience-heading,.theme-forme .forme-scene,.theme-forme .forme-scene-caption{position:relative;inset:auto}.theme-forme .forme-spatial-photo{position:relative;opacity:1;visibility:visible;aspect-ratio:1.5}.theme-forme .forme-view-picker,.theme-forme .forme-menu-trigger,.theme-forme .forme-gallery-controls,.theme-forme .forme-interior-toolbar > div,.theme-forme .forme-carousel-progress,.theme-forme .forme-project-button{display:none}.theme-forme .forme-experience-heading{padding:3rem 7%}.theme-forme .forme-scene-caption{padding:1rem 7%}'}</style></noscript>
     <a className="forme-skip" href="#forme-main">Ir para o conteúdo</a>
     <FormeNavigation/>
     <main id="forme-main">
@@ -34,8 +35,8 @@ export function FormeHome({reading=false}:{reading?:boolean}) {
       <ArchitectureExperience staticContent={reading}/>
       <section className="forme-project" id="hospedagem" aria-labelledby="forme-project-title" tabIndex={-1}>
         <div className="forme-section-label"><span className="forme-eyebrow">03 / Habitar</span><span className="forme-eyebrow">Arquitetura em paisagem</span></div>
-        <Reveal staticContent={reading} className="forme-project-title"><h2 id="forme-project-title">Entre natureza<br/>e <em>silêncio.</em></h2><p>Uma implantação que acompanha<br/>as cotas do terreno.</p></Reveal>
-        <div className="forme-project-photo"><FormePhoto src="/exhibit/a15.webp" alt="Fachada envidraçada com pedra, escada curva e mobiliário externo"/><span>Pedra, vidro e paisagem · A15</span></div>
+        <Reveal staticContent={reading} className="forme-project-title"><h2 id="forme-project-title">Entre natureza<br/>e <em>silêncio.</em></h2><p>Quatro tipologias de chalés.<br/>Diferentes formas de habitar.</p></Reveal>
+        <FormeChalets staticContent={reading}/>
 
       </section>
       <section className="forme-material-story" id="sentir" aria-labelledby="forme-senses-title" tabIndex={-1}>

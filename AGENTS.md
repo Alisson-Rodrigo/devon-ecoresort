@@ -6,6 +6,8 @@ A revisão da experiência principal removeu os acessos à consulta técnica, or
 
 
 
+A revisão em andamento na branch `codex/chales-tipografia` adiciona o catálogo de seis fichas de chalés na seção Habitar (perspectiva/planta, variantes acessíveis identificadas) e reduz a escala dos títulos. Os assets e textos vêm de `lib/exhibit.ts` e `public/exhibit/chalets`. Consulte o final do relatório da Etapa 10.
+
 ## Como trabalhar neste repositório
 
 - Responda em português brasileiro. Explique comandos, erros e soluções em português e preserve os nomes de comandos, variáveis e sintaxe. Seja direto e use exemplos executáveis no Ubuntu.

@@ -5,7 +5,7 @@ test('keeps the FORME composition contained across the required viewport matrix'
  for(const [width,height]of[[360,800],[390,844],[430,932],[768,1024],[1024,768],[1280,720],[1440,900],[1920,1080],[844,390]]){
   await page.setViewportSize({width,height});await page.waitForTimeout(150);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth),`${width}×${height}`).toBe(width);
-  for(const selector of ['.forme-render-collage','.forme-interior-toolbar','.forme-interior-rail']){
+  for(const selector of ['.forme-render-collage','.forme-interior-toolbar','.forme-interior-rail','.forme-chalet-catalog','.forme-chalet-visual:visible']){
    const bounds=await page.locator(selector).boundingBox();expect(bounds!.x).toBeGreaterThanOrEqual(0);expect(bounds!.x+bounds!.width,`${selector} em ${width}`).toBeLessThanOrEqual(width+1);
   }
   const sections=page.locator('.theme-forme main > section');

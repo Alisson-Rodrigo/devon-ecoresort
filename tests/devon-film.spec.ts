@@ -67,6 +67,27 @@ test('supports reduced motion, static reading and no JavaScript without WebGL',a
   await expect(page.locator('.forme-spatial-photo')).toHaveCount(3);
   for(const photo of await page.locator('.forme-spatial-photo').all())await expect(photo).toHaveCSS('opacity','1');
   const context=await browser.newContext({javaScriptEnabled:false,viewport:page.viewportSize()!});
-  try{const staticPage=await context.newPage();await staticPage.goto(page.url());await expect(staticPage.locator('main > section')).toHaveCount(7);await expect(staticPage.locator('h1')).toHaveCSS('opacity','1');await expect(staticPage.getByRole('button',{name:'Notas do projeto'})).toBeHidden();const last=staticPage.getByRole('img',{name:'Lago e arquitetura iluminada à noite'});await last.scrollIntoViewIfNeeded();await expect.poll(()=>last.evaluate(node=>(node as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);await expect(staticPage.locator('canvas')).toHaveCount(0);}finally{await context.close();}
+  try{const staticPage=await context.newPage();await staticPage.goto(page.url());await expect(staticPage.locator('main > section')).toHaveCount(7);await expect(staticPage.locator('h1')).toHaveCSS('opacity','1');await expect(staticPage.getByRole('button',{name:'Notas do projeto'})).toBeHidden();const last=staticPage.getByRole('img',{name:'Lago e arquitetura iluminada à noite'});await last.scrollIntoViewIfNeeded();await expect.poll(()=>last.evaluate(node=>(node as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);await expect(staticPage.locator('canvas')).toHaveCount(0);await expect(staticPage.locator('.forme-chalet-panel:visible')).toHaveCount(6);}finally{await context.close();}
   await page.goto('/leitura/filme');await expect(page.locator('.theme-forme')).toHaveAttribute('data-reading','true');
+});
+
+
+test('explores official chalet typologies with plans and keyboard navigation',async({page})=>{
+ await page.goto('/#hospedagem');
+ const catalogue=page.locator('.forme-chalet-catalog');
+ await expect(catalogue.getByRole('tab')).toHaveCount(6);
+ await catalogue.getByRole('tab',{name:'Premium acessível',exact:true}).click();
+ const panel=catalogue.getByRole('tabpanel',{name:'Premium acessível',exact:true});
+ await expect(panel).toBeVisible();
+ await panel.getByRole('button',{name:'Ver planta',exact:true}).click();
+ await expect(panel.locator('img')).toHaveAttribute('src','/exhibit/chalets/premium-acessivel-planta.webp');
+ await expect.poll(()=>panel.locator('img').evaluate(node=>(node as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+ await catalogue.getByRole('button',{name:'Próximo chalé',exact:true}).click();
+ await expect(catalogue.getByRole('tabpanel',{name:'Familiar',exact:true})).toBeVisible();
+ await catalogue.getByRole('tab',{name:'Familiar',exact:true}).focus();
+ await page.keyboard.press('End');
+ await expect(catalogue.getByRole('tab',{name:'Padrão acessível',exact:true})).toBeFocused();
+ await expect(catalogue.getByRole('tabpanel',{name:'Padrão acessível',exact:true})).toBeVisible();
+ await page.keyboard.press('Home');
+ await expect(catalogue.getByRole('tabpanel',{name:'Presidencial',exact:true})).toBeVisible();
 });
