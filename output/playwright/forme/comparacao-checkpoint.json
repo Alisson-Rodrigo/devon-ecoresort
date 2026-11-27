@@ -1,0 +1,58 @@
+[
+  {
+    "version": "checkpoint",
+    "id": "geologia",
+    "title": 163.015625,
+    "headerBottom": 74.390625,
+    "progressBottom": 73.578125
+  },
+  {
+    "version": "checkpoint",
+    "id": "implantacao",
+    "title": 286.24371337890625,
+    "headerBottom": 74.390625,
+    "progressBottom": 73.578125
+  },
+  {
+    "version": "checkpoint",
+    "id": "materiais",
+    "title": -94.828125,
+    "headerBottom": 74.390625,
+    "progressBottom": 73.578125
+  },
+  {
+    "version": "checkpoint",
+    "id": "sustentabilidade",
+    "title": 225.2583465576172,
+    "headerBottom": 74.390625,
+    "progressBottom": 73.578125
+  },
+  {
+    "version": "forme",
+    "id": "geologia",
+    "title": 163.015625,
+    "headerBottom": 74.390625,
+    "progressBottom": 73.578125
+  },
+  {
+    "version": "forme",
+    "id": "implantacao",
+    "title": 283.1169738769531,
+    "headerBottom": 74.390625,
+    "progressBottom": 73.578125
+  },
+  {
+    "version": "forme",
+    "id": "materiais",
+    "title": -94.828125,
+    "headerBottom": 74.390625,
+    "progressBottom": 73.578125
+  },
+  {
+    "version": "forme",
+    "id": "sustentabilidade",
+    "title": 218.47183227539062,
+    "headerBottom": 74.390625,
+    "progressBottom": 73.578125
+  }
+]

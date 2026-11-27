@@ -1,0 +1,180 @@
+/* Devon adaptation of FORME. Original layout and motion rules remain in theme.css. */
+.theme-forme {
+  --f-paper: #f3efe6; --f-ink: #4c3f2e; --f-muted: #625e50;
+  position: relative; isolation: isolate; color-scheme: light; overflow: clip;
+  font-family: 'Manrope Variable', Arial, sans-serif; font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+.theme-forme a { color: inherit; text-decoration: none; }
+.theme-forme button { background: transparent; padding: 0; }
+.theme-forme :is(figure,dl,dd) { margin: 0; }
+.theme-forme em { font-family: 'Cormorant Garamond Variable', Georgia, serif; }
+.theme-forme :is(h1,h2) { letter-spacing: -.065em; }
+.theme-forme :is(section,footer) { scroll-margin-top: 24px; }
+.theme-forme :is(section,footer):focus { outline: none; }
+.theme-forme .forme-photo { display: block; position: absolute; inset: 0; }
+.theme-forme .forme-photo img { object-fit: cover; }
+.theme-forme .forme-logo { display: inline-flex; min-height: 44px; align-items: center; }
+.theme-forme .forme-logo img { width: clamp(7rem,10vw,10rem); height: auto; }
+.theme-forme .forme-nav { gap: 2rem; }
+.theme-forme .forme-nav nav { font-size: .875rem; gap: clamp(1rem,2.6vw,3rem); }
+.theme-forme .forme-nav-cta { font-size: .875rem; }
+.theme-forme .forme-nav a,.theme-forme .forme-nav button { min-height: 44px; }
+.theme-forme .forme-menu-trigger { display: none; align-items: center; gap: .7rem; font-size: .875rem; }
+.theme-forme .forme-hero { min-height: 700px; }
+.theme-forme .forme-hero-top { top: 118px; font-size: .75rem; letter-spacing: .07em; text-transform: uppercase; }
+.theme-forme .forme-hero-copy { top: auto; bottom: 24%; left: 7%; }
+.theme-forme .forme-hero-copy h1 { font-size: clamp(80px,10.8vw,172px); }
+.theme-forme .forme-hero-copy p { margin-top: 28px; font-size: clamp(.875rem,1.3vw,1.125rem); }
+.theme-forme .forme-hero-shade { background: linear-gradient(180deg,#17201677 0%,transparent 35%,#15201755 60%,#152017c4 100%); }
+.theme-forme .forme-explore-link { font-size: .75rem; top: auto; bottom: 26%; }
+.theme-forme .forme-hero-bottom span { font-size: .75rem; letter-spacing: .05em; }
+.theme-forme .forme-hero-bottom strong { font-size: 1.3rem; }
+.theme-forme .forme-eyebrow { font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; }
+.theme-forme .forme-intro h2 { font-size: clamp(54px,8.1vw,128px); }
+.theme-forme .forme-intro h2 em { color: #676b51; }
+.theme-forme .forme-coordinate { font-size: .75rem; letter-spacing: .04em; }
+.theme-forme .forme-intro-bottom { gap: 3rem; }
+.theme-forme .forme-intro-bottom p { color: var(--f-muted); font-size: 1rem; max-width: 46ch; }
+.theme-forme .forme-experience { height: 245svh; }
+.theme-forme .forme-experience-sticky { min-height: 0; background: #d4c3aa; display: grid; grid-template-columns: 29% 1fr; grid-template-rows: 1fr auto; padding: 3rem 5% 1.5rem; gap: 2rem; }
+.theme-forme .forme-experience-heading { position: relative; inset: auto; max-width: none; grid-column: 1; grid-row: 1; }
+.theme-forme .forme-experience-heading h2 { font-size: clamp(2.2rem,3.6vw,4rem); margin-block: 2rem 1.5rem; }
+.theme-forme .forme-experience-heading p { font-size: .9375rem; opacity: 1; line-height: 1.8; max-width: 30ch; }
+.theme-forme .forme-scene { position: relative; inset: auto; grid-column: 2; grid-row: 1 / 3; min-width: 0; overflow: clip; }
+.theme-forme .forme-scene::after { display: none; }
+.theme-forme .forme-spatial-photo { position: absolute; inset: 0; overflow: clip; visibility: hidden; opacity: 0; transition: opacity .85s ease, visibility .85s; }
+.theme-forme .forme-spatial-photo.is-active { visibility: visible; opacity: 1; }
+.theme-forme .forme-spatial-photo .forme-photo { transform: scale(calc(1.035 + var(--forme-progress,0) * .045)); }
+.theme-forme .forme-spatial-photo figcaption { position: absolute; inset: auto 1.25rem 1.25rem; font-size: .75rem; color: #fff9ee; background: #282820cc; width: fit-content; padding: .35rem .6rem; }
+.theme-forme .forme-view-picker { position: relative; inset: auto; width: 100%; grid-column: 1; grid-row: 2; margin-bottom: 2rem; }
+.theme-forme .forme-view-picker button { font-size: .875rem; min-height: 44px; color: var(--f-ink); opacity: .75; }
+.theme-forme .forme-view-picker button span { font-size: .75rem; }
+.theme-forme .forme-view-picker .forme-follow { font-size: .8125rem; margin-top: .5rem; }
+.theme-forme .forme-view-picker button[aria-pressed='true'] { opacity: 1; font-weight: 650; }
+.theme-forme .forme-scene-caption { position: relative; inset: auto; grid-column: 1 / -1; grid-row: 3; font-size: .75rem; letter-spacing: .02em; padding-top: 1rem; }
+.theme-forme .forme-project-title { gap: 2rem; }
+.theme-forme .forme-project-title h2 { font-size: clamp(58px,8.4vw,128px); }
+.theme-forme .forme-project-title p { font-size: 1rem; margin-right: 3%; }
+.theme-forme .forme-project-photo { height: min(65vw,740px); }
+.theme-forme .forme-project-photo > span { font-size: .75rem; background: #282820cc; padding: .4rem .65rem; }
+.theme-forme .forme-project-info h3 { font-size: 1.8rem; }
+.theme-forme .forme-project-info p { font-size: 1rem; max-width: 46ch; }
+.theme-forme .forme-project-info dl > div { font-size: .875rem; gap: 1.5rem; }
+.theme-forme .forme-project-info dd { text-align: right; }
+.theme-forme .forme-project-button { font-size: .875rem; min-height: 44px; max-width: 300px; }
+.theme-forme .forme-project-dialog { background: var(--f-paper); color: var(--f-ink); font-family: 'Manrope Variable',Arial,sans-serif; margin: auto; }
+.theme-forme .forme-project-dialog p { font-size: 1rem; }
+.theme-forme .forme-project-dialog h2 { letter-spacing: -.055em; }
+.theme-forme .forme-dialog-close { width: 44px; height: 44px; display: grid; place-items: center; }
+.theme-forme .forme-menu[open] { display: grid; gap: 1.5rem; }
+.theme-forme .forme-menu-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.theme-forme .forme-menu-top h2 { margin: 0; font-size: 1rem; letter-spacing: 0; }
+.theme-forme .forme-menu-top button { width: 44px; height: 44px; }
+.theme-forme .forme-menu nav { display: grid; }
+.theme-forme .forme-menu nav a { font: 400 clamp(1.6rem,5vw,2.8rem)/1.3 'Cormorant Garamond Variable',Georgia,serif; display: flex; align-items: center; justify-content: space-between; padding: .5rem 0; }
+.theme-forme .forme-menu > a { font-size: .875rem; padding-block: .5rem; }
+.theme-forme .forme-material-story { background: #ded7c7; }
+.theme-forme .forme-material-photo img { transform: none; object-position: 50% 50%; }
+.theme-forme .forme-material-story-copy h2 { font-size: clamp(48px,5.5vw,82px); }
+.theme-forme .forme-material-story-copy p { font-size: 1rem; max-width: 36ch; }
+.theme-forme .forme-material-story-copy a { font-size: .875rem; min-height: 44px; }
+.theme-forme .forme-gallery-section { padding: 90px 5%; }
+.theme-forme .forme-gallery-rail { position: relative; display: flex; gap: 2.5%; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-inline: contain; scrollbar-width: thin; scrollbar-color: #ac9272 #f3efe6; }
+.theme-forme .forme-gallery-rail figure { flex: 0 0 90%; min-width: 0; scroll-snap-align: start; }
+.theme-forme .forme-gallery-image { position: relative; aspect-ratio: 1.8; overflow: clip; }
+.theme-forme .forme-gallery-image img { transition: transform 1s; }
+.theme-forme .forme-gallery-image:hover img { transform: scale(1.035); }
+.theme-forme .forme-gallery figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-block: 1.2rem; }
+.theme-forme .forme-gallery h3 { font-size: clamp(1.5rem,2.5vw,2.5rem); font-weight: 400; letter-spacing: -.04em; }
+.theme-forme .forme-gallery figcaption span { font-size: .75rem; color: var(--f-muted); }
+.theme-forme .forme-gallery-controls { display: flex; justify-content: space-between; align-items: center; padding-top: 1.2rem; font-size: .875rem; }
+.theme-forme .forme-gallery-controls > div { display: flex; gap: 1rem; }
+.theme-forme .forme-gallery-controls button { width: 48px; height: 48px; display: grid; place-items: center; border: 1px solid #4c3f2e55; border-radius: 50%; }
+.theme-forme .forme-gallery-controls button:disabled { opacity: .35; cursor: default; }
+.theme-forme .forme-contact { position: relative; isolation: isolate; color: #f6f3eb; min-height: 90svh; display: grid; place-items: center; overflow: clip; }
+.theme-forme .forme-contact > .forme-photo { z-index: -2; }
+.theme-forme .forme-contact-shade { position: absolute; inset: 0; background: #18211577; z-index: -1; }
+.theme-forme .forme-contact h2 { font-size: clamp(60px,8.8vw,140px); }
+.theme-forme .forme-contact a { border-color: #f3efe680; font-size: 1rem; gap: 1.5rem; }
+.theme-forme .forme-contact p { font-size: .75rem; color: #f6f3eb; }
+.theme-forme .forme-footer { background: #30372e; color: #f6f3eb; }
+.theme-forme .forme-footer > div { font-size: .75rem; letter-spacing: .02em; gap: 1.5rem; }
+.theme-forme .forme-footer-wordmark { width: 100%; height: auto; margin: clamp(3rem,6vw,7rem) 0; }
+.theme-forme .forme-credits { display: grid; grid-template-columns: 1fr 1.2fr 1.3fr; gap: 2rem; padding-bottom: 2rem; }
+.theme-forme .forme-credits dt { font-size: .75rem; margin-bottom: .6rem; color: #d4c3aa; }
+.theme-forme .forme-credits dd { font-size: .875rem; }
+.theme-forme .forme-license-line { border-top: 1px solid #f3efe630; padding-top: 1.5rem; }
+.theme-forme[data-reading] .forme-experience,.theme-forme .forme-experience[data-static] { height: auto; }
+.theme-forme[data-reading] .forme-experience-sticky,.theme-forme .forme-experience[data-static] .forme-experience-sticky { height: auto; position: relative; }
+.theme-forme[data-reading] .forme-scene,.theme-forme .forme-experience[data-static] .forme-scene { display: grid; gap: 1rem; }
+.theme-forme[data-reading] .forme-spatial-photo,.theme-forme .forme-experience[data-static] .forme-spatial-photo { position: relative; visibility: visible; opacity: 1; aspect-ratio: 1.5; }
+.theme-forme[data-reading] .forme-view-picker,.theme-forme .forme-experience[data-static] .forme-view-picker { display: none; }
+@media(min-width:2000px) { .theme-forme .forme-intro,.theme-forme .forme-project,.theme-forme .forme-gallery-section { padding-inline: max(7%,calc((100vw - 2200px)/2)); } }
+@media(max-width:1100px) { .theme-forme .forme-experience-sticky { grid-template-columns: 33% 1fr; gap: 1.5rem; padding-top: 2.5rem; } .theme-forme .forme-nav nav { gap: 1.2rem; } }
+@media(max-width:700px) {
+  .theme-forme .forme-nav { padding: 20px 6%; gap: 1rem; }
+  .theme-forme .forme-logo img { width: 7rem; }
+  .theme-forme .forme-nav nav,.theme-forme .forme-nav-cta { display: none; }
+  .theme-forme .forme-menu-trigger { display: inline-flex; }
+  .theme-forme .forme-hero { min-height: 740px; }
+  .theme-forme .forme-hero-top { top: 98px; font-size: .6875rem; }
+  .theme-forme .forme-hero-copy { bottom: 31%; }
+  .theme-forme .forme-hero-copy h1 { font-size: clamp(70px,17vw,115px); }
+  .theme-forme .forme-hero-copy p { font-size: .875rem; max-width: 25ch; }
+  .theme-forme .forme-explore-link { bottom: 126px; width: 76px; height: 76px; font-size: .6875rem; }
+  .theme-forme .forme-hero-bottom strong { font-size: 1.1rem; gap: 2rem; }
+  .theme-forme .forme-hero-bottom span { font-size: .625rem; }
+  .theme-forme .forme-intro h2 { font-size: clamp(45px,10vw,65px); }
+  .theme-forme .forme-intro-bottom p { font-size: 1rem; }
+  .theme-forme .forme-experience { height: 255svh; }
+  .theme-forme .forme-experience-sticky { display: grid; grid-template-columns: 1fr; grid-template-rows: auto minmax(0,1fr) auto auto; padding: 1.5rem 7% 1rem; gap: 1rem; }
+  .theme-forme .forme-experience-heading { grid-column: 1; grid-row: 1; }
+  .theme-forme .forme-experience-heading h2 { max-width: none; font-size: clamp(1.65rem,6.3vw,2.3rem); margin-block: .8rem .6rem; }
+  .theme-forme .forme-experience-heading p { font-size: .8125rem; line-height: 1.5; max-width: 48ch; }
+  .theme-forme .forme-experience-heading > .forme-eyebrow { font-size: .6875rem; }
+  .theme-forme .forme-scene { grid-column: 1; grid-row: 2; min-height: 0; margin-inline: -8.14%; }
+  .theme-forme .forme-view-picker { grid-column: 1; grid-row: 3; display: grid; grid-template-columns: repeat(3,1fr); gap: .3rem .75rem; margin: 0; }
+  .theme-forme .forme-view-picker button { gap: .35rem; font-size: .6875rem; line-height: 1.3; padding-block: .4rem; }
+  .theme-forme .forme-view-picker button span { display: none; }
+  .theme-forme .forme-view-picker button svg { width: 12px; flex: none; }
+  .theme-forme .forme-view-picker .forme-follow { grid-column: 1/-1; min-height: 36px; font-size: .75rem; margin: 0; }
+  .theme-forme .forme-scene-caption { grid-column: 1; grid-row: 4; font-size: .625rem; padding-top: .6rem; }
+  .theme-forme .forme-scene-caption span:last-child { display: none; }
+  .theme-forme .forme-project-title h2 { font-size: clamp(48px,12.5vw,70px); }
+  .theme-forme .forme-project-title p { font-size: .9375rem; }
+  .theme-forme .forme-project-photo { height: 470px; margin-inline: 0; }
+  .theme-forme .forme-project-photo img { object-position: 50% center; }
+  .theme-forme .forme-project-info { gap: 2rem; }
+  .theme-forme .forme-project-info dl > div { font-size: .8125rem; gap: 1rem; }
+  .theme-forme .forme-project-dialog { padding: 4rem 1.5rem 2rem; }
+  .theme-forme .forme-project-dialog h2 { font-size: clamp(2rem,7.5vw,2.8rem); }
+  .theme-forme .forme-material-story-copy h2 { font-size: clamp(48px,13vw,68px); }
+  .theme-forme .forme-gallery-section { padding: 65px 7%; }
+  .theme-forme .forme-gallery-rail figure { flex-basis: 100%; }
+  .theme-forme .forme-gallery-image { aspect-ratio: .92; }
+  .theme-forme .forme-gallery figcaption { align-items: start; flex-direction: column; gap: .6rem; }
+  .theme-forme .forme-gallery h3 { font-size: 1.8rem; }
+  .theme-forme .forme-contact { min-height: 720px; padding-inline: 7%; }
+  .theme-forme .forme-contact h2 { font-size: clamp(52px,13.5vw,78px); }
+  .theme-forme .forme-contact .forme-eyebrow { font-size: .75rem; }
+  .theme-forme .forme-contact a { font-size: .875rem; }
+  .theme-forme .forme-footer > div { font-size: .6875rem; gap: 1rem; flex-wrap: wrap; }
+  .theme-forme .forme-credits { grid-template-columns: 1fr; }
+  .theme-forme .forme-footer > div > span:nth-child(2) { display: inline; }
+}
+@media(max-height:650px) {
+  .theme-forme .forme-experience { height: auto; }
+  .theme-forme .forme-experience-sticky { height: auto; position: relative; }
+  .theme-forme .forme-scene { min-height: 22rem; }
+}
+@media(prefers-reduced-motion:reduce) { .theme-forme .forme-spatial-photo .forme-photo { transform: none; } }
+/* A complete CSS alternative exists before hydration and when motion is reduced. */
+@media(prefers-reduced-motion:reduce) {
+ .theme-forme .forme-experience { height: auto; }
+ .theme-forme .forme-experience-sticky { height: auto; position: relative; }
+ .theme-forme .forme-scene { display: grid; gap: 1rem; }
+ .theme-forme .forme-spatial-photo { position: relative; visibility: visible; opacity: 1; aspect-ratio: 1.5; }
+ .theme-forme .forme-view-picker { display: none; }
+ .theme-forme [data-forme-reveal] { opacity: 1 !important; transform: none !important; }
+}

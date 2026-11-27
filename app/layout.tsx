@@ -7,12 +7,14 @@ import './art-direction.css';
 import './spatial-design.css';
 import './architectural-experience.css';
 import './scroll-reveal.css';
-import './devon-home.css';
 import './devon-editorial.css';
+import '../components/forme/styles/theme.css';
+import '../components/forme/styles/devon.css';
 
 export const viewport: Viewport = { viewportFit: 'cover' };
 
 export const metadata: Metadata = {
+  icons: { icon: '/brand/devon-earth.svg' },
   title: 'Devon Ecoresort | Projeto acadêmico de arquitetura',
   description: 'Apresentação do projeto arquitetônico acadêmico Devon Ecoresort, em São José do Piauí, por Jamille Leal Brito Rocha.',
 };

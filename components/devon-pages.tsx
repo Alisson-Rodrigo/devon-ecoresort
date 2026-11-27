@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { readArchitecturalModel } from '../lib/architectural-source';
 import { mobileRenderQuery, renderPath, renders } from '../lib/narrative';
 import { AcademicCredits } from './academic-credits';
-import { DevonHome } from './home/home';
+import { FormeHome } from './forme/home';
 import { Cinema } from './cinema/cinema';
 import { SiteNavigation } from './site-navigation';
 
@@ -11,7 +11,7 @@ function ReadingLink({ page }: { page: 'filme' | 'projeto' }) {
 }
 
 export function HomePage({ staticContent = false }: { staticContent?: boolean }) {
-  return <DevonHome reading={staticContent}/>;
+  return <FormeHome reading={staticContent}/>;
 }
 
 export async function ProjectPage({ staticContent = false }: { staticContent?: boolean }) {
