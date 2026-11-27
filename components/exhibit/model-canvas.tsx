@@ -79,10 +79,10 @@ function Layers({turn, progress, reduced, separation, low}: Motion & {low: boole
 function PhotoTile({finish, low}: {finish: PhotoFinish; low: boolean}) {
   const photograph = useLoader(TextureLoader, finishSurface(finish.asset));
   const surface = colorTexture(photograph);
-  const thickness = finish.pattern === 'stone' ? .20 : finish.pattern === 'clay' ? .14 : .082;
+  const thickness = finish.pattern === 'stone' ? .065 : finish.pattern === 'clay' ? .05 : .028;
   const { backing, face, bump } = useMemo(() => {
     const relief = photoRelief(photograph.image, low);
-    const amplitude = finish.pattern === 'stone' ? .112 : finish.pattern === 'clay' ? .058 : .033;
+    const amplitude = finish.pattern === 'stone' ? .012 : finish.pattern === 'clay' ? .009 : .005;
     return {
       backing: new RoundedBoxGeometry(2.18, thickness, 1.57, 2, .018),
       face: tileFace(2.18, 1.57, low ? 52 : 94, relief, amplitude),
@@ -96,7 +96,7 @@ function PhotoTile({finish, low}: {finish: PhotoFinish; low: boolean}) {
       <meshStandardMaterial color={finish.pattern === 'stone' ? '#7f7464' : finish.color} roughness={.88}/>
     </mesh>
     <mesh geometry={face}>
-      <meshStandardMaterial map={surface} bumpMap={bump} bumpScale={finish.pattern === 'wood' ? .038 : .087}
+        <meshStandardMaterial map={surface} bumpMap={bump} bumpScale={finish.pattern === 'wood' ? .008 : .014}
         roughness={finish.pattern === 'wood' ? .62 : .91}/>
     </mesh>
   </group>;
@@ -155,28 +155,28 @@ function Sample({index, turn, reduced, low, departing, progress}: Omit<SceneProp
   const specimen = useRef<Group>(null);
   const invalidate = useThree(state => state.invalidate);
   const finish = finishes[index];
-  const base = useMemo(() => new RoundedBoxGeometry(2.64, .108, 1.90, 2, .027), []);
+  const base = useMemo(() => new RoundedBoxGeometry(2.78, .042, 2.02, 2, .018), []);
   useEffect(() => () => base.dispose(), [base]);
   useEffect(() => invalidate(), [index, turn, reduced, departing, progress, invalidate]);
   useFrame(({camera, pointer, size}, delta) => {
     if (!specimen.current) return;
     const group = specimen.current;
     const solid = 'asset' in finish;
-    const viewpoint = solid ? 1.96 : 1.10;
-    const framing = 1 + Math.max(0, 1.32 - size.width / Math.max(1, size.height)) * .4;
+    const viewpoint = solid ? 1.55 : 1.06;
+    const framing = 1 + Math.max(0, 1.32 - size.width / Math.max(1, size.height)) * .23;
     const blend = reduced ? 1 : 1 - Math.exp(-Math.min(delta, .1) * 8);
     const angle = (solid ? -.31 : -.36) + turn * .65 + (reduced ? 0 : .23 * progress + pointer.x * .12);
     const scale = departing && !reduced ? .965 : 1;
     group.rotation.y = MathUtils.lerp(group.rotation.y, angle, blend);
     group.scale.setScalar(MathUtils.lerp(group.scale.x, scale, blend));
-    camera.position.set(.10, viewpoint, (solid ? 4.42 : 4.58) * framing);
-    camera.lookAt(0, solid ? -.37 : -.08, 0);
+    camera.position.set(.08, viewpoint, (solid ? 3.72 : 4.18) * framing);
+    camera.lookAt(0, solid ? -.42 : -.12, 0);
     if (!reduced && (Math.abs(angle - group.rotation.y) > .002 || Math.abs(group.scale.x - scale) > .002)) invalidate();
   });
 
   return <group ref={specimen}>
-    <mesh position={[0, -.671, 0]} castShadow={!low} receiveShadow={!low} geometry={base}>
-      <meshStandardMaterial color="#b7a488" roughness={.94}/>
+    <mesh position={[0, -.638, 0]} castShadow={!low} receiveShadow={!low} geometry={base}>
+      <meshStandardMaterial color="#ded8c9" roughness={.88}/>
     </mesh>
     {'asset' in finish ? <PhotoTile finish={finish} low={low}/>
       : finish.pattern === 'glass' ? <Glass low={low}/> : <Cobogo low={low}/>}
@@ -209,11 +209,11 @@ export default function ModelCanvas({kind, index, turn, progress, reduced, separ
       wake.current = invalidate;
       invalidate();
     }} onPointerMove={() => { if (!reduced) wake.current(); }}>
-    <hemisphereLight args={['#f3f2ef', '#a89580', 1.65]}/>
-    <directionalLight castShadow={!low} position={[-3.4, 5.6, 3.2]} color="#fff5e8" intensity={2.65}
+    <hemisphereLight args={['#fffefa', '#b4b7a8', 1.15]}/>
+    <directionalLight castShadow={!low} position={[-3.4, 5.6, 3.2]} color="#fffefa" intensity={1.8}
       shadow-mapSize={[1024, 1024]} shadow-bias={-.00025} shadow-normalBias={.028}
       shadow-camera-left={-3.1} shadow-camera-right={3.1} shadow-camera-top={3} shadow-camera-bottom={-3}/>
-    <directionalLight position={[3.4, 1.6, -3.8]} color="#e5ebf3" intensity={.68}/>
+    <directionalLight position={[3.4, 1.6, -3.8]} color="#e7eee5" intensity={.4}/>
     <Suspense fallback={null}>
       <Ground height={kind === 'geology' ? -.976 : -.729} low={low}/>
       {kind === 'geology' ? <Layers {...{turn, progress, reduced, low, separation}}/>

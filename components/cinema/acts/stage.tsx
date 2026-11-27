@@ -21,12 +21,14 @@ export function bridge(photo:Photo, kind:string) {
 export function FilmStage({shots,caption,children}:{shots:Shot[];caption:ReactNode;children?:ReactNode}) {
   return <div className="film-stage" data-film-stage>
     <div className="film-window">
-      {shots.map(({photo,title,detail,mask},index)=><figure className="film-shot" data-shot={index} data-mask={mask} data-image-cue={index > 0 ? 'film' : undefined} key={photo.src}>
-        {still(photo,'film-image')}
-        {detail && <div className="film-detail">{still(detail,'film-image')}</div>}
-        {title && <figcaption className="micro">{title}</figcaption>}
-      </figure>)}
       <div className="film-stage-copy" data-copy>{caption}</div>
+      <div className="film-stage-visual">
+        {shots.map(({photo,title,detail,mask},index)=><figure className="film-shot" data-shot={index} data-mask={mask} data-image-cue={index > 0 ? 'film' : undefined} key={photo.src}>
+          {still(photo,'film-image')}
+          {detail && <div className="film-detail">{still(detail,'film-image')}</div>}
+          {title && <figcaption className="micro">{title}</figcaption>}
+        </figure>)}
+      </div>
       {children}
     </div>
   </div>;
