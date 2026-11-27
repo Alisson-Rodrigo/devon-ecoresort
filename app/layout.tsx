@@ -6,8 +6,9 @@ import './globals.css';
 import './art-direction.css';
 import './spatial-design.css';
 import './architectural-experience.css';
+import './devon-film.css';
 import './scroll-reveal.css';
-import './devon-home.css';
+import './devon-editorial.css';
 
 export const viewport: Viewport = { viewportFit: 'cover' };
 

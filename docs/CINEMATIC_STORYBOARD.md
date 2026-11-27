@@ -1,15 +1,13 @@
-# Storyboard cinematográfico · Frontend reconstruído
+# Storyboard cinematográfico · Etapa 09
 
-| Experiência | Composição | Continuidade |
+| Ato | Quadro e montagem | Passagem para o próximo ato |
 | --- | --- | --- |
-| A chegada | Marca oficial no cabeçalho; A01 ocupa a abertura; assinatura sobre o plano baixo da paisagem. Identificação acadêmica em faixa própria. | Aproximação sutil enquanto o quadro sai; a cor marfim conduz à essência. |
-| A essência | Fotografia oficial da Cidade Encantada em díptico com texto curto sobre nome, território e projeto. | Mudança suave de enquadramento; o próximo título apresenta a arquitetura sem esconder a leitura. |
-| A arquitetura | Título e contexto fora da imagem; A03 em grande escala; breve nota de hospedagem e acesso às plantas. | Expansão do quadro aéreo até a largura completa. |
-| A experiência | Sequência horizontal manual: A21, A13, A17 e A10. Piscinas, spa, massagem e terraço coberto. | Revelação lateral com a entrada; depois o visitante controla o ritmo por gesto, teclado ou botões. |
-| Matéria e natureza | A02 em grande quadro e A15 em detalhe assimétrico; um parágrafo sobre materiais e estratégias previstas. | Movimentos fotográficos complementares; a cor escura das imagens prepara a contemplação. |
-| Contemplação | A06/A07 no mesmo quadro; A05 encerra o percurso junto ao lago. | Passagem dia/noite reversível, seguida de fotografia noturna em fluxo. |
-| Autoria | Créditos completos, natureza acadêmica, instituição, semestre e acesso ao projeto. | Retorno ao início e continuidade para a consulta técnica. |
+| 01 · A chegada | A01 em toda a tela. Marca no terço inferior esquerdo. A câmera virtual se aproxima pelo caminho à medida que a marca sobe. | Uma janela de arenito sobe sobre o quadro e revela a mesma data da sala geológica. |
+| 02 · A origem | Sala clara. Estratos conceituais, data e introdução breve. | A máscara da sala abre a Cidade Encantada. O ato seguinte começa com a mesma fotografia. |
+| 03 · Arquitetura e paisagem | Cidade Encantada, A03 em vista elevada e A06 no pórtico. | O quadro do chalé presidencial entra da direita sobre o pórtico e dá lugar à galeria horizontal. |
+| 04 · Habitar | Galeria horizontal de quatro vistas oficiais, do presidencial ao padrão. | O vidro e a pedra de A15 ocupam a área que a galeria deixa para trás. |
+| 05 · Sentir | A15, A21, A13 e A17. A vista geral dá lugar ao detalhe com máscaras orgânicas. | Um recorte ascendente transfere o olhar da luz quente do spa à madeira de A02. |
+| 06 · Matéria e natureza | Faixa de A02, amostras WebGL e aplicações correspondentes. Relação breve com o terreno e a água. | A imagem do pórtico surge do rodapé e cresce sobre a sala em arenito. |
+| 07 · Contemplação | A06, A07 e A05. | O recorte do pórtico à noite se abre para a vista noturna do lago. A marca e os créditos fecham o filme. |
 
-As perspectivas dos chalés, a geologia e as amostras tridimensionais continuam em `/projeto`. A landing page não usa modelos 3D, diagramas técnicos ou geometrias inventadas. Todos os textos se apoiam no conteúdo documentado; a proposta não é apresentada como empreendimento construído ou em operação.
-
-Os estados anteriores de sete atos com janelas sticky estão registrados no histórico do relatório da Etapa 09 e em suas capturas. O código ativo utiliza a estrutura acima.
+Os renderes são oficiais ou identificados no acervo. As quatro imagens de chalés são perspectivas volumétricas das fichas oficiais. O plano integral e as variantes acessíveis ficam na consulta. Identidade com Cormorant Garamond, Manrope, marfim, arenito, oliva e a marca oficial.

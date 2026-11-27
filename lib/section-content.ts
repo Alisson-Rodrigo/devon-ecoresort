@@ -10,6 +10,13 @@ type SectionEntry = {
 
 // Alturas em svh medidas antes da divisão dos capítulos, para reservar o percurso.
 export const sections = {
+  'film-origem': { load: () => import('../components/cinema/acts/origem'), reserve: [185, 177], aliases: ['geologia'] },
+  'film-territorio': { load: () => import('../components/cinema/acts/territorio'), reserve: [205, 192] },
+  'film-hospedagem': { load: () => import('../components/cinema/acts/hospedagem'), reserve: [233, 206] },
+  'film-sentir': { load: () => import('../components/cinema/acts/sentir'), reserve: [235, 215] },
+  'film-materiais': { load: () => import('../components/cinema/acts/materiais'), reserve: [302, 321] },
+  'film-contemplacao': { load: () => import('../components/cinema/acts/contemplacao'), reserve: [205, 192] },
+  'film-creditos': { load: () => import('../components/cinema/acts/creditos'), reserve: [28, 54] },
   origem: { load: () => import('../components/exhibit/sections/origem'), reserve: [69, 69] },
   geologia: { load: () => import('../components/exhibit/sections/geologia'), reserve: [250, 250] },
   capadocia: { load: () => import('../components/exhibit/sections/capadocia'), reserve: [132, 159] },

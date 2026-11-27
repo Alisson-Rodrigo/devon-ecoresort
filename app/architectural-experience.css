@@ -79,8 +79,3 @@
 .implantation-static { padding-block: 1rem; }
 .implantation-static li + li { margin-top: .85rem; }
 .implantation-static a { text-decoration: underline; text-underline-offset: .2em; }
-
-/* Return navigation belongs only to the academic route. */
-.return-to-film { display: flex; justify-content: space-between; gap: .85rem; min-height: 2.75rem; margin-top: var(--chrome-height); padding: .85rem var(--gutter); background: #e8deca; color: #302920; }
-.return-to-film a { text-decoration: underline; text-underline-offset: .24em; }
-[data-presentation] .return-to-film { display: none; }
