@@ -104,7 +104,7 @@ test('keeps a direct chapter link in view after motion initializes', async ({ pa
   await page.goto('/projeto#transformacao');
   await expect(page.locator('#cinema')).toHaveAttribute('data-motion', 'true');
   await expect(page.locator('#transformacao h2')).toBeInViewport();
-  expect(await page.locator('#transformacao .render--a07 img').getAttribute('src')).toBeNull();
+  await expect(page.locator('#transformacao .render--a07 img')).toHaveAttribute('src','/renders/a07.webp');
 });
 
 test('presents both renders without motion when requested', async ({ page }) => {

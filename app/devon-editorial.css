@@ -287,7 +287,7 @@ html[data-presentation="quiet"]:has(.devon-project) { --chrome-height: 0px; }
 .devon-project .site-header { padding-bottom: .5rem; }
 .devon-project .site-header[data-light] .header-brand img { filter: none; }
 .devon-project .site-header::after { display: none; }
-.devon-project .progress:has(.current-chapter) { background: transparent; top: calc(var(--chrome-height) - 1.2rem); }
+.devon-project .progress:has(.current-chapter) { background: transparent; top: calc(var(--chrome-height) - 1.75rem); }
 .devon-project .progress a span, .devon-project .site-header[data-light] + .progress a span { background: #9eb1a2; box-shadow: none; }
 .devon-project .progress a[aria-current] span, .devon-project .site-header[data-light] + .progress a[aria-current] span { background: var(--devon-green); }
 .devon-project .progress a span::after { background: var(--devon-green); }

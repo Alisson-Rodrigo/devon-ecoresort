@@ -67,27 +67,27 @@ test('supports reduced motion, static reading and no JavaScript without WebGL',a
   await expect(page.locator('.forme-spatial-photo')).toHaveCount(3);
   for(const photo of await page.locator('.forme-spatial-photo').all())await expect(photo).toHaveCSS('opacity','1');
   const context=await browser.newContext({javaScriptEnabled:false,viewport:page.viewportSize()!});
-  try{const staticPage=await context.newPage();await staticPage.goto(page.url());await expect(staticPage.locator('main > section')).toHaveCount(7);await expect(staticPage.locator('h1')).toHaveCSS('opacity','1');await expect(staticPage.getByRole('button',{name:'Notas do projeto'})).toBeHidden();const last=staticPage.getByRole('img',{name:'Lago e arquitetura iluminada à noite'});await last.scrollIntoViewIfNeeded();await expect.poll(()=>last.evaluate(node=>(node as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);await expect(staticPage.locator('canvas')).toHaveCount(0);await expect(staticPage.locator('.forme-chalet-panel:visible')).toHaveCount(6);}finally{await context.close();}
+  try{const staticPage=await context.newPage();await staticPage.goto(page.url());await expect(staticPage.locator('main > section')).toHaveCount(7);await expect(staticPage.locator('h1')).toHaveCSS('opacity','1');await expect(staticPage.getByRole('button',{name:'Notas do projeto'})).toBeHidden();const last=staticPage.getByRole('img',{name:'Lago e arquitetura iluminada à noite'});await last.scrollIntoViewIfNeeded();await expect.poll(()=>last.evaluate(node=>(node as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);await expect(staticPage.locator('canvas')).toHaveCount(0);await expect(staticPage.locator('.forme-chalet-panel:visible')).toHaveCount(4);}finally{await context.close();}
   await page.goto('/leitura/filme');await expect(page.locator('.theme-forme')).toHaveAttribute('data-reading','true');
 });
 
 
-test('explores official chalet typologies with plans and keyboard navigation',async({page})=>{
+test('explores the four chalet options and their rendered galleries',async({page})=>{
  await page.goto('/#hospedagem');
  const catalogue=page.locator('.forme-chalet-catalog');
- await expect(catalogue.getByRole('tab')).toHaveCount(6);
- await catalogue.getByRole('tab',{name:'Premium acessível',exact:true}).click();
- const panel=catalogue.getByRole('tabpanel',{name:'Premium acessível',exact:true});
- await expect(panel).toBeVisible();
- await panel.getByRole('button',{name:'Ver planta',exact:true}).click();
- await expect(panel.locator('img')).toHaveAttribute('src','/exhibit/chalets/premium-acessivel-planta.webp');
- await expect.poll(()=>panel.locator('img').evaluate(node=>(node as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
- await catalogue.getByRole('button',{name:'Próximo chalé',exact:true}).click();
- await expect(catalogue.getByRole('tabpanel',{name:'Familiar',exact:true})).toBeVisible();
- await catalogue.getByRole('tab',{name:'Familiar',exact:true}).focus();
- await page.keyboard.press('End');
- await expect(catalogue.getByRole('tab',{name:'Padrão acessível',exact:true})).toBeFocused();
- await expect(catalogue.getByRole('tabpanel',{name:'Padrão acessível',exact:true})).toBeVisible();
- await page.keyboard.press('Home');
- await expect(catalogue.getByRole('tabpanel',{name:'Presidencial',exact:true})).toBeVisible();
+ const panels=catalogue.locator('.forme-chalet-panel');
+ await expect(panels).toHaveCount(4);
+ await expect(panels.locator('h3')).toHaveText(['Chalé Familiar','Chalé Padrão','Chalé Premium','Chalé Presidencial']);
+ const premium=panels.nth(2);
+ await premium.getByRole('button',{name:'Próxima imagem — Chalé Premium'}).click();
+ await expect(premium.locator('.forme-chalet-visual-meta span').nth(1)).toHaveText('02 / 02');
+ await expect(premium.locator('.forme-chalet-visual img')).toHaveAttribute('src','/exhibit/chalets/final/premium-02-suite.webp');
+ const presidential=panels.nth(3);
+ const gallery=presidential.getByRole('group',{name:'Mais imagens: Chalé Presidencial'});
+ await expect(gallery.getByRole('button')).toHaveCount(7);
+ const bedroom=gallery.getByRole('button',{name:'Exibir Quarto — Chalé Presidencial'});
+ await bedroom.click();
+ await expect(bedroom).toHaveAttribute('aria-pressed','true');
+ await expect(presidential.locator('.forme-chalet-visual-meta span').nth(1)).toHaveText('02 / 07');
+ await expect(presidential.locator('.forme-chalet-visual img')).toHaveAttribute('src','/exhibit/chalets/final/presidencial-02-quarto.webp');
 });

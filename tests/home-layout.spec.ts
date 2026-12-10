@@ -6,7 +6,8 @@ test('keeps the FORME composition contained across the required viewport matrix'
   await page.setViewportSize({width,height});await page.waitForTimeout(150);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth),`${width}×${height}`).toBe(width);
   for(const selector of ['.forme-render-collage','.forme-interior-toolbar','.forme-interior-rail','.forme-chalet-catalog','.forme-chalet-visual:visible']){
-   const bounds=await page.locator(selector).boundingBox();expect(bounds!.x).toBeGreaterThanOrEqual(0);expect(bounds!.x+bounds!.width,`${selector} em ${width}`).toBeLessThanOrEqual(width+1);
+   const elements=page.locator(selector);const count=await elements.count();expect(count,`${selector} em ${width}`).toBeGreaterThan(0);
+   for(let index=0;index<count;index++){const bounds=await elements.nth(index).boundingBox();expect(bounds,`${selector} #${index} em ${width}`).not.toBeNull();expect(bounds!.x).toBeGreaterThanOrEqual(0);expect(bounds!.x+bounds!.width,`${selector} #${index} em ${width}`).toBeLessThanOrEqual(width+1);}
   }
   const sections=page.locator('.theme-forme main > section');
   const overlaps=await sections.evaluateAll(nodes=>nodes.slice(1).map((node,index)=>nodes[index].getBoundingClientRect().bottom-node.getBoundingClientRect().top));expect(overlaps.every(value=>value<=1)).toBeTruthy();
