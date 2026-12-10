@@ -263,50 +263,51 @@
 }
 @media(prefers-reduced-motion:reduce) { .theme-forme .forme-hero-image { animation: none; } }
 
-/* Chalet catalogue: full architectural plates and a typology index. */
-.theme-forme .forme-chalet-catalog { display: grid; grid-template-columns: minmax(0,.7fr) minmax(0,2.3fr); background: #e5dfd2; }
-.theme-forme .forme-chalet-types { padding: clamp(1.25rem,3vw,3rem); background: #4b503f; color: #f3efe6; display: flex; flex-direction: column; justify-content: center; }
-.theme-forme .forme-chalet-types button { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: 1rem 0; text-align: left; border-bottom: 1px solid #f3efe630; font-size: .85rem; opacity: .65; transition: opacity .3s; }
-.theme-forme .forme-chalet-types button[aria-selected='true'] { opacity: 1; }
-.theme-forme .forme-chalet-types button svg { opacity: 0; transition: opacity .3s; flex-shrink: 0; }
-.theme-forme .forme-chalet-types button[aria-selected='true'] svg { opacity: 1; }
-.theme-forme .forme-chalet-types p { margin: 2rem 0 0; font-size: .7rem; line-height: 1.8; color: #f3efe6b8; }
-.theme-forme .forme-chalet-panels { min-width: 0; touch-action: pan-y; }
-.theme-forme .forme-chalet-panel { animation: forme-photo-appear .8s ease both; }
-.theme-forme .forme-chalet-panel[hidden] { display: none; }
-.theme-forme .forme-chalet-visual { position: relative; aspect-ratio: 1.7; background: #fff; }
-.theme-forme .forme-chalet-visual img { object-fit: contain; padding: 1.5rem; }
-.theme-forme .forme-chalet-visual > span { position: absolute; left: 1.5rem; top: 1rem; font-size: .65rem; color: var(--f-muted); }
-.theme-forme .forme-chalet-description { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 2rem; padding: 2rem 2.5rem 1rem; min-height: 13rem; }
-.theme-forme .forme-chalet-description h3 { font-size: clamp(1.65rem,2.8vw,2.5rem); font-weight: 400; letter-spacing: -.035em; margin: 0 0 1rem; }
-.theme-forme .forme-chalet-description p { font-size: .85rem; line-height: 1.8; max-width: 60ch; }
-.theme-forme .forme-chalet-description small { display: block; font-size: .7rem; line-height: 1.7; margin-top: .8rem; color: var(--f-muted); }
-.theme-forme .forme-chalet-view { display: flex; flex-wrap: wrap; align-items: start; gap: 1rem; }
-.theme-forme .forme-chalet-view :is(button,a) { min-height: 44px; font-size: .7rem; white-space: nowrap; border-bottom: 1px solid transparent; }
-.theme-forme .forme-chalet-view a { display: inline-flex; align-items: center; }
-.theme-forme .forme-chalet-view button[aria-pressed='true'] { border-color: currentColor; }
-.theme-forme .forme-chalet-controls { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 2.5rem 1.5rem; font-size: .75rem; }
-.theme-forme .forme-chalet-controls p { font-size: .65rem; color: var(--f-muted); }
-.theme-forme .forme-chalet-controls > div { display: flex; gap: .5rem; }
-.theme-forme .forme-chalet-controls button { display: grid; place-items: center; height: 44px; width: 44px; border: 1px solid #4c3f2e55; transition: background .25s; }
-.theme-forme .forme-chalet-controls button:hover { background: #4c3f2e15; }
-.theme-forme[data-reading] .forme-chalet-types,.theme-forme[data-reading] .forme-chalet-view,.theme-forme[data-reading] .forme-chalet-controls { display: none; }
-.theme-forme[data-reading] .forme-chalet-catalog { grid-template-columns: minmax(0,1fr); }
-@media(max-width:800px) {
- .theme-forme .forme-chalet-catalog { grid-template-columns: minmax(0,1fr); }
- .theme-forme .forme-chalet-types { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .25rem 1rem; padding: 1rem 1.25rem; }
- .theme-forme .forme-chalet-types button { font-size: .7rem; min-height: 48px; padding: .5rem 0; }
- .theme-forme .forme-chalet-types button svg { display: none; }
- .theme-forme .forme-chalet-types p { grid-column: 1/-1; margin-top: .75rem; font-size: .65rem; }
- .theme-forme .forme-chalet-types p br { display: none; }
- .theme-forme .forme-chalet-visual { aspect-ratio: 1.35; }
- .theme-forme .forme-chalet-visual img { padding: 1rem .5rem; }
- .theme-forme .forme-chalet-description { grid-template-columns: minmax(0,1fr); gap: .8rem; padding: 1.5rem; min-height: 16rem; }
+/* Four rendered chalet families, arranged as an animated editorial gallery. */
+.theme-forme .forme-chalet-catalog { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(1rem,2.2vw,2rem); align-items: stretch; }
+.theme-forme .forme-chalet-panel { min-width: 0; border: 1px solid #4c3f2e24; background: #e5dfd2; box-shadow: 0 12px 34px #2828200b; transition: transform .45s cubic-bezier(.22,1,.36,1), box-shadow .45s; }
+.theme-forme .forme-chalet-panel:hover { transform: translateY(-5px); box-shadow: 0 22px 48px #2828201c; }
+.theme-forme .forme-chalet-card { height: 100%; overflow: hidden; }
+.theme-forme .forme-chalet-visual { position: relative; isolation: isolate; display: block; margin: 0; aspect-ratio: 1.48; overflow: clip; background: #9a8d78; }
+.theme-forme .forme-chalet-visual img { object-fit: cover; animation: forme-chalet-image-enter .75s cubic-bezier(.22,1,.36,1) both; transition: transform 1s cubic-bezier(.22,1,.36,1); }
+.theme-forme .forme-chalet-panel:hover .forme-chalet-visual img { transform: scale(1.035); }
+.theme-forme .forme-chalet-visual-shade { position: absolute; inset: 30% 0 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg,transparent,#17181176); }
+.theme-forme .forme-chalet-visual-meta { position: absolute; z-index: 2; inset: 1rem 1rem auto; display: flex; justify-content: space-between; align-items: center; gap: .75rem; color: #f6f3eb; font-size: .6rem; letter-spacing: .13em; }
+.theme-forme .forme-chalet-visual-meta span { padding: .5rem .65rem; border: 1px solid #f6f3eb45; background: #28282050; backdrop-filter: blur(8px); }
+.theme-forme .forme-chalet-photo-controls { position: absolute; z-index: 3; right: 1rem; bottom: 1rem; display: flex; gap: .45rem; }
+.theme-forme .forme-chalet-photo-controls button { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #f6f3eb80; border-radius: 50%; background: #28282070; color: #f6f3eb; backdrop-filter: blur(8px); transition: background .25s, transform .25s; }
+.theme-forme .forme-chalet-photo-controls button:hover { background: #4b503f; transform: scale(1.06); }
+.theme-forme .forme-chalet-description { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: end; gap: 1rem; padding: 1.35rem 1.5rem .5rem; }
+.theme-forme .forme-chalet-kicker { display: block; margin-bottom: .55rem; color: var(--f-muted); font-size: .62rem; letter-spacing: .16em; text-transform: uppercase; }
+.theme-forme .forme-chalet-description h3 { margin: 0 0 .6rem; font-size: clamp(1.6rem,2.5vw,2.35rem); font-weight: 400; letter-spacing: -.045em; line-height: 1.05; }
+.theme-forme .forme-chalet-description p { max-width: 48ch; margin: 0; color: var(--f-muted); font-size: .82rem; line-height: 1.7; }
+.theme-forme .forme-chalet-count { display: flex; align-items: baseline; gap: .4rem; padding-bottom: .15rem; color: var(--f-ink); font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+.theme-forme .forme-chalet-count small { color: var(--f-muted); font-size: .62rem; }
+.theme-forme .forme-chalet-gallery { padding: 1rem 1.5rem 1.4rem; }
+.theme-forme .forme-chalet-gallery-rail { display: flex; gap: .65rem; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: #4c3f2e55 transparent; padding: .2rem .1rem .6rem; }
+.theme-forme .forme-chalet-gallery-rail button { flex: 0 0 clamp(5.25rem,10vw,7rem); min-width: 0; padding: 0; border: 1px solid #4c3f2e2a; background: #f6f3eb; opacity: .68; text-align: left; transition: opacity .3s, border-color .3s, transform .3s; }
+.theme-forme .forme-chalet-gallery-rail button:hover { opacity: .9; transform: translateY(-2px); }
+.theme-forme .forme-chalet-gallery-rail button[aria-pressed='true'] { border-color: #4b503f; opacity: 1; transform: translateY(-3px); }
+.theme-forme .forme-chalet-thumbnail { position: relative; display: block; aspect-ratio: 1.45; overflow: hidden; background: #d9d2c6; }
+.theme-forme .forme-chalet-thumbnail img { object-fit: cover; }
+.theme-forme .forme-chalet-thumbnail-caption { display: block; overflow: hidden; padding: .4rem .45rem .45rem; color: var(--f-muted); font-size: .55rem; text-overflow: ellipsis; white-space: nowrap; }
+@keyframes forme-chalet-image-enter { from { opacity: .55; transform: scale(1.025); } to { opacity: 1; transform: scale(1); } }
+@media(max-width:800px) { .theme-forme .forme-chalet-catalog { grid-template-columns: minmax(0,1fr); gap: 1.25rem; } .theme-forme .forme-chalet-visual { aspect-ratio: 1.7; } }
+@media(max-width:600px) {
+ .theme-forme .forme-chalet-description { grid-template-columns: minmax(0,1fr); align-items: start; gap: .65rem; padding: 1.2rem 1.25rem .35rem; }
+ .theme-forme .forme-chalet-description h3 { font-size: 1.8rem; }
  .theme-forme .forme-chalet-description p { font-size: .8rem; }
- .theme-forme .forme-chalet-controls { padding: 0 1.5rem 1.5rem; }
- .theme-forme .forme-chalet-controls p { display: none; }
+ .theme-forme .forme-chalet-count { gap: .35rem; font-size: 1rem; }
+ .theme-forme .forme-chalet-gallery { padding: .9rem 1.25rem 1.2rem; }
+ .theme-forme .forme-chalet-gallery-rail button { flex-basis: 5.75rem; }
+ .theme-forme .forme-chalet-visual-meta { inset: .75rem .75rem auto; font-size: .52rem; }
+ .theme-forme .forme-chalet-photo-controls { right: .75rem; bottom: .75rem; }
 }
-@media(prefers-reduced-motion:reduce) { .theme-forme .forme-chalet-panel { animation: none; } }
+@media(prefers-reduced-motion:reduce) {
+ .theme-forme .forme-chalet-panel,.theme-forme .forme-chalet-visual img,.theme-forme .forme-chalet-photo-controls button,.theme-forme .forme-chalet-gallery-rail button { transition: none; animation: none; }
+ .theme-forme .forme-chalet-panel:hover,.theme-forme .forme-chalet-panel:hover .forme-chalet-visual img,.theme-forme .forme-chalet-photo-controls button:hover,.theme-forme .forme-chalet-gallery-rail button:hover,.theme-forme .forme-chalet-gallery-rail button[aria-pressed='true'] { transform: none; }
+}
+
 /* Quieter display scale; reading copy retains its accessible size. */
 .theme-forme .forme-hero-copy h1 { font-size: clamp(68px,9.1vw,146px); }
 .theme-forme .forme-intro h2 { font-size: clamp(46px,6.8vw,108px); }

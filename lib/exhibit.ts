@@ -35,6 +35,51 @@ export const chalets = [
   ['Padrão acessível','padrao-acessivel','A planta específica diferencia o percurso e a disposição do banheiro. A perspectiva é compartilhada com a família Padrão.'],
 ];
 
+export const chaletFinalImages = {
+  presidencial: [
+    { src: '/exhibit/chalets/final/presidencial-01-chale.webp', alt: 'Chalé presidencial entre jardins exuberantes', caption: 'Fachada entre jardins' },
+    { src: '/exhibit/chalets/final/presidencial-02-quarto.webp', alt: 'Quarto presidencial com madeira e luz quente', caption: 'Quarto' },
+    { src: '/exhibit/chalets/final/presidencial-03-banheiro.webp', alt: 'Banheiro spa com vapor e madeira clara', caption: 'Banheiro spa' },
+    { src: '/exhibit/chalets/final/presidencial-04-suite.webp', alt: 'Suíte presidencial com teto abobadado', caption: 'Suíte' },
+    { src: '/exhibit/chalets/final/presidencial-05-sala.webp', alt: 'Sala contemporânea com vista para cânions', caption: 'Sala de estar' },
+    { src: '/exhibit/chalets/final/presidencial-06-terraco.webp', alt: 'Terraço presidencial com piscina turquesa', caption: 'Terraço e piscina' },
+    { src: '/exhibit/chalets/final/presidencial-07-vila.webp', alt: 'Vila tropical com piscina e jardim', caption: 'Piscina e jardim' },
+  ],
+  premium: [
+    { src: '/exhibit/chalets/final/premium-01-casa.webp', alt: 'Casa tropical moderna entre árvores, tipologia Premium', caption: 'Vista externa' },
+    { src: '/exhibit/chalets/final/premium-02-suite.webp', alt: 'Suíte rústica com vista para a Capadócia Nordestina', caption: 'Suíte' },
+  ],
+  familiar: [
+    { src: '/exhibit/chalets/final/familiar-01-villa.webp', alt: 'Chalé Familiar com piscina e deck de madeira', caption: 'Piscina e deck' },
+  ],
+  padrao: [
+    { src: '/exhibit/chalets/final/padrao-01-bangalo.webp', alt: 'Bangalô Padrão ao entardecer, cercado por verde', caption: 'Fachada ao entardecer' },
+  ],
+} as const;
+
+export const chaletFinalTypes = [
+  {
+    id: 'familiar',
+    name: 'Chalé Familiar',
+    description: 'Duas suítes ladeiam o espaço de convivência, voltado para um terraço com piscina.',
+  },
+  {
+    id: 'padrao',
+    name: 'Chalé Padrão',
+    description: 'Suíte, closet e banheiro se abrem para a varanda, na faixa mais baixa da implantação.',
+  },
+  {
+    id: 'premium',
+    name: 'Chalé Premium',
+    description: 'Suíte, closet, banheiro e varanda se articulam na faixa de cotas abaixo dos chalés presidenciais.',
+  },
+  {
+    id: 'presidencial',
+    name: 'Chalé Presidencial',
+    description: 'A suíte principal, com closet e área externa com piscina, ocupa a cota mais alta e privilegia as visadas.',
+  },
+] as const;
+
 export const finishes = [
   {name:'Pedra natural',color:'#ad8b65',pattern:'stone',asset:'pedra-moledo',description:'A Pedra Moledo aparece na especificação das fachadas. A textura mineral ajuda a aproximar a escala do edifício da paisagem.'},
   {name:'Madeira',color:'#92613e',pattern:'wood',asset:'forro-amadeirado',description:'O memorial descreve madeira nas coberturas e especifica forro vinílico amadeirado nos pontos indicados em planta.'},

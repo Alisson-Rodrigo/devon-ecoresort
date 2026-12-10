@@ -35,7 +35,7 @@ export function FormeHome({reading=false}:{reading?:boolean}) {
       <ArchitectureExperience staticContent={reading}/>
       <section className="forme-project" id="hospedagem" aria-labelledby="forme-project-title" tabIndex={-1}>
         <div className="forme-section-label"><span className="forme-eyebrow">03 / Habitar</span><span className="forme-eyebrow">Arquitetura em paisagem</span></div>
-        <Reveal staticContent={reading} className="forme-project-title"><h2 id="forme-project-title">Entre natureza<br/>e <em>silêncio.</em></h2><p>Quatro tipologias de chalés.<br/>Diferentes formas de habitar.</p></Reveal>
+       cc</em></h2><p>Chalés em imagens renderizadas.<br/>Familiar, Padrão, Premium e Presidencial.</p></Reveal>
         <FormeChalets staticContent={reading}/>
 
       </section>
@@ -48,7 +48,7 @@ export function FormeHome({reading=false}:{reading?:boolean}) {
       </section>
       <section className="forme-gallery-section" id="galeria-renders" aria-labelledby="forme-gallery-title" tabIndex={-1}>
         <div className="forme-section-label"><span className="forme-eyebrow">05 / Experiência Devon</span><Plus size={18}/></div>
-        <Reveal staticContent={reading} className="forme-project-title"><h2 id="forme-gallery-title">Luz, matéria<br/>e <em>permanência.</em></h2><p>Renderizações oficiais.<br/>Diferentes formas de estar.</p></Reveal>
+        <Reveal staticContent={reading} className="forme-project-title"><h2 id="forme-gallery-title">Quatro formas<br/>de <em>experienciar.</em></h2><p>Renderizações oficiais.<br/>Diferentes formas de estar.</p></Reveal>
         <FormeGallery staticContent={reading}/>
       </section>
       <section className="forme-contact" id="contemplacao" aria-labelledby="forme-close-title" tabIndex={-1}>
