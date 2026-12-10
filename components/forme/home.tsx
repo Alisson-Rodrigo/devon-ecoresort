@@ -35,7 +35,7 @@ export function FormeHome({reading=false}:{reading?:boolean}) {
       <ArchitectureExperience staticContent={reading}/>
       <section className="forme-project" id="hospedagem" aria-labelledby="forme-project-title" tabIndex={-1}>
         <div className="forme-section-label"><span className="forme-eyebrow">03 / Habitar</span><span className="forme-eyebrow">Arquitetura em paisagem</span></div>
-       cc</em></h2><p>Chalés em imagens renderizadas.<br/>Familiar, Padrão, Premium e Presidencial.</p></Reveal>
+       <Reveal staticContent={reading} className="forme-project-title"><h2 id="forme-project-title">Entre natureza<br/>e <em>silêncio.</em></h2><p>Chalés em imagens renderizadas.<br/>Familiar, Padrão, Premium e Presidencial.</p></Reveal>
         <FormeChalets staticContent={reading}/>
 
       </section>
